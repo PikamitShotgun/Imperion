@@ -1070,7 +1070,7 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
       <option value="normal">alle normal</option>
       <option value="leicht">alle leicht</option>
       <option value="gemischt">1 normal, Rest leicht</option>
-      <option value="gegenBisher">1 normal, Rest bisheriges normal (9b)</option>
+      <option value="gegenBisher">1 normal, Rest bisheriges normal (vor 4b-2a)</option>
     </select></label>
     <label>Anzahl <input type="number" id="tp-anzahl" min="1" max="1000" value="20"></label>
     <label id="tp-runden-l" hidden>Runden <input type="number" id="tp-runden" min="3" max="99" value="17"></label>
@@ -1276,10 +1276,192 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
   "wertFrontKuerzer": 0,
   "zugangFaktor": 0,
   "knotenFaktor": 0,
+  "denkmalSparen": 0,
+  "gebaeudeFolge": [],
+  "tauschUnter": 0,
+  "regionGegner": 0,
+  "regionFuehrer": 0,
+  "regionEigen": 0,
+  "bonusStaerke": 0,
+  "bonusVerlust": 0,
+  "bonusRueckzug": 0,
+  "bonusSpezial": 0,
+  "wertVerzweiflung": 0,
+  "abzugMinus": 0,
+  "abschneidGefahr": 0,
+  "wertZiel": 0,
+  "zielBau": 0,
+  "fehlerUebersehen": 0,
+  "fehlerSchaetzung": 0,
+  "fehlerKarte": 0,
+  "nahrungAngriff": 0,
+  "ohneSchwelle": { "besatzungFaktor": 0.3, "nahrungAngriff": 1, "hinweis": "Paket 4b-3 (neu, 04.12.2026, Feedback F3): gilt nur in Spielen ohne Siegschwelle (frei ohne Schwelle, Deathmatch). besatzungFaktor multipliziert grenzFaktor, restFaktor, hauptstadtFaktor, zugangFaktor und knotenFaktor (Besatzung und Reserve, die sich nach den Feindtruppen richten); nahrungAngriff = Anteil des groessten eigenen Grenzhaufens, fuer den Nahrung zum Angreifen zurueckbehalten wird (1 Nahrung je truppenProNahrung Truppen; dafuer wird notfalls Gold oder Eisen an der Bank in Nahrung getauscht). Spiele mit Siegschwelle bleiben unveraendert." },
+  "charaktere": {
+    "allrounder": {},
+    "eroberer": {
+      "angriffSicherheit": 0.04,
+      "angriffMinWert": -2,
+      "gewichtUeberlebende": 0.59,
+      "wertGebiet": 5.12,
+      "wertHauptstadt": 21.29,
+      "wertDenkmal": 5.76,
+      "wertGebaeude": 2.71,
+      "wertKontinentVoll": 0.75,
+      "wertKontinentNaehe": 2.26,
+      "wertKontinentBrechen": 9.1,
+      "wertNeueRessource": 3.75,
+      "grenzFaktor": 0.11,
+      "schrittTruppen": 1,
+      "goldBehalten": 1,
+      "karteMindestwert": -0.66,
+      "gewichtStaerke": 1.19,
+      "wertFuehrerPunkte": -0.09,
+      "gewichtPunkteAbstand": -0.06,
+      "wertFuehrerArmee": 1.07,
+      "wertFuehrerEinkommen": 0.91,
+      "hauptstadtFaktor": 0.33,
+      "wertFuehrerGefahr": 4.24,
+      "sicherheitFuehrer": 1.1,
+      "waffenruhe": 1.36,
+      "wertKontinentBrechenFuehrer": 8.91,
+      "wertKontinentFastVoll": 1.49,
+      "restFaktor": 0.39,
+      "buendelFaktor": 0.31,
+      "wertAbschneiden": 0.34,
+      "wertFrontKuerzer": 0.2,
+      "zugangFaktor": 0.05,
+      "knotenFaktor": 0.5,
+      "regionGegner": 1.28,
+      "regionFuehrer": 0.58,
+      "regionEigen": 0.96,
+      "bonusStaerke": 0.05,
+      "bonusRueckzug": 0.57,
+      "bonusSpezial": 0.07,
+      "wertVerzweiflung": 1.05,
+      "abzugMinus": 0.31,
+      "abschneidGefahr": 1.69,
+      "wertZiel": 3,
+      "zielBau": 0.44
+    },
+    "baumeister": {
+      "angriffSicherheit": 1.75,
+      "angriffMinWert": 2.12,
+      "gewichtUeberlebende": 0,
+      "gewichtVerluste": 0.17,
+      "wertGebiet": 4.25,
+      "wertHauptstadt": 25.21,
+      "wertDenkmal": 3.59,
+      "wertGebaeude": 2.81,
+      "wertKontinentVoll": 3.92,
+      "wertKontinentNaehe": 1.17,
+      "wertKontinentBrechen": 3.84,
+      "wertNeueRessource": 1.16,
+      "grenzFaktor": 0.49,
+      "nahrungBehalten": 9,
+      "goldBehalten": 8,
+      "karteMindestwert": 0.45,
+      "gewichtStaerke": 0.2,
+      "gegnerKarteQuote": 0.52,
+      "wertFuehrerPunkte": 8,
+      "gewichtPunkteAbstand": -0.65,
+      "wertFuehrerArmee": 4,
+      "wertFuehrerEinkommen": -2,
+      "hauptstadtFaktor": 0.68,
+      "wertFuehrerGefahr": 3.84,
+      "sicherheitFuehrer": 0.01,
+      "waffenruhe": 0.23,
+      "wertKontinentBrechenFuehrer": 6.71,
+      "restFaktor": 0.66,
+      "buendelFaktor": 0.3,
+      "wertAbschneiden": 1.43,
+      "wertFrontKuerzer": 0.15,
+      "zugangFaktor": 0.45,
+      "tauschUnter": 1.18,
+      "regionGegner": 1.74,
+      "regionFuehrer": 0.66,
+      "regionEigen": 0.85,
+      "bonusStaerke": -0.3,
+      "bonusVerlust": 0.53,
+      "bonusRueckzug": -0.57,
+      "bonusSpezial": -0.05,
+      "wertVerzweiflung": 0,
+      "abzugMinus": 2.29,
+      "abschneidGefahr": 1.2,
+      "wertZiel": 1.47,
+      "zielBau": 1
+    },
+    "stratege": {
+      "sicherheitFuehrer": 0.8,
+      "wertKontinentBrechenFuehrer": 9,
+      "restFaktor": 0.6,
+      "wertAbschneiden": 2,
+      "zugangFaktor": 1,
+      "knotenFaktor": 1.3,
+      "abschneidGefahr": 2
+    }
+  },
+  "charakterStufen": ["leicht", "normal", "schwer"],
   "messung": { "spaetAb": 10, "deutlichFuehrend": 3, "langeKette": 3, "hinweis": "Paket 9d-1: nur fuer die Kennzahlen der Testpartien. spaetAb: ab dieser Runde zaehlt der groesste Stapel als Lategame. deutlichFuehrend: so viele Siegpunkte vor dem Zweiten gilt der Fuehrende als deutlich vorn. langeKette: ab so vielen Angriffen hintereinander (jeweils aus dem gerade eroberten Gebiet) gilt eine Angriffskette als lang." },
   "stufen": {
-    "leicht": {},
+    "leicht": { "basis": "normal", "fehlerUebersehen": 0.4, "fehlerSchaetzung": 2, "fehlerKarte": 0.4 },
+    "grund": {},
     "normal": {
+      "angriffSicherheit": 0.68,
+      "angriffMinUebrig": 1,
+      "angriffMinWert": -1.29,
+      "gewichtUeberlebende": 0.31,
+      "gewichtVerluste": 0,
+      "wertGebiet": 6,
+      "wertHauptstadt": 30,
+      "wertDenkmal": 6.28,
+      "wertGebaeude": 2.57,
+      "wertKontinentVoll": 1.07,
+      "wertKontinentNaehe": 1.26,
+      "wertKontinentBrechen": 2.63,
+      "wertNeueRessource": 2.74,
+      "grenzFaktor": 0.59,
+      "schrittTruppen": 4,
+      "nahrungBehalten": 7,
+      "goldBehalten": 4,
+      "eisenBehalten": 0,
+      "bauenMinRestRunden": 0,
+      "karteMindestwert": 0.33,
+      "gewichtStaerke": 0.77,
+      "gegnerKarteQuote": 0.99,
+      "wertFuehrerPunkte": 1.71,
+      "gewichtPunkteAbstand": -0.11,
+      "wertFuehrerArmee": 3.4,
+      "wertFuehrerEinkommen": 0.88,
+      "hauptstadtFaktor": 0.36,
+      "wertFuehrerGefahr": 5,
+      "sicherheitFuehrer": 0,
+      "waffenruhe": 1.34,
+      "wertKontinentBrechenFuehrer": 7.74,
+      "wertKontinentFastVoll": 0,
+      "restFaktor": 0.46,
+      "buendelFaktor": 0.43,
+      "wertAbschneiden": 0.75,
+      "wertFrontKuerzer": 0,
+      "zugangFaktor": 0.28,
+      "knotenFaktor": 1.01,
+      "gebaeudeReihenfolge": ["bauernhof", "mine", "markt"],
+      "denkmalSparen": 0,
+      "tauschUnter": 0.09,
+      "regionGegner": 1.53,
+      "regionFuehrer": 0.53,
+      "regionEigen": 0.63,
+      "bonusStaerke": 0.14,
+      "bonusVerlust": 0.62,
+      "bonusRueckzug": 0.72,
+      "bonusSpezial": 0.63,
+      "wertVerzweiflung": 0.23,
+      "abzugMinus": 0.4,
+      "abschneidGefahr": 0,
+      "wertZiel": 0,
+      "zielBau": 0.19,
+      "gebaeudeFolge": []
+    },
+    "bisher": {
       "angriffSicherheit": 0.54,
       "angriffMinUebrig": 2,
       "angriffMinWert": 0.78,
@@ -1319,39 +1501,9 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
       "zugangFaktor": 0.67,
       "knotenFaktor": 0.91,
       "gebaeudeReihenfolge": ["bauernhof", "mine", "markt"]
-    },
-    "bisher": {
-      "angriffSicherheit": 0.54,
-      "angriffMinUebrig": 2,
-      "angriffMinWert": 0.78,
-      "gewichtUeberlebende": 0,
-      "gewichtVerluste": 0,
-      "wertGebiet": 2.31,
-      "wertHauptstadt": 18,
-      "wertDenkmal": 4.29,
-      "wertGebaeude": 1.54,
-      "wertKontinentVoll": 4.53,
-      "wertKontinentNaehe": 2.44,
-      "wertKontinentBrechen": 6.73,
-      "wertNeueRessource": 1.79,
-      "grenzFaktor": 0.08,
-      "schrittTruppen": 2,
-      "nahrungBehalten": 6,
-      "goldBehalten": 3,
-      "eisenBehalten": 0,
-      "bauenMinRestRunden": 0,
-      "karteMindestwert": 0.37,
-      "gewichtStaerke": 1.14,
-      "gegnerKarteQuote": 0.48,
-      "wertFuehrerPunkte": 4.45,
-      "gewichtPunkteAbstand": 0.35,
-      "wertFuehrerArmee": 1.8,
-      "wertFuehrerEinkommen": -0.8,
-      "hauptstadtFaktor": 0.04,
-      "gebaeudeReihenfolge": ["bauernhof", "mine", "markt"]
     }
   },
-  "hinweis": "Computergegner (Paket 9, 17.11.2026; Stufen Paket 9b, 18.11.2026). Die Werte hier sind die Grundwerte = Stufe leicht (bisheriger Computer aus Paket 9). stufen.normal ueberschreibt sie mit Werten, die am 18.11.2026 in rund 7700 Computerpartien gelernt wurden (Evolution: 16 Gewichtssaetze, 30 Generationen, gemischte 4er-Partien auf allen Karten; Pruefung: 1 normal gegen 3 leicht gewinnt 40 % statt 25 %). stufe: Stufe fuer Computerplaetze ohne eigene Angabe. Paket 9d-2 (18.11.2026): normal hat zusaetzlich die 11 neuen Merkmale, gelernt bei festen uebrigen Werten (wertFuehrerGefahr je Punkt Vorsprung des Fuehrenden vor dem Zweiten, sicherheitFuehrer = gegen den Fuehrenden so viel weniger Sicherheit, waffenruhe = Abzug je Punkt Vorsprung fuer Angriffe auf andere, wertKontinentBrechenFuehrer, wertKontinentFastVoll = danach fehlt nur noch 1 Gebiet, restFaktor = nach der Eroberung mindestens restFaktor x staerkste angrenzende Feindarmee uebrig, buendelFaktor = Rekrutieren und Nachziehen zum groessten Grenzstapel, wertAbschneiden je zusaetzlich abgeschnittenes Gegnergebiet, wertFrontKuerzer je eigenes Grenzgebiet weniger, zugangFaktor/knotenFaktor = Soll-Besatzung an Zugaengen eigener ganzer Kontinente bzw. an Versorgungsknoten als Faktor x staerkste angrenzende Feindarmee). bisher = normal aus Paket 9b (nicht im Dialog waehlbar; zum Vergleich in den Testpartien). Neue Merkmale (Grundwert 0): wertFuehrerPunkte (Ziel gehoert dem Spieler mit den meisten Siegpunkten), gewichtPunkteAbstand (je Siegpunkt, den der Besitzer vor dem Computer liegt), wertFuehrerArmee (Besitzer hat die groesste Armee), wertFuehrerEinkommen (Besitzer hat das hoechste Einkommen), hauptstadtFaktor (in der eigenen Hauptstadt bleiben bzw. kommen mindestens hauptstadtFaktor x angrenzende Feindtruppen). pauseMs/pauseSchnellMs: Pause zwischen zwei sichtbaren Computeraktionen (normal/schneller). maxAktionenProZug: Sicherung, danach beendet der Computer den Zug. Angriff nur, wenn die Kampfsimulation (Standardbefehl auf beiden Seiten, Verteidiger zusaetzlich +angriffSicherheit Staerke fuer moegliche Taktikkarten) eine Eroberung mit mindestens angriffMinUebrig Ueberlebenden ergibt; Bewertung = Zielwert + Ueberlebende x gewichtUeberlebende - Verluste x gewichtVerluste. Zielwerte: wertGebiet je Gebiet, wertHauptstadt fuer eine fremde Hauptstadt, wertDenkmal/wertGebaeude fuer Gebaeude, wertKontinentVoll wenn das Gebiet einen eigenen Kontinent vervollstaendigt, wertKontinentNaehe x Anteil schon eigener Gebiete des Kontinents, wertKontinentBrechen wenn ein Gegner den Kontinent ganz haelt, wertNeueRessource fuer einen noch fehlenden Rohstoff. grenzFaktor: Anteil der staerksten feindlichen Nachbararmee, der als Besatzung bleibt. schrittTruppen: Truppen fuer einen Schritt ins Neutrale (mehr, wenn dort Feinde angrenzen). nahrungBehalten/goldBehalten/eisenBehalten: Vorrat, der bei Bankhandel bzw. Rekrutieren bleibt. bauenMinRestRunden: Produktionsgebaeude nur, wenn noch so viele Runden kommen. karteMindestwert: Taktikkarte nur, wenn ihr geschaetzter Wert darueber liegt (gewichtStaerke = Wert eines Staerkepunkts, ein Verlust beim Gegner zaehlt 1). gegnerKarteQuote: angenommene Wahrscheinlichkeit, dass der Gegner eine Taktikkarte statt des Standardbefehls spielt (gemessen in Computerpartien am 17.11.2026: Verteidiger 60 %); damit bewertet der Computer Karten, deren Wirkung von der Gegnerkarte abhaengt (Massierter Angriff, Gegenangriff, Scheinangriff). Rueckzugsfeuer spielt er nur, wenn er sich voraussichtlich zurueckzieht."
+  "hinweis": "Computergegner (Paket 9, 17.11.2026; Stufen Paket 9b, 18.11.2026). Die Werte hier sind die Grundwerte = Stufe leicht (bisheriger Computer aus Paket 9). stufen.normal ueberschreibt sie mit Werten, die am 18.11.2026 in rund 7700 Computerpartien gelernt wurden (Evolution: 16 Gewichtssaetze, 30 Generationen, gemischte 4er-Partien auf allen Karten; Pruefung: 1 normal gegen 3 leicht gewinnt 40 % statt 25 %). stufe: Stufe fuer Computerplaetze ohne eigene Angabe. Paket 9d-2 (18.11.2026): normal hat zusaetzlich die 11 neuen Merkmale, gelernt bei festen uebrigen Werten (wertFuehrerGefahr je Punkt Vorsprung des Fuehrenden vor dem Zweiten, sicherheitFuehrer = gegen den Fuehrenden so viel weniger Sicherheit, waffenruhe = Abzug je Punkt Vorsprung fuer Angriffe auf andere, wertKontinentBrechenFuehrer, wertKontinentFastVoll = danach fehlt nur noch 1 Gebiet, restFaktor = nach der Eroberung mindestens restFaktor x staerkste angrenzende Feindarmee uebrig, buendelFaktor = Rekrutieren und Nachziehen zum groessten Grenzstapel, wertAbschneiden je zusaetzlich abgeschnittenes Gegnergebiet, wertFrontKuerzer je eigenes Grenzgebiet weniger, zugangFaktor/knotenFaktor = Soll-Besatzung an Zugaengen eigener ganzer Kontinente bzw. an Versorgungsknoten als Faktor x staerkste angrenzende Feindarmee). bisher = normal aus Paket 9b (nicht im Dialog waehlbar; zum Vergleich in den Testpartien). Neue Merkmale (Grundwert 0): wertFuehrerPunkte (Ziel gehoert dem Spieler mit den meisten Siegpunkten), gewichtPunkteAbstand (je Siegpunkt, den der Besitzer vor dem Computer liegt), wertFuehrerArmee (Besitzer hat die groesste Armee), wertFuehrerEinkommen (Besitzer hat das hoechste Einkommen), hauptstadtFaktor (in der eigenen Hauptstadt bleiben bzw. kommen mindestens hauptstadtFaktor x angrenzende Feindtruppen). pauseMs/pauseSchnellMs: Pause zwischen zwei sichtbaren Computeraktionen (normal/schneller). maxAktionenProZug: Sicherung, danach beendet der Computer den Zug. Angriff nur, wenn die Kampfsimulation (Standardbefehl auf beiden Seiten, Verteidiger zusaetzlich +angriffSicherheit Staerke fuer moegliche Taktikkarten) eine Eroberung mit mindestens angriffMinUebrig Ueberlebenden ergibt; Bewertung = Zielwert + Ueberlebende x gewichtUeberlebende - Verluste x gewichtVerluste. Zielwerte: wertGebiet je Gebiet, wertHauptstadt fuer eine fremde Hauptstadt, wertDenkmal/wertGebaeude fuer Gebaeude, wertKontinentVoll wenn das Gebiet einen eigenen Kontinent vervollstaendigt, wertKontinentNaehe x Anteil schon eigener Gebiete des Kontinents, wertKontinentBrechen wenn ein Gegner den Kontinent ganz haelt, wertNeueRessource fuer einen noch fehlenden Rohstoff. grenzFaktor: Anteil der staerksten feindlichen Nachbararmee, der als Besatzung bleibt. schrittTruppen: Truppen fuer einen Schritt ins Neutrale (mehr, wenn dort Feinde angrenzen). nahrungBehalten/goldBehalten/eisenBehalten: Vorrat, der bei Bankhandel bzw. Rekrutieren bleibt. bauenMinRestRunden: Produktionsgebaeude nur, wenn noch so viele Runden kommen. karteMindestwert: Taktikkarte nur, wenn ihr geschaetzter Wert darueber liegt (gewichtStaerke = Wert eines Staerkepunkts, ein Verlust beim Gegner zaehlt 1). gegnerKarteQuote: angenommene Wahrscheinlichkeit, dass der Gegner eine Taktikkarte statt des Standardbefehls spielt (gemessen in Computerpartien am 17.11.2026: Verteidiger 60 %); damit bewertet der Computer Karten, deren Wirkung von der Gegnerkarte abhaengt (Massierter Angriff, Gegenangriff, Scheinangriff). Rueckzugsfeuer spielt er nur, wenn er sich voraussichtlich zurueckzieht. Paket 4b-1a (neu, 03.12.2026), neue lernbare Merkmale, Grundwert 0 = aus (der Computer spielt dann wie vorher): denkmalSparen = haelt Rohstoffe fuer das naechste Denkmal zurueck (kein Rekrutieren, kein Bankhandel, keine Produktionsgebaeude und Depots damit), sobald ihm hoechstens dieser Anteil des Denkmalpreises fehlt; gebaeudeFolge = Bau-Folge der Produktionsgebaeude (wird wiederholt; leer = Rangliste gebaeudeReihenfolge); tauschUnter = tauscht im eigenen Zug (Phase Handeln) die schwaechste Handkarte, wenn ihr geschaetzter Grundwert darunter liegt und danach noch goldBehalten Gold bleibt; regionGegner/regionFuehrer/regionEigen = Kontinentwahl bei regionalen Szenarien nach Nutzen (Gebiete der Gegner, Zuschlag fuer den Punktefuehrer, Abzug fuer eigene Gebiete; bei der Handelsmesse umgekehrt); alle 0 = feste Regel aus Paket 3c. Paket 4b-2b (neu, 03.12.2026): charaktere = Abweichungen je Charakter (Eroberer, Baumeister, Stratege), gelten fuer die Stufen in charakterStufen; jeder Computer bekommt beim neuen Spiel zufaellig (fest aus dem Startwert des Spiels) einen Charakter, verdeckt bis zum Spielende (spieler.computerCharakter). Paket 4b-2a (neu, 03.12.2026): stufen.normal neu gelernt (Evolution mit allen Merkmalen, 63 Generationen, Partien 1 Kandidat gegen 3 bisherige normal auf allen Karten bis 72 Gebiete; Pruefung 300 neue Partien: 33,7 % statt 25 %); stufen.bisher = normal vor 4b-2a (Paket 9d-2, zum Vergleich in den Testpartien). Paket 4b-1b (neu, 03.12.2026), ebenfalls Grundwert 0 = aus: bonusStaerke/bonusVerlust/bonusRueckzug/bonusSpezial = Zuschlag auf den geschaetzten Wert einer Taktikkarte je Kategorie; wertVerzweiflung = Kampf bis zum Letzten als Verteidiger, wenn das Gebiet ohnehin verloren ist (Wert je zusaetzlichem Verlust des Angreifers; 0 = nie wie bisher); abzugMinus = Erzwungener Abzug schon mit so viel weniger Vorsprung; abschneidGefahr = Zuschlag beim Rekrutieren und Nachziehen je eigenes Gebiet, das abgeschnitten wuerde, wenn dieses Grenzgebiet faellt (F4); wertZiel = Zuschlag fuer einen Angriff je eigenes offenes Ziel, das die Eroberung erfuellt; zielBau = verfolgt Bauziele (Festungsring: Bunker, Bollwerk: Hauptstadt auffuellen, Logistiknetz: Depots). Paket 4b-2c-1 (neu, 03.12.2026): Stufe leicht = normal mit eingebauten Fehlern (basis: diese Stufe zuerst, dann die eigenen Werte); fehlerUebersehen = Anteil der moeglichen Angriffe, die der Computer in einem Zug uebersieht; fehlerSchaetzung = er verschaetzt sich bei der Kampfsicherheit zufaellig um bis zu so viele Staerkepunkte nach oben oder unten; fehlerKarte = Anteil der Kampfrunden, in denen er die gewaehlte Taktikkarte vergisst und den Standardbefehl spielt (alle 0 = keine Fehler). Die Fehler haengen fest am Spielstand (kein Verbrauch des Spielzufalls). grund = Grundwerte (frueher leicht, Computer aus Paket 9; nicht waehlbar, fuer Tests). Charakter allrounder = keine Abweichung (spielt wie seine Stufe); Charaktere gelten fuer leicht, normal und schwer."
  },
  "einkommen": {
   "proGebiet": 1,
@@ -1396,9 +1548,9 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
    "nahrung": 1
   },
   "denkmal": {
-   "nahrung": 4,
-   "eisen": 4,
-   "gold": 4
+   "nahrung": 5,
+   "eisen": 5,
+   "gold": 5
   },
   "bunker": {
    "eisen": 1
@@ -1407,8 +1559,8 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
  "preisAufschlag": {
   "produktion": { "gold": 2 },
   "produktionJeArt": true,
-  "denkmal": { "nahrung": 2, "eisen": 2, "gold": 2 },
-  "hinweis": "Steigende Preise (Paket 10a, 17.11.2026; je Art seit Paket 9c, 18.11.2026): Jedes Produktionsgebaeude kostet je eigenes, schon vorhandenes Gebaeude derselben Art produktion mehr (erste Mine 4, zweite Mine 6, dritte 8 ... Gold; Bauernhof und Markt zaehlen jeweils fuer sich, das erste jeder Art kostet immer den Grundpreis). produktionJeArt = false: alle drei Arten zusammen gezaehlt (Regel aus Paket 10a); jedes Denkmal kostet je schon gebautes Denkmal des Spielers denkmal mehr (4/4/4, dann 6/6/6). Der Ertrag bleibt gleich."
+  "denkmal": { "nahrung": 5, "eisen": 5, "gold": 5 },
+  "hinweis": "Steigende Preise (Paket 10a, 17.11.2026; je Art seit Paket 9c, 18.11.2026): Jedes Produktionsgebaeude kostet je eigenes, schon vorhandenes Gebaeude derselben Art produktion mehr (erste Mine 4, zweite Mine 6, dritte 8 ... Gold; Bauernhof und Markt zaehlen jeweils fuer sich, das erste jeder Art kostet immer den Grundpreis). produktionJeArt = false: alle drei Arten zusammen gezaehlt (Regel aus Paket 10a); jedes Denkmal kostet je schon gebautes Denkmal des Spielers denkmal mehr (4/4/4, dann 6/6/6). Der Ertrag bleibt gleich. Seit Paket 4a-2 (neu, 03.12.2026): Denkmal 5/5/5, jedes weitere +5/5/5 (zweites 10/10/10; vorher 4/4/4 und +2/2/2)."
  },
  "denkmalMaxProSpieler": 2,
  "rekrutieren": {
@@ -1517,32 +1669,36 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
   "hinweis": "Mehrheiten (Paket 10b, 18.11.2026): meiste Gebiete ab runden(N / kartengroesse.meisteGebieteTeiler) = N / 4 (vorher N / 6), groesste Armee ab 30 Truppen (vorher 20), meiste Gebaeude ab 5 (vorher 4; Denkmaeler zaehlen mit). Den Punkt bekommt nur, wer allein vorn liegt und den Mindestwert erreicht."
  },
  "ziele": {
-  "grosseArmee": 18,
+  "hinweis": "Zahlen der Zielkarten. Seit Paket 4a-3 (neu, 03.12.2026) nachjustiert (Soll-Erfüllung leicht etwa 65 %, mittel 40 %, schwer 30 %): grosseArmee 30 (vorher 18), blitzangriff 4 (2), tieferVorstoss 5 (4), brueckenkoepfe 4 (3), riegel 3 (2), unaufhaltsam 5 (4); neu feuertaufe = Mindestzahl Verteidiger zu Kampfbeginn (4; fehlt der Wert: 1), selbstversorger = Gebiete je Rohstoff (2; fehlt: 1), kessel = abgeschnittene Gebiete in einem Zug (2; fehlt: 1). Die Kartentexte holen die Zahlen über {ziel:name} von hier.",
+  "grosseArmee": 30,
   "baumeister": 3,
   "logistiknetzAbstand": 4,
   "festungsring": 2,
-  "blitzangriff": 2,
+  "blitzangriff": 4,
   "wirtschaftsmacht": 3,
-  "tieferVorstoss": 4,
+  "tieferVorstoss": 5,
   "durchbruch": 6,
   "schatzkammer": 20,
   "bollwerk": 8,
-  "brueckenkoepfe": 3,
+  "brueckenkoepfe": 4,
   "kontinentherr": 1,
   "unbezwingbar": 2,
-  "riegel": 2,
+  "riegel": 3,
   "doppelreich": 2,
-  "unaufhaltsam": 4,
-  "monumente": 2
+  "unaufhaltsam": 5,
+  "monumente": 2,
+  "feuertaufe": 4,
+  "selbstversorger": 2,
+  "kessel": 2
  },
  "kartengroesse": {
   "expansionFaktor": 1.25,
   "meisteGebieteTeiler": 4,
-  "geschlosseneFrontTeiler": 7.5,
+  "geschlosseneFrontTeiler": 6,
   "spezialistTeiler": 12,
-  "versorgungsnetzTeiler": 6,
+  "versorgungsnetzTeiler": 4.5,
   "kontinentbonus": { "gebieteTeiler": 6, "zugangTeiler": 2, "mindestens": 1 },
-  "hinweis": "Kontinentbonus jeder Karte (Formel B1, Paket 10a, 17.11.2026; steht als Zahl in der Kartendatei) = abrunden(Gebiete / kontinentbonus.gebieteTeiler + Zugangsgebiete / kontinentbonus.zugangTeiler), mindestens kontinentbonus.mindestens; Zugangsgebiete = Gebiete mit Verbindung zu einem anderen Kontinent. Werte, die von der Gebietszahl N der geladenen Karte abhängen: Ziel Expansion = abrunden(N / Spielerzahl zu Spielbeginn * expansionFaktor + start.gebieteProSpieler); Mehrheit meiste Gebiete ab runden(N / meisteGebieteTeiler); Ziel Geschlossene Front = runden(N / geschlosseneFrontTeiler); seit Paket 3b (neu) Ziel Spezialist = runden(N / spezialistTeiler) Gebiete mit demselben Rohstoff, Ziel Versorgungsnetz = runden(N / versorgungsnetzTeiler) Gebiete, keines abgeschnitten. Ältere Spielstände mit festen Werten (ziele.expansion, ziele.geschlosseneFront, mehrheiten.meisteGebiete.mindestens) spielen mit diesen weiter."
+  "hinweis": "Kontinentbonus jeder Karte (Formel B1, Paket 10a, 17.11.2026; steht als Zahl in der Kartendatei) = abrunden(Gebiete / kontinentbonus.gebieteTeiler + Zugangsgebiete / kontinentbonus.zugangTeiler), mindestens kontinentbonus.mindestens; Zugangsgebiete = Gebiete mit Verbindung zu einem anderen Kontinent. Werte, die von der Gebietszahl N der geladenen Karte abhängen: Ziel Expansion = abrunden(N / Spielerzahl zu Spielbeginn * expansionFaktor + start.gebieteProSpieler); Mehrheit meiste Gebiete ab runden(N / meisteGebieteTeiler); Ziel Geschlossene Front = runden(N / geschlosseneFrontTeiler); seit Paket 3b (neu) Ziel Spezialist = runden(N / spezialistTeiler) Gebiete mit demselben Rohstoff, Ziel Versorgungsnetz = runden(N / versorgungsnetzTeiler) Gebiete, keines abgeschnitten. Ältere Spielstände mit festen Werten (ziele.expansion, ziele.geschlosseneFront, mehrheiten.meisteGebiete.mindestens) spielen mit diesen weiter. Seit Paket 4a-3 (neu, 03.12.2026): geschlosseneFrontTeiler 6 (vorher 7,5), versorgungsnetzTeiler 4,5 (vorher 6)."
  },
  "spielerfarben": [
   {
@@ -1622,11 +1778,11 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
    "name": "Gegenangriff",
    "kategorie": "staerke",
    "spielbarAls": "verteidiger",
-   "text": "Spielt der Angreifer eine Stärkekarte: +4. Sonst: −1.",
+   "text": "Spielt der Angreifer eine Stärkekarte: +4. Sonst: kein Bonus.",
    "wirkung": {
     "art": "staerke",
     "wennGegnerStaerkekarte": 4,
-    "sonst": -1
+    "sonst": 0
    }
   },
   {
@@ -1676,11 +1832,11 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
    "name": "Scheinangriff",
    "kategorie": "staerke",
    "spielbarAls": "beide",
-   "text": "Senkt einen positiven Stärkebonus der gegnerischen Taktikkarte um bis zu 4. Du selbst: −1. Truppen, Bunker, Versorgung und Szenario bleiben unberührt.",
+   "text": "Senkt einen positiven Stärkebonus der gegnerischen Taktikkarte um bis zu 4. Truppen, Bunker, Versorgung und Szenario bleiben unberührt.",
    "wirkung": {
     "art": "staerkeSenken",
     "maxSenkung": 4,
-    "eigen": -1
+    "eigen": 0
    }
   },
   {
@@ -2415,7 +2571,7 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
    "stapel": "leicht",
    "name": "Große Armee",
    "typ": "zustand",
-   "text": "Besitze insgesamt mindestens 18 Truppen auf dem Spielfeld.",
+   "text": "Besitze insgesamt mindestens {ziel:grosseArmee} Truppen auf dem Spielfeld.",
    "pruefung": {
     "art": "truppenGesamt",
     "einstellung": "grosseArmee"
@@ -2447,7 +2603,7 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
    "stapel": "leicht",
    "name": "Selbstversorger",
    "typ": "zustand",
-   "text": "Kontrolliere mindestens 1 Feld, 1 Berg und 1 Stadt außerhalb deiner Hauptstadt. Es zählen nur Gebiete, die du nicht beim Spielaufbau erhalten hast.",
+   "text": "Kontrolliere je mindestens {ziel:selbstversorger} Felder, Berge und Städte außerhalb deiner Hauptstadt. Es zählen nur Gebiete, die du nicht beim Spielaufbau erhalten hast.",
    "pruefung": {
     "art": "alleRessourcen",
     "nurNachAufbau": true
@@ -2469,7 +2625,7 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
    "stapel": "leicht",
    "name": "Feuertaufe",
    "typ": "ereignis",
-   "text": "Erobere ein gegnerisches Gebiet. Neutrale zählen nicht.",
+   "text": "Erobere ein gegnerisches Gebiet, in dem zu Kampfbeginn mindestens {ziel:feuertaufe} Truppen standen. Neutrale zählen nicht.",
    "pruefung": {
     "art": "ereignis"
    }
@@ -2500,7 +2656,7 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
    "stapel": "leicht",
    "name": "Brückenköpfe",
    "typ": "zustand",
-   "text": "Kontrolliere Gebiete in mindestens 3 Kontinenten.",
+   "text": "Kontrolliere Gebiete in mindestens {ziel:brueckenkoepfe} Kontinenten.",
    "pruefung": {
     "art": "kontinenteBesetzt",
     "einstellung": "brueckenkoepfe"
@@ -2533,7 +2689,7 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
    "stapel": "mittel",
    "name": "Blitzangriff",
    "typ": "ereignis",
-   "text": "Erobere in einem Zug mindestens 2 gegnerische Gebiete. Neutrale zählen nicht.",
+   "text": "Erobere in einem Zug mindestens {ziel:blitzangriff} gegnerische Gebiete. Neutrale zählen nicht.",
    "pruefung": {
     "art": "ereignis",
     "einstellung": "blitzangriff"
@@ -2555,7 +2711,7 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
    "stapel": "mittel",
    "name": "Tiefer Vorstoß",
    "typ": "zustand",
-   "text": "Kontrolliere ein versorgtes Gebiet, das mindestens 4 Gebiete von deiner nächsten Hauptstadt und deinem nächsten Depot entfernt ist.",
+   "text": "Kontrolliere ein versorgtes Gebiet, das mindestens {ziel:tieferVorstoss} Gebiete von deiner nächsten Hauptstadt und deinem nächsten Depot entfernt ist.",
    "pruefung": {
     "art": "tieferVorstoss",
     "einstellung": "tieferVorstoss"
@@ -2608,7 +2764,7 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
    "stapel": "mittel",
    "name": "Riegel",
    "typ": "ereignis",
-   "text": "Erobere ein Gebiet, wodurch ein Gegner mindestens 2 weitere Gebiete abgeschnitten bekommt.",
+   "text": "Erobere ein Gebiet, wodurch ein Gegner mindestens {ziel:riegel} weitere Gebiete abgeschnitten bekommt.",
    "pruefung": {
     "art": "ereignis",
     "einstellung": "riegel"
@@ -2630,7 +2786,7 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
    "stapel": "schwer",
    "name": "Kessel",
    "typ": "ereignis",
-   "text": "Erobere ein Gebiet, dessen Verteidiger zu Kampfbeginn abgeschnitten war.",
+   "text": "Erobere in einem Zug mindestens {ziel:kessel} Gebiete, deren Verteidiger zu Kampfbeginn abgeschnitten waren.",
    "pruefung": {
     "art": "ereignis"
    }
@@ -2703,7 +2859,7 @@ body.mit-feld #rohleiste, body.mit-feld #infokarte, body.mit-fenster #infokarte 
    "stapel": "schwer",
    "name": "Unaufhaltsam",
    "typ": "ereignis",
-   "text": "Erobere in einem Zug mindestens 4 gegnerische Gebiete. Neutrale zählen nicht.",
+   "text": "Erobere in einem Zug mindestens {ziel:unaufhaltsam} gegnerische Gebiete. Neutrale zählen nicht.",
    "pruefung": {
     "art": "ereignis",
     "einstellung": "unaufhaltsam"
@@ -3051,7 +3207,7 @@ const Spielstand = (() => {
       modus, ...(freieW ? { modusWerte: freieW } : {}), zufall: (saat ?? Math.floor(Math.random() * 2 ** 32)) >>> 0,
       phase: "aufbau", schritt: "hauptstadt", runde: 0, aktiv: 0,
       spieler: spieler.map((p, i) => ({
-        name: namen[i], farbe: p.farbe, ...(p.computer ? { computer: true, ...(p.computerStufe ? { computerStufe: p.computerStufe } : {}) } : {}), ...(p.online && !p.computer ? { online: true } : {}),
+        name: namen[i], farbe: p.farbe, ...(p.computer ? { computer: true, ...(p.computerStufe ? { computerStufe: p.computerStufe } : {}), ...(p.computerCharakter ? { computerCharakter: p.computerCharakter } : {}) } : {}), ...(p.online && !p.computer ? { online: true } : {}),
         ressourcen: { nahrung: 0, eisen: 0, gold: 0 },
         hand: [], ziele: [], erfuellteZiele: [],
         hauptstadt: null, exilHauptstadt: null, startgebiete: [], gebietskarten: [], ausgeschieden: false
@@ -3064,6 +3220,15 @@ const Spielstand = (() => {
       kartenAngesehen: [],
       protokoll: []
     };
+    // Paket 4b-2b (neu): jeder Computer ohne Angabe bekommt verdeckt einen Charakter – fest aus dem Startwert des Spiels und dem
+    // Platz berechnet, damit der Zufallsstrom des Spiels unverändert bleibt; computerCharakter: "" in der Angabe = keiner
+    const charaktere = Object.keys(E.computer?.charaktere || {}).sort();
+    if (charaktere.length) s.spieler.forEach((p, i) => {
+      if (!p.computer || (spieler[i] && "computerCharakter" in spieler[i])) return;
+      let h = (s.zufall ^ Math.imul(i + 1, 2654435761)) >>> 0;
+      h = Math.imul(h ^ (h >>> 16), 2246822507) >>> 0; h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0; h = (h ^ (h >>> 16)) >>> 0;
+      p.computerCharakter = charaktere[h % charaktere.length];
+    });
     s.stapel.gebietskarten = mische(s, [...karte.gebiete.keys()]);
     protokoll(s, `Neues Spiel (${modusWerte(s, E).name}) mit ${s.spieler.map(p => p.name).join(", ")}.`);
     // Einträge vor der ersten Aktion gehören zum Aufbau (sonst stünden sie im Protokoll unter „Sonstiges“)
@@ -4965,9 +5130,11 @@ const Wertung = (() => {
         return null;
       }
       case "alleRessourcen": {
-        const da = new Set(eig.filter(id => !ausAufbau(p, id) && p.exilHauptstadt !== id).map(id => karte.gebiete.get(id).ressource));
+        // Paket 4a-3 (neu): je Rohstoff mindestens Z.selbstversorger Gebiete (fehlt der Wert: 1)
+        const je = Math.max(1, Z.selbstversorger || 1), zahl = {};
+        for (const id of eig.filter(id => !ausAufbau(p, id) && p.exilHauptstadt !== id)) { const r = karte.gebiete.get(id).ressource; zahl[r] = (zahl[r] || 0) + 1; }
         const alle = [...karte.ressourcen.keys()];
-        return alle.every(r => da.has(r)) ? "je ein Gebiet jeder Ressource" : null;
+        return alle.every(r => (zahl[r] || 0) >= je) ? (je === 1 ? "je ein Gebiet jeder Ressource" : `je ${je} Gebiete jeder Ressource`) : null;
       }
       case "gebaeude": { const n = gebaeudeZahl(s, E, i); return n >= Z.baumeister ? `${n} Gebäude` : null; }
       case "depotAbstand": {
@@ -5033,10 +5200,17 @@ const Wertung = (() => {
       return n >= E.ziele.blitzangriff ? { spieler: b.angreifer, text: `${n} gegnerische Gebiete in einem Zug erobert` } : null;
     },
     strategischer_schlag: (s, E, b, ort) => b.ausgang === "erobert" && (b.start?.gebaeude === "depot" || b.start?.bunker) ? { spieler: b.angreifer, text: `${ort} mit ${b.start.gebaeude === "depot" ? "Depot" : "Bunker"} erobert` } : null,
-    kessel: (s, E, b, ort) => b.ausgang === "erobert" && b.start?.abgeschnitten ? { spieler: b.angreifer, text: `das abgeschnittene ${ort} erobert` } : null,
+    kessel: (s, E, b, ort) => {
+      // Paket 4a-3 (neu): in einem Zug mindestens E.ziele.kessel Gebiete erobern, deren Verteidiger zu Kampfbeginn abgeschnitten war (fehlt der Wert: 1)
+      if (b.ausgang !== "erobert" || !b.start?.abgeschnitten) return null;
+      const soll = Math.max(1, E.ziele?.kessel || 1);
+      const n = (s.zug?.kaempfe || []).filter(k => k.angreifer === b.angreifer && k.ausgang === "erobert" && k.start?.abgeschnitten).length;
+      return n >= soll ? { spieler: b.angreifer, text: soll === 1 ? `das abgeschnittene ${ort} erobert` : `${n} abgeschnittene Gebiete in einem Zug erobert` } : null;
+    },
     hauptstadtsturm: (s, E, b, ort) => b.ausgang === "erobert" && hauptstaedte(s).includes(b.nach) && s.spieler[b.angreifer].hauptstadt !== b.nach ? { spieler: b.angreifer, text: `die Hauptstadt ${ort} erobert` } : null,
     // ---- Paket 3b (neu) ----
-    feuertaufe: (s, E, b, ort) => b.ausgang === "erobert" ? { spieler: b.angreifer, text: `${ort} erobert` } : null,
+    // Paket 4a-3 (neu): zu Kampfbeginn standen dort mindestens E.ziele.feuertaufe Truppen (fehlt der Wert: 1)
+    feuertaufe: (s, E, b, ort) => b.ausgang === "erobert" && (b.start?.truppenD ?? 1) >= Math.max(1, E.ziele?.feuertaufe || 1) ? { spieler: b.angreifer, text: `${ort} erobert (${b.start?.truppenD ?? 1} Verteidiger)` } : null,
     unaufhaltsam: (s, E, b) => {
       if (b.ausgang !== "erobert") return null;
       const n = (s.zug?.kaempfe || []).filter(k => k.angreifer === b.angreifer && k.ausgang === "erobert").length;
@@ -5151,7 +5325,22 @@ const Computer = (() => {
   let aktuell = null;
   const C = E => aktuell || E.computer || {};
   /** Grundwerte mit den Abweichungen der Stufe. */
-  function gewichte(E, stufe) { const c = E.computer || {}; return { ...c, ...(c.stufen?.[stufe] || {}) }; }
+  function gewichte(E, stufe, charakter = null) {
+    const c = E.computer || {}, st = c.stufen?.[stufe] || {}, basis = st.basis && st.basis !== stufe ? c.stufen?.[st.basis] || {} : {};
+    return { ...c, ...basis, ...st, ...(charakter ? c.charaktere?.[charakter] || {} : {}) };
+  }
+  /** Paket 4b-2c-1 (neu): fester Zufallswert 0…1 aus dem Spielstand (verbraucht den Spielzufall nicht) – für die Fehler der Stufe „leicht“. */
+  function wurf(s, ...teile) {
+    let h = (s.zufall ^ Math.imul((s.runde | 0) + 1, 0x9E3779B1)) >>> 0;
+    for (const x of teile) { const w = String(x); for (let k = 0; k < w.length; k++) h = Math.imul(h ^ w.charCodeAt(k), 16777619) >>> 0; h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; }
+    h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0;
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  /** Paket 4b-2b (neu): Charakter eines Computers, wenn er für seine Stufe gilt (vertretene Online-Plätze haben keinen). */
+  function charakterVon(s, E, i) {
+    const p = s?.spieler?.[i], ch = p?.computer ? p.computerCharakter : null;
+    return ch && E.computer?.charaktere?.[ch] && (E.computer.charakterStufen || ["normal"]).includes(stufeVon(s, E, i)) ? ch : null;
+  }
   function stufeVon(s, E, i) { const p = s?.spieler?.[i]; return p?.computerStufe || (p?.vertretung ? E.online?.vertretungStufe : null) || E.computer?.stufe || "normal"; }
   const zahl = (x, d = 0) => (typeof x === "number" && isFinite(x) ? x : d);
 
@@ -5303,6 +5492,43 @@ const Computer = (() => {
     return Math.max(hs, soll);
   }
 
+  /** Paket 4b-1b (neu, F4): Wie viele eigene Gebiete würden abgeschnitten, wenn dieses Gebiet fällt? (je Lage zwischengespeichert) */
+  function gefahrVon(s, karte, E, lage, id) {
+    lage.gefahr = lage.gefahr || new Map();
+    if (lage.gefahr.has(id)) return lage.gefahr.get(id);
+    lage.abgVorher = lage.abgVorher ?? abgeschnittenZahl(s, karte, E, lage.spieler);
+    const n = Math.max(0, abgeschnittenZahl(s, karte, E, lage.spieler, { id, besitzer: null }) - lage.abgVorher);
+    lage.gefahr.set(id, n);
+    return n;
+  }
+  /** Paket 4b-1b (neu): Wie viele eigene offene Ziele erfüllt die Eroberung von nach? (nur eigene Ziele und öffentliche Lage) */
+  function zielTreffer(s, karte, E, D, i, nach) {
+    if (!D) return 0;
+    const p = s.spieler[i], erf = p.erfuellteZiele || [], offen = (p.ziele || []).filter(z => !erf.includes(z));
+    if (!offen.length || erf.length >= zahl(E.siegpunkte?.maxZiele, 3)) return 0;
+    const g = s.gebiete[nach], b = g.besitzer, Z = E.ziele || {}, gegner = b !== null && b !== i && g.truppen >= 1;
+    const erobert = (s.zug?.kaempfe || []).filter(k => k.angreifer === i && k.ausgang === "erobert");
+    let x = null, n = 0;
+    for (const zid of offen) {
+      const id = String(zid).split("#")[0], def = D.ziele.find(z => z.id === id);
+      if (!def) continue;
+      let ok = false;
+      if (id === "feuertaufe") ok = gegner && g.truppen >= Math.max(1, Z.feuertaufe || 1);
+      else if (id === "hauptstadtsturm") ok = gegner && s.spieler.some((q, j) => j !== i && q.hauptstadt === nach);
+      else if (id === "strategischer_schlag") ok = gegner && (g.gebaeude === "depot" || !!g.bunker);
+      else if (id === "blitzangriff") ok = gegner && erobert.length + 1 >= zahl(Z.blitzangriff, 2);
+      else if (id === "unaufhaltsam") ok = gegner && erobert.length + 1 >= zahl(Z.unaufhaltsam, 4);
+      else if (id === "vernichter") ok = gegner && Spielstand.gebieteVon(s, b).filter(y => s.gebiete[y].truppen >= 1).length === 1;
+      else if (id === "kessel") ok = gegner && Bewegung.zustand(s, karte, E, nach)?.art === "abgeschnitten" && erobert.filter(k => k.start?.abgeschnitten).length + 1 >= Math.max(1, Z.kessel || 1);
+      else if (id === "riegel") ok = gegner && abgeschnittenZahl(s, karte, E, b, { id: nach, besitzer: i }) - abgeschnittenZahl(s, karte, E, b) >= zahl(Z.riegel, 2);
+      else if (def.typ === "zustand") {
+        x = x || { ...s, gebiete: { ...s.gebiete, [nach]: { ...g, besitzer: i, truppen: 1 } } };
+        ok = !Wertung.zustand(s, karte, E, D, i, def) && !!Wertung.zustand(x, karte, E, D, i, def);
+      }
+      if (ok) n++;
+    }
+    return n;
+  }
   /** Wie wertvoll ist es für Spieler i, dieses Gebiet zu nehmen? */
   function zielWert(s, karte, E, i, nach, D) {
     const c = C(E), g = s.gebiete[nach], geb = karte.gebiete.get(nach);
@@ -5343,6 +5569,7 @@ const Computer = (() => {
       w += zahl(c.wertFrontKuerzer) * (vorher - nachher);
     }
     if (!eigeneRessourcen(s, karte, i).has(geb.ressource)) w += zahl(c.wertNeueRessource);
+    if (zahl(c.wertZiel)) w += zahl(c.wertZiel) * zielTreffer(s, karte, E, D, i, nach);   // Paket 4b-1b (neu)
     return w;
   }
 
@@ -5405,7 +5632,18 @@ const Computer = (() => {
       (außer einem selbst) die meisten Gebiete hat; bei einer guten der Kontinent mit den meisten eigenen Gebieten.
       Gleichstand: der erste Kontinent der Karte. Nur öffentliche Angaben. */
   function region(s, karte, E, D, i) {
-    const w = Runde.wirkung(s, D), konts = [...karte.kontinente.keys()];
+    const w = Runde.wirkung(s, D), konts = [...karte.kontinente.keys()], c = C(E);
+    const gG = Number(c.regionGegner) || 0, gF = Number(c.regionFuehrer) || 0, gE = Number(c.regionEigen) || 0;   // (zahl ist hier unten lokal belegt)
+    if (gG || gF || gE) {
+      // Paket 4b-1a (neu): gelernte Wahl nach Nutzen; schlechte Karte: Gegnergebiete (Punktefuehrer mit Zuschlag) treffen,
+      // eigene meiden; Handelsmesse umgekehrt. Gleichstand: der erste Kontinent der Karte.
+      const aktiv = Wertung.punkte(s, karte, E).liste.filter(r => !r.ausgeschieden && r.spieler !== i);
+      const maxP = aktiv.length ? Math.max(...aktiv.map(r => r.summe)) : null;
+      const anz = (k, j) => (karte.gebieteVon.get(k) || []).filter(id => s.gebiete[id].besitzer === j && s.gebiete[id].truppen >= 1).length;
+      const vz = w.regional === "gut" ? -1 : 1;
+      const wert = k => vz * (aktiv.reduce((n, r) => n + anz(k, r.spieler) * (gG + (r.summe === maxP ? gF : 0)), 0) - gE * anz(k, i));
+      return konts.reduce((best, k) => (wert(k) > wert(best) ? k : best), konts[0]);
+    }
     let ziel = i;
     if (w.regional !== "gut") {
       const pk = Wertung.punkte(s, karte, E).liste.filter(r => !r.ausgeschieden && r.spieler !== i);
@@ -5425,6 +5663,56 @@ const Computer = (() => {
     return weg;
   }
 
+  /** Paket 4b-1b (neu): hat Spieler i dieses Ziel offen (eigene Ziele darf er kennen)? */
+  function offenesZiel(s, i, id) {
+    const p = s.spieler[i], erf = p.erfuellteZiele || [];
+    return (p.ziele || []).some(z => String(z).split("#")[0] === id && !erf.includes(z));
+  }
+  // ---------- Paket 4b-1a (neu): Sparen, Bau-Folge, Kartentausch ----------
+  /** Was der Computer fürs nächste Denkmal zurückhält (je Rohstoff): sobald ihm höchstens denkmalSparen × Preis fehlt; 0 = aus. */
+  function denkmalReserve(s, E, D, i) {
+    const c = C(E), a = zahl(c.denkmalSparen), leer = { nahrung: 0, eisen: 0, gold: 0 }, p = s.spieler[i];
+    if (!(a > 0) || (p.gebauteDenkmaeler || 0) >= E.denkmalMaxProSpieler) return leer;
+    if (!Spielstand.gebieteVon(s, i).some(id => s.gebiete[id].truppen >= 1 && !s.gebiete[id].gebaeude && !istHauptstadtVon(s, i, id))) return leer;
+    const dm = denkmalPreis(s, E, D, i), summe = RES.reduce((n, k) => n + (dm[k] || 0), 0);
+    const fehlt = RES.reduce((n, k) => n + Math.max(0, (dm[k] || 0) - p.ressourcen[k]), 0);
+    if (!summe || fehlt > a * summe) return leer;
+    return Object.fromEntries(RES.map(k => [k, Math.min(p.ressourcen[k], dm[k] || 0)]));
+  }
+  /** Reihenfolge der Produktionsgebäude: gelernte Bau-Folge (wiederholt; zuerst die Art, die laut Folge als Nächstes
+      fehlt, dann die weiteren) oder ohne Folge die Rangliste gebaeudeReihenfolge. */
+  function folgeArten(s, E, i, c) {
+    const f = Array.isArray(c.gebaeudeFolge) && c.gebaeudeFolge.length ? c.gebaeudeFolge : null;
+    if (!f) return c.gebaeudeReihenfolge || ["mine", "markt", "bauernhof"];
+    const t = {}, liste = [];
+    for (let n = 0; n < f.length * 10 && liste.length < 3; n++) {
+      const x = f[n % f.length]; t[x] = (t[x] || 0) + 1;
+      if (t[x] > Runde.produktionsgebaeude(s, E, i, x) && !liste.includes(x)) liste.push(x);
+    }
+    return liste;
+  }
+  /** Geschätzter Grundwert einer Handkarte ohne Kampflage (für den Tausch): wie kartenWert, aber Bedingungen halb gewertet. */
+  function kartenGrundwert(E, D, id) {
+    const d = Kampf.kartenDef(D, id), w = d?.wirkung || {}, cfg = C(E), gs = zahl(cfg.gewichtStaerke, 0.5), q = zahl(cfg.gegnerKarteQuote, 0.6);
+    const extra = zahl(w.gegnerZusatz) - zahl(w.eigenZusatz) + zahl(w.eigenWeniger) - zahl(w.verursachtWeniger);
+    let v;
+    if (w.art === "staerke") v = ("wennGegnerStandard" in w ? w.wennGegnerStandard * (1 - q) + w.wennGegnerKarte * q
+      : "wennGegnerStaerkekarte" in w ? w.wennGegnerStaerkekarte * 0.1 + zahl(w.sonst) * 0.9 : zahl(w.wert)) * gs + extra;
+    else if (w.art === "staerkeSenken") v = (zahl(w.eigen) + 0.1 * zahl(w.maxSenkung)) * gs;
+    else if (w.art === "verlust") v = w.verursachtFaktor || w.danachAlleTot ? 0 : extra + 0.2 * zahl(w.gegnerkartenZusatzWeniger);
+    else v = 0.5 + extra;
+    return w.bedingung ? v * 0.5 : v;
+  }
+  /** Taktikkarte tauschen (Paket 3a): die schwächste Handkarte, wenn ihr Grundwert unter tauschUnter liegt; 0 = nie. */
+  function tauschOption(s, E, D, i) {
+    const c = C(E), grenze = zahl(c.tauschUnter);
+    if (!(grenze > 0) || Runde.tauschGrund(s, E, i)) return null;
+    const p = s.spieler[i], kosten = E.taktik?.tausch?.kosten || {};
+    if (p.ressourcen.gold - (kosten.gold || 0) < zahl(c.goldBehalten, 8)) return null;
+    const w = bester(p.hand, k => -kartenGrundwert(E, D, k));
+    return w && kartenGrundwert(E, D, w) < grenze ? { aktion: "taktikTauschen", wert: { karte: w } } : null;
+  }
+
   // ---------- Zug: Handeln ----------
   function handelAktion(s, karte, E, D, i) {
     const p = s.spieler[i], r = p.ressourcen, c = C(E), w = Runde.wirkung(s, D), kurs = w.bankKurs || E.handel.bankKurs;
@@ -5439,8 +5727,12 @@ const Computer = (() => {
         return { aktion: "bankhandel", wert: { gib, nimm, anzahl: 1 } };
       }
     }
-    if (r.nahrung - zahl(c.nahrungBehalten, 4) >= kurs) return { aktion: "bankhandel", wert: { gib: "nahrung", nimm: "eisen", anzahl: Math.floor((r.nahrung - zahl(c.nahrungBehalten, 4)) / kurs) } };
-    if (r.gold - zahl(c.goldBehalten, 8) >= kurs) return { aktion: "bankhandel", wert: { gib: "gold", nimm: "eisen", anzahl: Math.floor((r.gold - zahl(c.goldBehalten, 8)) / kurs) } };
+    const spar = denkmalReserve(s, E, D, i), aN = angriffsNahrung(s, karte, E, i), nB = Math.max(zahl(c.nahrungBehalten, 4), spar.nahrung, aN), gB = Math.max(zahl(c.goldBehalten, 8), spar.gold);
+    // Paket 4b-3 (neu): fehlt Nahrung zum Angreifen, Gold bzw. Eisen dafür eintauschen
+    if (aN > r.nahrung && r.gold - gB >= kurs) return { aktion: "bankhandel", wert: { gib: "gold", nimm: "nahrung", anzahl: Math.min(Math.floor((r.gold - gB) / kurs), Math.ceil((aN - r.nahrung) / 1)) } };
+    if (aN > r.nahrung && r.eisen >= kurs) return { aktion: "bankhandel", wert: { gib: "eisen", nimm: "nahrung", anzahl: Math.min(Math.floor(r.eisen / kurs), aN - r.nahrung) } };
+    if (r.nahrung - nB >= kurs) return { aktion: "bankhandel", wert: { gib: "nahrung", nimm: "eisen", anzahl: Math.floor((r.nahrung - nB) / kurs) } };
+    if (r.gold - gB >= kurs) return { aktion: "bankhandel", wert: { gib: "gold", nimm: "eisen", anzahl: Math.floor((r.gold - gB) / kurs) } };
     if (r.nahrung < 1 && r.eisen >= kurs + 2) return { aktion: "bankhandel", wert: { gib: "eisen", nimm: "nahrung", anzahl: 1 } };
     return { aktion: "phaseWeiter" };
   }
@@ -5450,11 +5742,14 @@ const Computer = (() => {
     const A = Spielstand.abstaende(karte);
     const feindGebiete = Object.keys(s.gebiete).filter(id => s.gebiete[id].besitzer !== null && s.gebiete[id].besitzer !== i && s.gebiete[id].truppen >= 1);
     const orte = lage.eigene.filter(id => Runde.rekrutierGrund(s, karte, E, i, id) === null);
+    const bollwerkOrt = zahl(C(E).zielBau) > 0 && offenesZiel(s, i, "bollwerk") ? (() => { const hs = s.spieler[i].exilHauptstadt || s.spieler[i].hauptstadt;
+      return hs && s.gebiete[hs]?.besitzer === i && s.gebiete[hs].truppen < zahl(E.ziele?.bollwerk, 8) ? hs : null; })() : null;
     return bester(orte, id => {
       const f = lage.info.get(id);
       const soll = sollBesatzung(s, karte, E, lage, id);
       if (soll > s.gebiete[id].truppen) return 1000 + soll - s.gebiete[id].truppen;
-      if (f.feind) return 100 + f.feindTruppen + f.feind * 2 + zahl(C(E).buendelFaktor) * s.gebiete[id].truppen;
+      if (bollwerkOrt === id) return 900;   // Paket 4b-1b (neu): Ziel Bollwerk
+      if (f.feind) return 100 + f.feindTruppen + f.feind * 2 + zahl(C(E).buendelFaktor) * s.gebiete[id].truppen + (zahl(C(E).abschneidGefahr) ? zahl(C(E).abschneidGefahr) * gefahrVon(s, karte, E, lage, id) : 0);
       const naechster = feindGebiete.length ? Math.min(...feindGebiete.map(x => A.get(id)?.get(x) ?? 99)) : 99;
       return 50 - naechster + (f.neutral ? 1 : 0);
     });
@@ -5478,21 +5773,35 @@ const Computer = (() => {
     if (Runde.preis(s, E, D, i, "bunker").rabatt) { const ort = bedroht.find(id => kann(id, "bunker")); if (ort) return { aktion: "bauen", wert: { gebiet: ort, art: "bunker" } }; }
     const hs = p.exilHauptstadt || p.hauptstadt;
     if (hs && lage.info.has(hs) && lage.info.get(hs).feindTruppen >= s.gebiete[hs].truppen && kann(hs, "bunker")) return { aktion: "bauen", wert: { gebiet: hs, art: "bunker" } };
+    // Paket 4b-1b (neu): Bauziele verfolgen (zielBau)
+    if (zahl(c.zielBau) > 0) {
+      if (offenesZiel(s, i, "festungsring") && lage.eigene.filter(id => s.gebiete[id].bunker).length < zahl(E.ziele?.festungsring, 2)) {
+        const ort = bedroht.find(id => kann(id, "bunker")) || sicher.find(id => kann(id, "bunker"));
+        if (ort) return { aktion: "bauen", wert: { gebiet: ort, art: "bunker" } };
+      }
+      const depots = lage.eigene.filter(id => s.gebiete[id].gebaeude === "depot");
+      if (offenesZiel(s, i, "logistiknetz") && depots.length < 2) {
+        const A = Spielstand.abstaende(karte), quelle = depots[0] || hs;
+        const ort = bester(lage.eigene.filter(id => kann(id, "depot")), id => (quelle ? (A.get(quelle)?.get(id) ?? 0) : 0));
+        if (ort && (!quelle || (A.get(quelle)?.get(ort) ?? 0) >= zahl(E.ziele?.logistiknetzAbstand, 4))) return { aktion: "bauen", wert: { gebiet: ort, art: "depot" } };
+      }
+    }
     // 4. Produktionsgebäude, solange sie sich noch lohnen
-    if (rest >= zahl(c.bauenMinRestRunden, 3)) {
-      for (const art of c.gebaeudeReihenfolge || ["mine", "markt", "bauernhof"]) {
+    const spar = denkmalReserve(s, E, D, i), spart = RES.some(k => spar[k] > 0);   // Paket 4b-1a (neu)
+    if (!spart && rest >= zahl(c.bauenMinRestRunden, 3)) {
+      for (const art of folgeArten(s, E, i, c)) {
         const ort = sicher.find(id => kann(id, art));
         if (ort) return { aktion: "bauen", wert: { gebiet: ort, art } };
       }
     }
     // 5. Versorgungsdepot für abgeschnittene oder weit entfernte Gebiete
     const vs = Runde.versorgung(s, karte, E, i), weit = lage.eigene.filter(id => !vs.has(id) || vs.get(id) >= E.versorgung.reichweite - 1);
-    if (weit.length && rest >= zahl(c.bauenMinRestRunden, 3)) {
+    if (!spart && weit.length && rest >= zahl(c.bauenMinRestRunden, 3)) {
       const ort = bester(lage.eigene.filter(id => vs.has(id) && vs.get(id) >= 2 && kann(id, "depot")), id => weit.filter(x => (Spielstand.abstaende(karte).get(id)?.get(x) ?? 99) <= 2).length * 2 + vs.get(id));
       if (ort) return { aktion: "bauen", wert: { gebiet: ort, art: "depot" } };
     }
     // 6. Rekrutieren mit allem Eisen am vordersten Rekrutierungsort
-    const eisen = p.ressourcen.eisen - zahl(c.eisenBehalten);
+    const eisen = p.ressourcen.eisen - Math.max(zahl(c.eisenBehalten), spar.eisen);
     if (eisen >= 1) {
       const ort = rekrutierOrt(s, karte, E, i, lage);
       if (ort) return { aktion: "rekrutieren", wert: { gebiet: ort, eisen } };
@@ -5512,6 +5821,8 @@ const Computer = (() => {
         const g = s.gebiete[nach];
         if (g.besitzer === null || g.besitzer === i || g.truppen < 1) continue;
         if (Kampf.angriffsGrund(s, karte, E, D, i, von, nach)) continue;
+        // Paket 4b-2c-1 (neu): „leicht“ übersieht manche Angriffe
+        if (zahl(c.fehlerUebersehen) > 0 && wurf(s, "u", i, von, nach) < zahl(c.fehlerUebersehen)) continue;
         let n = Math.min(Kampf.maxAngreifer(s, E, von), s.gebiete[von].truppen - Math.max(1, sollBesatzung(s, karte, E, lage, von)));
         while (n >= 1 && Bewegung.schrittKosten(s, E, D, i, n, false).nahrung > p.ressourcen.nahrung) n -= E.bewegung.truppenProNahrung;
         if (n < 1) continue;
@@ -5519,6 +5830,7 @@ const Computer = (() => {
         // Paket 9d-2 (a): gegen den Führenden darf der Angriff um sicherheitFuehrer unsicherer sein
         let sicherheit = zahl(c.angriffSicherheit, 2);
         if (zahl(c.sicherheitFuehrer)) { const f = fuehrer(s, karte, E, D); if (f.punkte[g.besitzer] === f.maxPunkte && f.vorsprung > 0) sicherheit -= zahl(c.sicherheitFuehrer); }
+        if (zahl(c.fehlerSchaetzung) > 0) sicherheit += zahl(c.fehlerSchaetzung) * (2 * wurf(s, "s", i, von, nach) - 1);   // Paket 4b-2c-1 (neu): verschätzt sich
         const sim = simuliere(E, n, g.truppen, {
           schutz: g.bunker ? g.schutzpunkte : 0, runden,
           bonusA: w.angreiferBonus || 0, bonusD: sicherheit,
@@ -5568,7 +5880,7 @@ const Computer = (() => {
       const z = Bewegung.ziele(s, karte, E, i, von);
       if (z.grund) continue;
       const kand = [...z.frei].filter(id => rand.has(id) && vs.has(id));
-      const nach = bester(kand, id => { const x = lage.info.get(id); return (sollBesatzung(s, karte, E, lage, id) > s.gebiete[id].truppen ? 2000 : 0) + (x.feind ? 1000 : 0) + x.feindTruppen - s.gebiete[id].truppen + zahl(C(E).buendelFaktor) * s.gebiete[id].truppen; });
+      const nach = bester(kand, id => { const x = lage.info.get(id); return (sollBesatzung(s, karte, E, lage, id) > s.gebiete[id].truppen ? 2000 : 0) + (x.feind ? 1000 : 0) + x.feindTruppen - s.gebiete[id].truppen + zahl(C(E).buendelFaktor) * s.gebiete[id].truppen + (zahl(C(E).abschneidGefahr) && x.feind ? zahl(C(E).abschneidGefahr) * gefahrVon(s, karte, E, lage, id) : 0); });
       if (nach) return { von, nach, truppen: n };
     }
     return null;
@@ -5577,7 +5889,7 @@ const Computer = (() => {
   function zugAktion(s, karte, E, D, i, imZug) {
     if (imZug > zahl(C(E).maxAktionenProZug, 400)) return { aktion: "zugBeenden" };
     const ph = s.zug.phase;
-    if (ph === "handeln") return handelAktion(s, karte, E, D, i);
+    if (ph === "handeln") return tauschOption(s, E, D, i) || handelAktion(s, karte, E, D, i);
     const lage = lageVon(s, karte, i);
     if (ph === "bauen") return bauAktion(s, karte, E, D, i, lage);
     const a = angriffsOption(s, karte, E, D, i, lage);
@@ -5590,8 +5902,21 @@ const Computer = (() => {
   }
 
   // ---------- Kampf ----------
-  /** Geschätzter Wert einer Taktikkarte in dieser Lage (nur eigene Hand und öffentliche Lage). */
+  /** Paket 4b-1b (neu): Wert einer Taktikkarte = fester Schätzwert plus gelernter Zuschlag je Kategorie; Kampf bis zum
+      Letzten als Verteidiger, wenn das Gebiet ohnehin verloren ist (wertVerzweiflung je zusätzlichem Verlust des Angreifers). */
   function kartenWert(s, karte, E, D, seite, handId) {
+    const cfg = C(E), c = Kampf.kartenDef(D, handId), w = c?.wirkung || {};
+    let v = kartenWertBasis(s, karte, E, D, seite, handId);
+    if ((w.verursachtFaktor || w.danachAlleTot) && seite === "d" && zahl(cfg.wertVerzweiflung) > 0) {
+      const k = s.kampf, g = s.gebiete[k.nach];
+      const sim = simuliere(E, k.truppenA, g.truppen, { schutz: g.bunker ? g.schutzpunkte : 0, runden: k.maxRunden - k.runde + 1, malusD: k.abgD ? E.versorgung.abgeschnittenMalus : 0 });
+      if (sim.erobert) v = zahl(cfg.wertVerzweiflung) * Math.ceil((g.truppen + E.kampf.verteidigerBonus) / E.kampf.verlustTeiler) * (zahl(w.verursachtFaktor, 2) - 1);
+    }
+    const kat = { staerke: "bonusStaerke", verlust: "bonusVerlust", rueckzug: "bonusRueckzug", spezial: "bonusSpezial" }[c?.kategorie];
+    return v + (kat ? zahl(cfg[kat]) : 0);
+  }
+  /** Geschätzter Wert einer Taktikkarte in dieser Lage (nur eigene Hand und öffentliche Lage). */
+  function kartenWertBasis(s, karte, E, D, seite, handId) {
     const k = s.kampf, c = Kampf.kartenDef(D, handId), w = c?.wirkung || {}, g = s.gebiete[k.nach], cfg = C(E);
     const gs = zahl(cfg.gewichtStaerke, 0.5);
     const ich = seite === "a" ? k.truppenA : g.truppen, er = seite === "a" ? g.truppen : k.truppenA;
@@ -5623,7 +5948,7 @@ const Computer = (() => {
         return extra + zahl(w.gegnerkartenZusatzWeniger) * 0.2 + tausch;
       }
       case "rueckzug": {
-        if (w.zwingtAngreiferAb) return vorsprung >= w.zwingtAngreiferAb + zahl(cfg.angriffSicherheit, 2) ? 5 : -2;   // Paket 3d (neu)
+        if (w.zwingtAngreiferAb) return vorsprung >= w.zwingtAngreiferAb + zahl(cfg.angriffSicherheit, 2) - zahl(cfg.abzugMinus) ? 5 : -2;   // Paket 3d (neu); abzugMinus seit 4b-1b
         if (w.sofort) {
           const sim = simuliere(E, k.truppenA, g.truppen, { schutz: g.bunker ? g.schutzpunkte : 0, runden: k.maxRunden - k.runde + 1 });
           const verloren = seite === "a" ? !sim.erobert : sim.erobert;
@@ -5655,6 +5980,8 @@ const Computer = (() => {
     const k = s.kampf, p = s.spieler[seite === "a" ? k.angreifer : k.verteidiger];
     const spielbar = p.hand.filter(h => Kampf.spielbarGrund(s, karte, E, D, seite, h) === null);
     const best = bester(spielbar, h => kartenWert(s, karte, E, D, seite, h));
+    // Paket 4b-2c-1 (neu): „leicht“ vergisst manchmal seine Taktikkarte
+    if (best && zahl(C(E).fehlerKarte) > 0 && wurf(s, "k", seite, k.von, k.nach, k.runde ?? 0, s.protokoll.length) < zahl(C(E).fehlerKarte)) return "standard";
     return best && kartenWert(s, karte, E, D, seite, best) > zahl(C(E).karteMindestwert, 0.4) ? best : "standard";
   }
   function rueckzugsziel(s, karte, E, i, ziele) {
@@ -5695,11 +6022,29 @@ const Computer = (() => {
     return [...s.spieler[i].hand].sort((a, b) => grundwertKarte(D, a) - grundwertKarte(D, b) || (a < b ? -1 : 1)).slice(0, o.ablegen);
   }
 
+  /** Paket 4b-3 (neu, F3): In Spielen ohne Siegschwelle weniger Besatzung/Reserve und Nahrung zum Angreifen behalten. */
+  function ohneSchwelle(s, E, w) {
+    const o = E.computer?.ohneSchwelle;
+    if (!o || (Spielstand.modusWerte(s, E).siegschwelle ?? null) !== null) return w;
+    const f = zahl(o.besatzungFaktor, 1), x = { ...w, nahrungAngriff: zahl(o.nahrungAngriff) };
+    for (const k of ["grenzFaktor", "restFaktor", "hauptstadtFaktor", "zugangFaktor", "knotenFaktor"]) x[k] = zahl(w[k]) * f;
+    return x;
+  }
+  /** Paket 4b-3 (neu): Nahrung, die für einen Angriff mit nahrungAngriff × größtem eigenem Grenzhaufen nötig ist. */
+  function angriffsNahrung(s, karte, E, i) {
+    const a = zahl(C(E).nahrungAngriff);
+    if (a <= 0) return 0;
+    let m = 0;
+    for (const id of Spielstand.gebieteVon(s, i)) if (nachbarn(karte, id).some(n => s.gebiete[n].besitzer !== null && s.gebiete[n].besitzer !== i && s.gebiete[n].truppen >= 1)) m = Math.max(m, s.gebiete[id].truppen);
+    return Math.ceil(a * m / Math.max(1, E.bewegung.truppenProNahrung));
+  }
+
   // ---------- Einstieg ----------
   function naechsteAktion(s, karte, E, D, imZug = 0) {
     const o = amZug(s);
     if (!o) return null;
-    aktuell = o.spieler === null ? null : gewichte(E, stufeVon(s, E, o.spieler));
+    aktuell = o.spieler === null ? null : gewichte(E, stufeVon(s, E, o.spieler), charakterVon(s, E, o.spieler));
+    if (aktuell) aktuell = ohneSchwelle(s, E, aktuell);
     try { return entscheide(s, karte, E, D, imZug, o); } finally { aktuell = null; }
   }
   function entscheide(s, karte, E, D, imZug, o) {
@@ -5933,7 +6278,7 @@ const Computer = (() => {
       verhalten: verhaltenAuswerten(partien.map(p => p.kennzahlen).filter(Boolean)) };
   }
 
-  return { testpartie, auswerten, messung, verhaltenAuswerten, offeneEntscheidung, amZug, istComputer, menschen, naechsteAktion, gewichte, stufeVon, ersatzAktion, spieleAutomatisch, simuliere, kartenWert, zielWert };
+  return { testpartie, auswerten, messung, verhaltenAuswerten, offeneEntscheidung, amZug, istComputer, menschen, naechsteAktion, gewichte, stufeVon, charakterVon, wurf, ohneSchwelle, ersatzAktion, spieleAutomatisch, simuliere, kartenWert, zielWert, zielTreffer, gefahrVon };
 })();
 if (typeof module !== "undefined") module.exports = { Computer };
 </script>
@@ -5967,6 +6312,7 @@ const Netz = (() => {
     v.zufall = 0;
     v.spieler.forEach((p, j) => {
       if (j === i || ende) return;
+      delete p.computerCharakter;   // Paket 4b-2b (neu): fremde Charaktere bleiben bis zum Spielende verdeckt
       p.hand = (p.hand || []).map(() => VERDECKT);
       p.ziele = (p.ziele || []).map(z => ((p.erfuellteZiele || []).includes(z) ? z : VERDECKT));
     });
@@ -6468,6 +6814,13 @@ const Tests = (() => {
       const d1 = A(x, "bauen", { gebiet: ohne[0], art: "denkmal" }), d2 = A(d1, "bauen", { gebiet: ohne[1], art: "denkmal" });
       const k1 = x.spieler[0].ressourcen.eisen - d1.spieler[0].ressourcen.eisen, k2 = d1.spieler[0].ressourcen.eisen - d2.spieler[0].ressourcen.eisen;
       t(G, `Zweites Denkmal teurer: ${k1} Eisen, dann ${k2} Eisen (je Rohstoff +${AD.eisen || 0})`, k1 === E.preise.denkmal.eisen && k2 === E.preise.denkmal.eisen + (AD.eisen || 0));
+      t(G, "Paket 4a-2 (neu, 03.12.2026): erstes Denkmal 5/5/5, zweites 10/10/10 (bewusst fester Wert – bei einer neuen Entscheidung anpassen)",
+        ["nahrung", "eisen", "gold"].every(r => E.preise.denkmal[r] === 5 && E.preise.denkmal[r] + (AD[r] || 0) === 10));
+      {
+        const altD = JSON.parse(JSON.stringify(E)); altD.preise.denkmal = { nahrung: 4, eisen: 4, gold: 4 }; altD.preisAufschlag.denkmal = { nahrung: 2, eisen: 2, gold: 2 };
+        const ne = Spielstand.ergaenzeEinstellungen(altD, E);
+        t(G, "Ältere Spielstände behalten ihre gespeicherten Denkmalpreise (4/4/4, +2)", ne.preise.denkmal.eisen === 4 && ne.preisAufschlag.denkmal.eisen === 2);
+      }
       const er = Spielstand.klon(x), mineOrt = Spielstand.gebieteVon(er, 0).find(id => er.gebiete[id].gebaeude === "mine");
       er.gebiete[mineOrt].gebaeude = null;
       t(G, "Fällt eine Mine weg (zerstört/erobert), sinkt der Minenpreis wieder; der Marktpreis bleibt",
@@ -6751,8 +7104,9 @@ const Tests = (() => {
     const mitD = (id, tA = 10, tD = 6, o = {}) => start(tA, tD, { ...o, handD: [K(id)], handA: o.handA || [] });
     t(G, "Karte 1 Massierter Angriff: +4 gegen den Standardbefehl, −2 gegen eine Karte",
       rd(runde(mitA("massierter_angriff"), K("massierter_angriff"))).staerkeA === 14 && rd(runde(mitA("massierter_angriff", 10, 6, { handD: [K("geordnete_verteidigung")] }), K("massierter_angriff"), K("geordnete_verteidigung"))).staerkeA === 8);
-    t(G, "Karte 2 Gegenangriff: +4 gegen eine Stärkekarte, sonst −1",
-      rd(runde(mitD("gegenangriff", 10, 6, { handA: [K("zangenangriff")] }), K("zangenangriff"), K("gegenangriff"))).staerkeD === 11 && rd(runde(mitD("gegenangriff"), "standard", K("gegenangriff"))).staerkeD === 6);
+    const wGA = D.taktik.find(x => x.id === "gegenangriff").wirkung, wSA = D.taktik.find(x => x.id === "scheinangriff").wirkung;
+    t(G, `Karte 2 Gegenangriff: +${wGA.wennGegnerStaerkekarte} gegen eine Stärkekarte, sonst ${wGA.sonst}`,
+      rd(runde(mitD("gegenangriff", 10, 6, { handA: [K("zangenangriff")] }), K("zangenangriff"), K("gegenangriff"))).staerkeD === 7 + wGA.wennGegnerStaerkekarte && rd(runde(mitD("gegenangriff"), "standard", K("gegenangriff"))).staerkeD === 7 + wGA.sonst);
     t(G, "Karte 3 Letzte Reserve: +8, nur mit weniger Truppen als der Gegner (für beide Seiten)",
       rd(runde(mitA("letzte_reserve", 4, 6), K("letzte_reserve"))).staerkeA === 12 && rd(runde(mitD("letzte_reserve"), "standard", K("letzte_reserve"))).staerkeD === 15 && wirft(() => runde(mitA("letzte_reserve"), K("letzte_reserve"))));
     const fs = vor => rd(runde(mitD("feste_stellung", 10, 6, { vor }), "standard", K("feste_stellung"))).staerkeD;
@@ -6760,9 +7114,11 @@ const Tests = (() => {
       fs(y => { y.gebiete.f1.gebaeude = "markt"; }) === 11 && fs(hs().vor) === 11 && wirft(() => fs(bunker())) && wirft(() => fs(() => {})));
     z = runde(mitA("zangenangriff", 10, 6, zwei), K("zangenangriff"));
     t(G, "Karte 5 Zangenangriff: +3, der Verteidiger darf sich nach dieser Runde nicht zurückziehen", rd(z).staerkeA === 13 && z.kampf.offen[0].seite === "a" && z.kampf.offen.length === 1);
-    t(G, "Karte 6 Scheinangriff: senkt den Kartenbonus des Gegners um bis zu 4 (Feste Stellung +4 → 0, Letzte Reserve +8 → +4), selbst −1",
-      (() => { const q = rd(runde(mitA("scheinangriff", 10, 6, { handD: [K("feste_stellung")], vor: y => { y.gebiete.f1.gebaeude = "markt"; } }), K("scheinangriff"), K("feste_stellung"))); return q.staerkeA === 9 && q.staerkeD === 7; })() &&
-      (() => { const q = rd(runde(mitD("scheinangriff", 4, 6, { handA: [K("letzte_reserve")] }), K("letzte_reserve"), K("scheinangriff"))); return q.staerkeA === 8 && q.staerkeD === 6; })());
+    t(G, `Karte 6 Scheinangriff: senkt den Kartenbonus des Gegners um bis zu 4 (Feste Stellung +4 → 0, Letzte Reserve +8 → +4), selbst ${wSA.eigen}`,
+      (() => { const q = rd(runde(mitA("scheinangriff", 10, 6, { handD: [K("feste_stellung")], vor: y => { y.gebiete.f1.gebaeude = "markt"; } }), K("scheinangriff"), K("feste_stellung"))); return q.staerkeA === 10 + wSA.eigen && q.staerkeD === 7; })() &&
+      (() => { const q = rd(runde(mitD("scheinangriff", 4, 6, { handA: [K("letzte_reserve")] }), K("letzte_reserve"), K("scheinangriff"))); return q.staerkeA === 8 && q.staerkeD === 7 + wSA.eigen; })());
+    t(G, "Paket 4a-2 (neu): Gegenangriff und Scheinangriff haben keinen eigenen Nachteil mehr (sonst 0 bzw. selbst 0; Kartentexte ohne −1)",
+      wGA.sonst === 0 && wSA.eigen === 0 && !/−1/.test(D.taktik.find(x => x.id === "gegenangriff").text) && !/−1/.test(D.taktik.find(x => x.id === "scheinangriff").text));
     t(G, "Scheinangriff lässt Abzüge unberührt (Massierter Angriff −2 bleibt −2)", rd(runde(mitA("massierter_angriff", 10, 6, { handD: [K("scheinangriff")] }), K("massierter_angriff"), K("scheinangriff"))).staerkeA === 8);
 
     // Taktikkarten: Verluste
@@ -7047,6 +7403,11 @@ const Tests = (() => {
   // ---------- Siegpunkte und Ziele (Meilenstein 6) ----------
   function fuerWertung(roh, E0, D) {
     const { erg, t } = sammler(), G = "Siegpunkte und Ziele";
+    // Paket 4a-3 (neu): Die Regeltests dieser Gruppe prüfen die Mechanik mit den Zielwerten von vor 4a-3;
+    // die neuen Werte prüft die Gruppe „Ziele nachjustiert (Paket 4a-3)“ am Ende.
+    const E0neu = E0;
+    E0 = { ...E0, ziele: { ...E0.ziele, grosseArmee: 18, blitzangriff: 2, tieferVorstoss: 4, brueckenkoepfe: 3, riegel: 2, unaufhaltsam: 4, feuertaufe: 1, selbstversorger: 1, kessel: 1 },
+      kartengroesse: { ...E0.kartengroesse, geschlosseneFrontTeiler: 7.5, versorgungsnetzTeiler: 6 } };
     // Die Regeltests laufen auf der kleinen Testkarte; dort ergäben die kartenabhängigen Formeln winzige
     // Schwellen. Deshalb feste Werte wie auf einer 60er-Karte (feste Werte gehen der Formel vor).
     const E = { ...E0, ziele: { ...E0.ziele, geschlosseneFront: 8 }, mehrheiten: { ...E0.mehrheiten, meisteGebiete: { ...E0.mehrheiten.meisteGebiete, mindestens: 10 } } };
@@ -7269,6 +7630,49 @@ const Tests = (() => {
     const r2 = riegelLage(); Wertung.nachKampf(r2, mini, E, D, bR);
     t(G3, "Riegel: zählt, wie viele Gebiete des Verteidigers durch die Eroberung zusätzlich abgeschnitten werden (1 von 2 nötigen reicht nicht)",
       erf(r1, 0).includes("riegel") && !erf(r2, 0).includes("riegel"));
+
+    // ---------- Paket 4a-3 (neu): Ziele nachjustiert ----------
+    {
+      const G4 = "Ziele nachjustiert (Paket 4a-3)", N = E0neu, Z4 = N.ziele, K4 = N.kartengroesse;
+      const EN = { ...N, ziele: { ...N.ziele, geschlosseneFront: 8 }, mehrheiten: E.mehrheiten };
+      t(G4, "Einstellungen 4a-3: Große Armee 30, Blitzangriff 4, Tiefer Vorstoß 5, Brückenköpfe 4, Riegel 3, Unaufhaltsam 5, Feuertaufe 4, Selbstversorger 2, Kessel 2; Teiler Geschlossene Front 6, Versorgungsnetz 4,5 (bewusst feste Werte – bei einer neuen Entscheidung anpassen)",
+        Z4.grosseArmee === 30 && Z4.blitzangriff === 4 && Z4.tieferVorstoss === 5 && Z4.brueckenkoepfe === 4 && Z4.riegel === 3 && Z4.unaufhaltsam === 5 &&
+        Z4.feuertaufe === 4 && Z4.selbstversorger === 2 && Z4.kessel === 2 && K4.geschlosseneFrontTeiler === 6 && K4.versorgungsnetzTeiler === 4.5);
+      const kw4 = n => Wertung.kartenwerteFuer(n, 4, N);
+      t(G4, "Kartengröße 60/48/42/72/120: Geschlossene Front 10/8/7/12/20, Versorgungsnetz 13/11/9/16/27",
+        [60, 48, 42, 72, 120].map(n => kw4(n).geschlosseneFront).join() === "10,8,7,12,20" && [60, 48, 42, 72, 120].map(n => kw4(n).versorgungsnetz).join() === "13,11,9,16,27",
+        [60, 48, 42, 72, 120].map(n => kw4(n).geschlosseneFront + "/" + kw4(n).versorgungsnetz).join(" "));
+      const ph = D.ziele.flatMap(z => [...z.text.matchAll(/\{ziel:(\w+)\}/g)].map(m => m[1]));
+      t(G4, "Kartentexte holen ihre Zahlen über {ziel:…} aus den Einstellungen (9 Ziele, jeder Schlüssel vorhanden)",
+        ph.length === 9 && ph.every(k => typeof Z4[k] === "number"), ph.join());
+      // Feuertaufe: Mindestzahl Verteidiger zu Kampfbeginn
+      const fLage = () => lage({ h: [0, 2], n2: [0, 3], f1: [0, 2], f2: [1, 1], f3: [1, 1] }, y => {
+        y.spieler[1].hauptstadt = "f2"; y.gebiete.f1.gebaeude = null; y.gebiete.f2.gebaeude = "hauptstadt"; y.spieler[0].ziele = ["feuertaufe", "kessel"]; });
+      const bF = n => ({ ...bR, start: { truppenD: n } });
+      const f3 = fLage(); Wertung.nachKampf(f3, mini, EN, D, bF(Z4.feuertaufe - 1));
+      const f4 = fLage(); Wertung.nachKampf(f4, mini, EN, D, bF(Z4.feuertaufe));
+      const fAlt = fLage(); Wertung.nachKampf(fAlt, mini, E, D, bF(1));
+      t(G4, `Feuertaufe: zählt nur, wenn zu Kampfbeginn mindestens ${Z4.feuertaufe} Verteidiger dort standen (${Z4.feuertaufe - 1} reichen nicht); ohne den Wert (ältere Einstellungen: 1) wie bisher`,
+        !erf(f3, 0).includes("feuertaufe") && erf(f4, 0).includes("feuertaufe") && erf(fAlt, 0).includes("feuertaufe"));
+      // Kessel: mehrere abgeschnittene Gebiete in einem Zug
+      const bK = { ...bR, start: { abgeschnitten: true, truppenD: 1 } }, bK0 = { ...bK, nach: "f3" };
+      const k1 = fLage(); k1.zug.kaempfe = [bK]; Wertung.nachKampf(k1, mini, EN, D, bK);
+      const k2 = fLage(); k2.zug.kaempfe = [bK0, bK]; Wertung.nachKampf(k2, mini, EN, D, bK);
+      const kAlt = fLage(); kAlt.zug.kaempfe = [bK]; Wertung.nachKampf(kAlt, mini, E, D, bK);
+      t(G4, `Kessel: ${Z4.kessel} abgeschnittene Gebiete in einem Zug erobert (1 reicht nicht); ohne den Wert wie bisher 1`,
+        !erf(k1, 0).includes("kessel") && erf(k2, 0).includes("kessel") && erf(kAlt, 0).includes("kessel"));
+      // Selbstversorger: je Rohstoff mehrere Gebiete
+      const roh3 = testkarte(); ["nahrung", "eisen", "gold", "nahrung", "eisen", "gold"].forEach((r, j) => { roh3.gebiete.find(g => g.id === "k" + (j + 1)).ressource = r; });
+      const mini3 = Spiellogik.erstelleKarte(roh3);
+      const s6 = lage({ h: [0, 1], k1: [0, 1], k2: [0, 1], k3: [0, 1], k4: [0, 1], k5: [0, 1], k6: [0, 1] }), s5 = Spielstand.klon(s6); s5.gebiete.k6 = leer();
+      t(G4, `Selbstversorger: je ${Z4.selbstversorger} Gebiete jedes Rohstoffs (ohne Startgebiete und Hauptstadt); eines weniger reicht nicht; ältere Einstellungen (1) wie bisher`,
+        !!Z(s6, 0, "selbstversorger", EN, mini3) && !Z(s5, 0, "selbstversorger", EN, mini3) && !!Z(s5, 0, "selbstversorger", E, mini3));
+      // Ältere Spielstände
+      const altZ = Spielstand.klon(E0); delete altZ.ziele.feuertaufe; delete altZ.ziele.selbstversorger; delete altZ.ziele.kessel;
+      const ne = Spielstand.ergaenzeEinstellungen(altZ, N);
+      t(G4, "Ältere Spielstände: behalten ihre gespeicherten Zahlen (z. B. Große Armee 18, Teiler 7,5), die drei neuen Werte werden ergänzt",
+        ne.ziele.grosseArmee === 18 && ne.kartengroesse.geschlosseneFrontTeiler === 7.5 && ne.ziele.feuertaufe === Z4.feuertaufe && ne.ziele.selbstversorger === Z4.selbstversorger && ne.ziele.kessel === Z4.kessel);
+    }
     return erg;
   }
 
@@ -7685,7 +8089,7 @@ const Tests = (() => {
     }
     if (lage.kampf && Computer.amZug(lage)?.art === "kampfwahl") {
       // Paket 9b: diese Prüfungen gelten für die Stufe „leicht“ (Werte aus Paket 9); „normal“ hat gelernte Werte und wird unten geprüft
-      const mitHand = (hand, a, d, stufe = "leicht") => { const x = Spielstand.klon(lage); x.spieler[x.kampf.angreifer].hand = hand; x.spieler[x.kampf.angreifer].computerStufe = stufe; x.kampf.truppenA = a; x.gebiete[x.kampf.nach].truppen = d; x.gebiete[x.kampf.nach].bunker = false; return x; };
+      const mitHand = (hand, a, d, stufe = "grund") => { const x = Spielstand.klon(lage); x.spieler[x.kampf.angreifer].hand = hand; x.spieler[x.kampf.angreifer].computerStufe = stufe; x.kampf.truppenA = a; x.gebiete[x.kampf.nach].truppen = d; x.gebiete[x.kampf.nach].bunker = false; return x; };
       const wahl = x => Computer.naechsteAktion(x, karte, E, D).wert.karte;
       const vorn = wahl(mitHand(["rueckzugsfeuer#1", "massierter_angriff#1", "scheinangriff#1"], 9, 2));
       t(G, "Taktik: Klar vorn als Angreifer spielt der Computer weder „Rückzugsfeuer“ (kostet beim Bleiben 2 Truppen) noch „Massierter Angriff“ oder „Scheinangriff“ (lohnen sich nur gegen den Standardbefehl bzw. eine Stärkekarte)", vorn === "standard", `gewählt: ${vorn}`);
@@ -7705,8 +8109,8 @@ const Tests = (() => {
       "wertKontinentVoll", "wertKontinentNaehe", "wertKontinentBrechen", "wertNeueRessource", "grenzFaktor", "schrittTruppen", "nahrungBehalten", "goldBehalten", "eisenBehalten",
       "bauenMinRestRunden", "karteMindestwert", "gewichtStaerke", "gegnerKarteQuote", "wertFuehrerPunkte", "gewichtPunkteAbstand", "wertFuehrerArmee", "wertFuehrerEinkommen", "hauptstadtFaktor"];
     const neu9d = ["wertFuehrerGefahr", "sicherheitFuehrer", "waffenruhe", "wertKontinentBrechenFuehrer", "wertKontinentFastVoll", "restFaktor", "buendelFaktor", "wertAbschneiden", "wertFrontKuerzer", "zugangFaktor", "knotenFaktor"];
-    const gl = Computer.gewichte(E, "leicht");
-    t(G2, "„leicht“ spielt mit den Werten aus Paket 9 (neue Merkmale Führender/Hauptstadt = 0)",
+    const gl = Computer.gewichte(E, "grund");
+    t(G2, "„grund“ (bis Paket 4b-2c „leicht“) spielt mit den Werten aus Paket 9 (neue Merkmale Führender/Hauptstadt = 0)",
       lernbar.every(k => typeof gl[k] === "number") && ["wertFuehrerPunkte", "gewichtPunkteAbstand", "wertFuehrerArmee", "wertFuehrerEinkommen", "hauptstadtFaktor"].every(k => gl[k] === 0) && gl.wertGebiet === 3 && gl.angriffSicherheit === 2);
     const gn = Computer.gewichte(E, "normal");
     t(G2, "„normal“ hat eigene (gelernte) Werte für alle lernbaren Merkmale", lernbar.every(k => typeof gn[k] === "number") && lernbar.some(k => gn[k] !== gl[k]));
@@ -7726,10 +8130,12 @@ const Tests = (() => {
     const r11 = Computer.spieleAutomatisch(s11, karte, E11, D, { maxAktionen: 40000 });
     t(G2, "Merkmale „Führenden angreifen“ und „Hauptstadt schützen“: Partie läuft bis zum Ende ohne abgelehnte Aktionen", r11.s.phase === "ende" && r11.ersatz === 0, `Runde ${r11.s.runde}, Ersatz ${r11.ersatz}`);
     // Paket 9d-2: neue Merkmale (Führender, Kontinente, Reserve, Bündeln, Abschneiden, Front, Soll-Besatzung)
-    t(G2, "Merkmale aus Paket 9d-2 stehen mit Grundwert 0 in den Einstellungen (Stufe „leicht“ spielt damit wie bisher)", neu9d.every(k => E.computer[k] === 0 && gl[k] === 0));
+    t(G2, "Merkmale aus Paket 9d-2 stehen mit Grundwert 0 in den Einstellungen (Stufe „grund“, früher „leicht“, spielt damit wie bisher)", neu9d.every(k => E.computer[k] === 0 && gl[k] === 0));
     const gb = Computer.gewichte(E, "bisher");
-    t(G2, "„normal“ hat seit Paket 9d-2 Werte für die neuen Merkmale; die übrigen Werte gleichen dem bisherigen „normal“ (Stufe „bisher“, zum Vergleich)",
-      neu9d.every(k => typeof st.normal[k] === "number") && neu9d.some(k => st.normal[k] !== 0) && lernbar.every(k => gb[k] === gn[k]) && neu9d.every(k => gb[k] === 0));
+    // Paket 4b-2a (neu): „normal“ neu gelernt; „bisher“ = „normal“ vor 4b-2a (aus Paket 9d-2, zum Vergleich)
+    t(G2, "„normal“ ist seit Paket 4b-2a neu gelernt (Werte für die Merkmale aus 9d-2 und 4b-1) und unterscheidet sich von „bisher“ (= „normal“ vor 4b-2a mit den Werten aus 9d-2)",
+      neu9d.every(k => typeof st.normal[k] === "number") && neu9d.every(k => typeof gb[k] === "number") && neu9d.some(k => gb[k] !== 0) && lernbar.some(k => gb[k] !== gn[k]) &&
+      ["denkmalSparen", "tauschUnter", "wertZiel"].every(k => k in st.normal) && !("tauschUnter" in st.bisher));
     const E12 = { ...E, computer: { ...E.computer, stufen: { ...st, test: { ...st.normal, wertFuehrerGefahr: 2, sicherheitFuehrer: 1, waffenruhe: 1, wertKontinentBrechenFuehrer: 4, wertKontinentFastVoll: 3, restFaktor: 0.5, buendelFaktor: 0.5, wertAbschneiden: 1, wertFrontKuerzer: 1, zugangFaktor: 0.8, knotenFaktor: 0.8 } } } };
     const p12 = Computer.testpartie(karte, E12, D, { n: 4, saat: 9, stufen: ["test", "test", "test", "test"] });
     t(G2, "Merkmale aus Paket 9d-2: Partie mit allen neuen Merkmalen läuft bis zum Ende ohne abgelehnte Aktion", p12.grund !== "abgebrochen" && p12.ersatz === 0, `Runde ${p12.runde}, Grund ${p12.grund}`);
@@ -8166,13 +8572,13 @@ const Tests = (() => {
       pr("markt").gold === nb("markt").gold - 1 && pr("denkmal").gold === nb("denkmal").gold - 1 && pr("denkmal").eisen === nb("denkmal").eisen &&
       JSON.stringify(pr("bunker")) === JSON.stringify(nb("bunker")) && /Baufieber/.test(Runde.preis(xB, E, D, i0, "mine").rabatt || ""));
     // Computer
-    const gC = mitDeck("N14", 21, x => { x.spieler.forEach(p => { p.computer = true; p.computerStufe = "normal"; }); const id = Spielstand.gebieteVon(x, 2).find(id => x.spieler[2].hauptstadt !== id); x.gebiete[id].truppen = 1; x.gebiete[Spielstand.gebieteVon(x, 1).find(id => x.spieler[1].hauptstadt !== id)].gebaeude = "denkmal"; });
+    const gC = mitDeck("N14", 21, x => { x.spieler.forEach(p => { p.computer = true; p.computerStufe = "bisher"; }); const id = Spielstand.gebieteVon(x, 2).find(id => x.spieler[2].hauptstadt !== id); x.gebiete[id].truppen = 1; x.gebiete[Spielstand.gebieteVon(x, 1).find(id => x.spieler[1].hauptstadt !== id)].gebaeude = "denkmal"; });
     const rC = A(gC, "rundeBeginnen"), aC = Computer.naechsteAktion(rC, karte, E, D);
     const zahlVon = (x, j, k) => karte.gebieteVon.get(k).filter(id => x.gebiete[id].besitzer === j && x.gebiete[id].truppen >= 1).length;
     const sollC = kids.reduce((b, k) => (zahlVon(rC, 1, k) > zahlVon(rC, 1, b) ? k : b), kids[0]);
-    t(G, "Computer wählt bei einer schlechten Karte den Kontinent, auf dem der Punkteführer die meisten Gebiete hat",
+    t(G, "Computer (feste Regel, Stufe „bisher“; „normal“ wählt seit 4b-2a gelernt) wählt bei einer schlechten Karte den Kontinent, auf dem der Punkteführer die meisten Gebiete hat",
       Computer.offeneEntscheidung(rC).art === "region" && aC?.aktion === "regionWaehlen" && aC.wert.kontinent === sollC, karte.kontinente.get(sollC)?.name);
-    const gG = mitDeck("N17", 21, x => { x.spieler.forEach(p => { p.computer = true; }); const id = Spielstand.gebieteVon(x, 2).find(id => x.spieler[2].hauptstadt !== id); x.gebiete[id].truppen = 1; });
+    const gG = mitDeck("N17", 21, x => { x.spieler.forEach(p => { p.computer = true; p.computerStufe = "bisher"; }); const id = Spielstand.gebieteVon(x, 2).find(id => x.spieler[2].hauptstadt !== id); x.gebiete[id].truppen = 1; });
     const rG = A(gG, "rundeBeginnen"), aG = Computer.naechsteAktion(rG, karte, E, D);
     const sollG = kids.reduce((b, k) => (zahlVon(rG, 2, k) > zahlVon(rG, 2, b) ? k : b), kids[0]);
     t(G, "Computer wählt bei der Handelsmesse den Kontinent mit den meisten eigenen Gebieten", aG?.wert?.kontinent === sollG);
@@ -8197,15 +8603,245 @@ const Tests = (() => {
     return erg;
   }
 
+  // ---------- Paket 4b-1a (neu): neue lernbare Merkmale des Computers ----------
+  function fuerComputerMerkmale(roh, E, D) {
+    const { erg, t } = sammler(), G = "Computer: neue Merkmale (Paket 4b-1a)";
+    const karte = Spiellogik.erstelleKarte(roh), C0 = E.computer, A = (s, a, w, e = E) => Spielstand.fuehreAus(s, karte, e, D, a, w);
+    const neu = ["denkmalSparen", "tauschUnter", "regionGegner", "regionFuehrer", "regionEigen"];
+    t(G, "Neue Merkmale mit Grundwert 0 bzw. leerer Bau-Folge; „leicht“ und „bisher“ setzen sie nicht (seit 4b-2a hat „normal“ gelernte Werte)",
+      neu.every(k => C0[k] === 0) && Array.isArray(C0.gebaeudeFolge) && C0.gebaeudeFolge.length === 0 &&
+      ["leicht", "bisher"].every(x => neu.every(k => !(k in (C0.stufen?.[x] || {}))) && !("gebaeudeFolge" in (C0.stufen?.[x] || {}))) && neu.every(k => typeof C0.stufen.normal[k] === "number"));
+    const mitStufe = werte => { const e = Spielstand.klon(E); e.computer.stufen.test = { ...e.computer.stufen.bisher, ...werte }; return e; };
+    const basis = (phase, res, saat = 31) => {
+      const s = Spielstand.klon(inRunde(karte, E, D, 4, saat, "N9")), i = s.zug.spieler;
+      s.zug.phase = phase; s.spieler.forEach(p => { p.computer = true; p.computerStufe = "test"; });
+      s.spieler[i].ressourcen = { ...res }; s.gebiete[s.spieler[i].hauptstadt].truppen = 40;
+      return { s, i };
+    };
+    const NA = (s, werte) => Computer.naechsteAktion(s, karte, mitStufe(werte), D);
+    // Sparen fürs Denkmal
+    const dm = E.preise.denkmal;
+    const { s: sp } = basis("bauen", { nahrung: dm.nahrung, eisen: dm.eisen, gold: dm.gold - 2 });
+    const aAus = NA(sp, {}), aAn = NA(sp, { denkmalSparen: 0.2 });
+    const { s: sp2 } = basis("bauen", { nahrung: 0, eisen: dm.eisen, gold: 0 });
+    const aWeit = NA(sp2, { denkmalSparen: 0.2 });
+    t(G, "Sparen fürs Denkmal: fehlen nur 2 von 15, rekrutiert er nicht (ohne Sparen schon); fehlt viel, rekrutiert er trotzdem",
+      aAus?.aktion === "rekrutieren" && aAus.wert.eisen === dm.eisen && aAn?.aktion !== "rekrutieren" && aWeit?.aktion === "rekrutieren",
+      `aus: ${aAus?.aktion}, an: ${aAn?.aktion}, viel fehlt: ${aWeit?.aktion}`);
+    // Bau-Folge
+    let fb = null;
+    for (let saat = 31; saat < 60 && !fb; saat++) {
+      const { s, i } = basis("bauen", { nahrung: 0, eisen: 0, gold: 20 }, saat);
+      const arten = ["bauernhof", "mine", "markt"].filter(art => Spielstand.gebieteVon(s, i).some(id => Runde.bauGrund(s, karte, E, D, i, id, art) === null));
+      const aR = NA(s, {});
+      const anders = aR?.aktion === "bauen" ? arten.find(a => a !== aR.wert.art) : null;
+      if (anders) fb = { s, aR, anders };
+    }
+    let folgeOk = false, folgeInfo = "keine passende Lage";
+    if (fb) {
+      const werte = { gebaeudeFolge: [fb.anders, fb.aR.wert.art] }, a1 = NA(fb.s, werte);
+      const nach = a1?.aktion === "bauen" ? A(fb.s, "bauen", a1.wert, mitStufe(werte)) : null, a2 = nach ? NA(nach, werte) : null;
+      folgeOk = a1?.wert?.art === fb.anders && a2?.aktion === "bauen" && a2.wert.art === fb.aR.wert.art;
+      folgeInfo = `Rangliste: ${fb.aR.wert.art}; Folge: ${a1?.wert?.art}, dann ${a2?.wert?.art}`;
+    }
+    t(G, "Bau-Folge: baut in der gelernten Reihenfolge statt nach der Rangliste (erst die erste Art der Folge, dann die zweite)", folgeOk, folgeInfo);
+    // Kartentausch
+    const { s: st, i: it } = basis("handeln", { nahrung: 0, eisen: 0, gold: 12 });
+    const aT0 = NA(st, {}), aT = NA(st, { tauschUnter: 99 });
+    const nachT = aT?.aktion === "taktikTauschen" ? A(st, aT.aktion, aT.wert, mitStufe({ tauschUnter: 99 })) : null;
+    const aT2 = nachT ? NA(nachT, { tauschUnter: 99 }) : null;
+    const { s: stArm } = basis("handeln", { nahrung: 0, eisen: 0, gold: 3 });
+    t(G, "Kartentausch: tauscht die schwächste Handkarte nur mit gesetzter Schwelle, nur einmal pro Runde und nicht, wenn danach weniger als goldBehalten Gold bleibt",
+      aT0?.aktion !== "taktikTauschen" && aT?.aktion === "taktikTauschen" && st.spieler[it].hand.includes(aT.wert.karte) && !!nachT &&
+      /tauscht eine Taktikkarte/.test(nachT.protokoll.at(-1)?.text || "") && aT2?.aktion !== "taktikTauschen" && NA(stArm, { tauschUnter: 99 })?.aktion !== "taktikTauschen",
+      `${aT?.aktion} ${aT?.wert?.karte || ""}`);
+    // Kontinentwahl
+    const kids = [...karte.kontinente.keys()];
+    const gR = Spielstand.klon(autoAufbau(karte, E, D, 4, 21)); gR.stapel.szenario = ["N14", ...gR.stapel.szenario.filter(k => k !== "N14")];
+    gR.spieler.forEach(p => { p.computer = true; p.computerStufe = "test"; });
+    const rR = A(gR, "rundeBeginnen"), j = rR.offen[0]?.spieler;
+    const anz = (k, x) => karte.gebieteVon.get(k).filter(id => rR.gebiete[id].besitzer === x && rR.gebiete[id].truppen >= 1).length;
+    const gegner = k => rR.spieler.reduce((n, p, x) => n + (x !== j && !p.ausgeschieden ? anz(k, x) : 0), 0);
+    const sollG = kids.reduce((b, k) => (gegner(k) > gegner(b) ? k : b), kids[0]), sollE = kids.reduce((b, k) => (anz(k, j) < anz(b, j) ? k : b), kids[0]);
+    const wG = NA(rR, { regionGegner: 1 }), wE = NA(rR, { regionEigen: 10 });
+    t(G, "Kontinentwahl nach Nutzen: mit regionGegner der Kontinent mit den meisten Gegnergebieten, mit regionEigen der mit den wenigsten eigenen",
+      rR.offen[0]?.art === "region" && wG?.wert?.kontinent === sollG && wE?.wert?.kontinent === sollE, `${wG?.wert?.kontinent} / ${wE?.wert?.kontinent}`);
+    // Ganze Partien mit allen neuen Merkmalen
+    const eAlle = Spielstand.klon(E);
+    eAlle.computer.stufen.normal = { ...eAlle.computer.stufen.normal, denkmalSparen: 0.3, tauschUnter: 1.5, gebaeudeFolge: ["mine", "markt", "mine", "bauernhof"], regionGegner: 1, regionFuehrer: 1, regionEigen: 1 };
+    let ok = true, tausche = 0, info = [];
+    for (const [n, saat] of [[4, 5], [6, 6]]) {
+      const r = Computer.spieleAutomatisch(computerSpiel(karte, eAlle, D, n, saat), karte, eAlle, D);
+      ok = ok && r.s.phase === "ende" && r.ersatz === 0;
+      tausche += r.s.protokoll.filter(e => /tauscht eine Taktikkarte/.test(e.text)).length;
+      info.push(`${n} Spieler: Runde ${r.s.runde}, Ersatz ${r.ersatz}`);
+    }
+    t(G, "Ganze Computerpartien (4 und 6 Spieler) mit allen neuen Merkmalen laufen bis zum Ende ohne abgelehnte Aktion; getauscht wird", ok && tausche > 0, info.join("; ") + `; Täusche ${tausche}`);
+    return erg;
+  }
+
+  // ---------- Paket 4b-1b (neu): weitere lernbare Merkmale ----------
+  function fuerComputerMerkmale2(roh, E, D) {
+    const { erg, t } = sammler(), G = "Computer: neue Merkmale (Paket 4b-1b)";
+    const karte = Spiellogik.erstelleKarte(roh), C0 = E.computer, A = (s, a, w, e = E) => Spielstand.fuehreAus(s, karte, e, D, a, w);
+    const neu = ["bonusStaerke", "bonusVerlust", "bonusRueckzug", "bonusSpezial", "wertVerzweiflung", "abzugMinus", "abschneidGefahr", "wertZiel", "zielBau"];
+    t(G, "Neue Merkmale mit Grundwert 0; „leicht“ und „bisher“ setzen sie nicht (seit 4b-2a hat „normal“ gelernte Werte)",
+      neu.every(k => C0[k] === 0) && ["leicht", "bisher"].every(x => neu.every(k => !(k in (C0.stufen?.[x] || {})))) && neu.every(k => typeof C0.stufen.normal[k] === "number"));
+    const mitStufe = werte => { const e = Spielstand.klon(E); e.computer.stufen.test = { ...e.computer.stufen.bisher, ...werte }; return e; };
+    const NA = (s, werte) => Computer.naechsteAktion(s, karte, mitStufe(werte), D);
+    // Kampflage suchen: Computerpartie bis zur Kartenwahl des Verteidigers
+    let s = computerSpiel(karte, E, D, 4, 7), lageD = null;
+    s.spieler.forEach(p => { p.computerStufe = "test"; });
+    for (let n = 0; n < 20000 && !lageD && s.phase !== "ende"; n++) {
+      const o = Computer.offeneEntscheidung(s);
+      if (o?.art === "kampfwahl" && o.seite === "d") { lageD = Spielstand.klon(s); break; }
+      const a = NA(s, {}); s = A(s, a.aktion, a.wert, mitStufe({}));
+    }
+    const mitHand = (hand, tA, tD) => { const x = Spielstand.klon(lageD); x.spieler[x.kampf.verteidiger].hand = hand; x.kampf.truppenA = tA; x.gebiete[x.kampf.nach].truppen = tD; x.gebiete[x.kampf.nach].bunker = false; x.kampf.abgD = false; return x; };
+    const wahl = (x, werte) => NA(x, werte)?.wert?.karte;
+    if (!lageD) t(G, "Kampflage für die Kartentests gefunden", false);
+    else {
+      const kbl = mitHand(["kampf_bis_zum_letzten#1", "disziplin#1"], 30, 4);
+      t(G, "Kampf bis zum Letzten: ohne wertVerzweiflung nie; mit ihm, wenn das Gebiet ohnehin verloren ist (nicht, wenn es gehalten wird)",
+        wahl(kbl, {}) !== "kampf_bis_zum_letzten#1" && wahl(kbl, { wertVerzweiflung: 2 }) === "kampf_bis_zum_letzten#1" &&
+        wahl(mitHand(["kampf_bis_zum_letzten#1"], 3, 12), { wertVerzweiflung: 2 }) !== "kampf_bis_zum_letzten#1", `${wahl(kbl, {})} / ${wahl(kbl, { wertVerzweiflung: 2 })}`);
+      const ea = mitHand(["erzwungener_abzug#1"], 7, 9);
+      t(G, "Erzwungener Abzug: mit 3 Punkten Vorsprung erst mit abzugMinus (sonst rechnet er den Sicherheitszuschlag dazu)",
+        wahl(ea, {}) === "standard" && wahl(ea, { abzugMinus: 1 }) === "erzwungener_abzug#1", `${wahl(ea, {})} / ${wahl(ea, { abzugMinus: 1 })}`);
+      const kat = mitHand(["disziplin#1", "pfeilhagel#1"], 10, 9);
+      t(G, "Zuschlag je Kategorie: mit bonusStaerke eine Stärkekarte, mit bonusVerlust eine Verlustkarte",
+        wahl(kat, { bonusStaerke: 9 }) === "disziplin#1" && wahl(kat, { bonusVerlust: 9 }) === "pfeilhagel#1", `${wahl(kat, { bonusStaerke: 9 })} / ${wahl(kat, { bonusVerlust: 9 })}`);
+    }
+    // Ziele: Treffer für Angriffe
+    const z0 = Spielstand.klon(inRunde(karte, E, D, 4, 33, "N9")), i0 = z0.zug.spieler;
+    const fremdeHs = z0.spieler.map((p, j) => j !== i0 ? p.hauptstadt : null).filter(Boolean)[0];
+    const fremdNichtHs = Object.keys(z0.gebiete).find(id => z0.gebiete[id].besitzer !== null && z0.gebiete[id].besitzer !== i0 && !z0.spieler.some(p => p.hauptstadt === id));
+    z0.spieler[i0].ziele = ["hauptstadtsturm"]; z0.spieler[i0].erfuellteZiele = [];
+    const zf = Spielstand.klon(z0); zf.spieler[i0].ziele = ["feuertaufe"];
+    const fz = E.ziele.feuertaufe || 1; zf.gebiete[fremdNichtHs].truppen = fz; const zf2 = Spielstand.klon(zf); zf2.gebiete[fremdNichtHs].truppen = Math.max(1, fz - 1);
+    t(G, "Ziele: eine fremde Hauptstadt zählt für Hauptstadtsturm, ein anderes Gebiet nicht; Feuertaufe erst ab der Mindestzahl Verteidiger",
+      Computer.zielTreffer(z0, karte, E, D, i0, fremdeHs) === 1 && Computer.zielTreffer(z0, karte, E, D, i0, fremdNichtHs) === 0 &&
+      Computer.zielTreffer(zf, karte, E, D, i0, fremdNichtHs) === 1 && (fz === 1 || Computer.zielTreffer(zf2, karte, E, D, i0, fremdNichtHs) === 0));
+    // Bauziel Bollwerk: Hauptstadt zuerst auffüllen
+    const b0 = Spielstand.klon(inRunde(karte, E, D, 4, 31, "N9")), ib = b0.zug.spieler, hsB = b0.spieler[ib].hauptstadt;
+    b0.zug.phase = "bauen"; b0.spieler.forEach(p => { p.computer = true; p.computerStufe = "test"; });
+    b0.spieler[ib].ressourcen = { nahrung: 0, eisen: 3, gold: 0 }; b0.spieler[ib].ziele = ["bollwerk"]; b0.spieler[ib].erfuellteZiele = []; b0.gebiete[hsB].truppen = 2;
+    const rB = NA(b0, { zielBau: 1 });
+    t(G, "Bauziel Bollwerk: rekrutiert zuerst in der Hauptstadt, solange dort weniger als die nötigen Truppen stehen", rB?.aktion === "rekrutieren" && rB.wert.gebiet === hsB, `${rB?.aktion} ${rB?.wert?.gebiet}`);
+    // Abschneide-Gefahr: Helfer zählt
+    const lageG = { spieler: i0 };
+    const eigeneG = Spielstand.gebieteVon(z0, i0), werteG = eigeneG.map(id => Computer.gefahrVon(z0, karte, E, lageG, id));
+    t(G, "Abschneide-Gefahr: zählt je eigenes Gebiet, wie viele weitere abgeschnitten würden (nie negativ, zwischengespeichert)",
+      werteG.every(v => Number.isInteger(v) && v >= 0) && lageG.gefahr.size === eigeneG.length, werteG.join(","));
+    // Ganze Partien mit allen Merkmalen aus 4b-1a und 4b-1b
+    const eAlle = Spielstand.klon(E);
+    eAlle.computer.stufen.normal = { ...eAlle.computer.stufen.normal, denkmalSparen: 0.3, tauschUnter: 1.5, gebaeudeFolge: ["mine", "markt", "bauernhof"], regionGegner: 1, regionEigen: 1,
+      bonusStaerke: 0.3, bonusVerlust: 0.2, bonusRueckzug: -0.2, bonusSpezial: 0.1, wertVerzweiflung: 1, abzugMinus: 0.5, abschneidGefahr: 2, wertZiel: 3, zielBau: 1 };
+    let ok = true, info = [];
+    for (const [n, saat] of [[4, 8], [6, 9], [10, 10]]) {
+      const r = Computer.spieleAutomatisch(computerSpiel(karte, eAlle, D, n, saat), karte, eAlle, D);
+      ok = ok && r.s.phase === "ende" && r.ersatz === 0; info.push(`${n} Spieler: Runde ${r.s.runde}, Ersatz ${r.ersatz}`);
+    }
+    t(G, "Ganze Computerpartien (4, 6, 10 Spieler) mit allen neuen Merkmalen laufen bis zum Ende ohne abgelehnte Aktion", ok, info.join("; "));
+    return erg;
+  }
+
+  // ---------- Paket 4b-2b (neu): Charaktere der Computer ----------
+  function fuerCharaktere(roh, E, D) {
+    const { erg, t } = sammler(), G = "Computer: Charaktere (Paket 4b-2b)";
+    const karte = Spiellogik.erstelleKarte(roh), CH = E.computer.charaktere || {}, namen = Object.keys(CH).sort();
+    t(G, "Vier Charaktere (Allrounder ohne Abweichung, Baumeister, Eroberer, Stratege) in den Einstellungen; sie gelten für „leicht“, „normal“ und „schwer“",
+      namen.join() === "allrounder,baumeister,eroberer,stratege" && Object.keys(CH.allrounder).length === 0 && namen.filter(k => k !== "allrounder").every(k => Object.keys(CH[k]).length > 0) &&
+      JSON.stringify(E.computer.charakterStufen) === JSON.stringify(["leicht", "normal", "schwer"]));
+    const farben = E.spielerfarben.map(f => f.farbe);
+    const neu = (saat, e = E, extra = {}) => Spielstand.neuesSpiel(karte, e, D, { spieler: [0, 1, 2, 3].map(i => ({ name: "S" + i, farbe: farben[i], ...(i > 0 ? { computer: true, computerStufe: i === 3 ? "leicht" : "normal", ...(extra[i] || {}) } : {}) })), modus: "standard", saat, schnellstart: true });
+    const gesehen = new Set(); let menschOhne = true, gleich = true;
+    for (let saat = 1; saat <= 40; saat++) { const s = neu(saat); s.spieler.forEach((p, i) => { if (p.computerCharakter) gesehen.add(p.computerCharakter); if (i === 0 && "computerCharakter" in p) menschOhne = false; }); if (JSON.stringify(neu(saat).spieler.map(p => p.computerCharakter)) !== JSON.stringify(s.spieler.map(p => p.computerCharakter))) gleich = false; }
+    t(G, "Zuteilung: jeder Computer bekommt zufällig einen Charakter (über 40 Spiele kommen alle vier vor), Menschen keinen, gleicher Startwert = gleiche Charaktere",
+      gesehen.size === 4 && menschOhne && gleich, [...gesehen].join(","));
+    const eOhne = Spielstand.klon(E); eOhne.computer.charaktere = {};
+    const ohneCh = s => JSON.stringify({ ...s, spieler: s.spieler.map(p => { const q = { ...p }; delete q.computerCharakter; return q; }) });
+    t(G, "Die Zuteilung verändert den Zufall des Spiels nicht (Verteilung, Stapel und alles Übrige wie ohne Charaktere)", ohneCh(neu(7)) === ohneCh(neu(7, eOhne)));
+    const sx = neu(9, E, { 1: { computerCharakter: "" }, 2: { computerCharakter: "eroberer" } });
+    t(G, "Vorgabe: computerCharakter \"\" = keiner, ein Name = dieser Charakter", !("computerCharakter" in sx.spieler[1]) && sx.spieler[2].computerCharakter === "eroberer");
+    const g = Computer.gewichte(E, "normal", "eroberer"), k1 = Object.keys(CH.eroberer)[0];
+    const alt = Spielstand.klon(sx); delete alt.spieler[2].computerCharakter;
+    t(G, "Gewichte: Charakter überschreibt „normal“, gilt auch für „leicht“; nicht für Stufen außerhalb von charakterStufen, Menschen, vertretene Online-Plätze und ältere Spielstände ohne Charakter",
+      g[k1] === CH.eroberer[k1] && Computer.charakterVon(sx, E, 2) === "eroberer" && Computer.charakterVon(sx, E, 0) === null && Computer.charakterVon(alt, E, 2) === null &&
+      (() => { const y = Spielstand.klon(sx); y.spieler[3].computerCharakter = "stratege"; const a = Computer.charakterVon(y, E, 3) === "stratege"; y.spieler[3].computerStufe = "bisher"; return a && Computer.charakterVon(y, E, 3) === null; })() &&
+      (() => { const y = Spielstand.klon(sx); y.spieler[0].vertretung = true; y.spieler[0].computerCharakter = "stratege"; return Computer.charakterVon(y, E, 0) === null; })());
+    const sv = Netz.sichtFuer(sx, 0), sEnde = Spielstand.klon(sx); sEnde.phase = "ende";
+    t(G, "Verdeckt: Gäste im Online-Spiel sehen die Charaktere erst nach dem Spielende", sv.spieler.every(p => !("computerCharakter" in p)) && Netz.sichtFuer(sEnde, 0).spieler[2].computerCharakter === "eroberer");
+    let ok = true, info = [];
+    for (const [n, saat] of [[4, 11], [6, 12], [10, 13]]) { const r = Computer.spieleAutomatisch(computerSpiel(karte, E, D, n, saat), karte, E, D); ok = ok && r.s.phase === "ende" && r.ersatz === 0; info.push(`${n}: Runde ${r.s.runde}, ${r.s.spieler.map(p => (p.computerCharakter || "-")[0]).join("")}`); }
+    t(G, "Ganze Computerpartien (4, 6, 10 Spieler) mit Charakteren laufen bis zum Ende ohne abgelehnte Aktion", ok, info.join("; "));
+    return erg;
+  }
+
+  // ---------- Paket 4b-2c-1 (neu): Stufe „leicht“ = „normal“ mit Fehlern ----------
+  function fuerStufeLeicht(roh, E, D) {
+    const { erg, t } = sammler(), G = "Computer: Stufe leicht (Paket 4b-2c)";
+    const karte = Spiellogik.erstelleKarte(roh), st = E.computer.stufen, gl = Computer.gewichte(E, "leicht"), gn = Computer.gewichte(E, "normal");
+    const lern = Object.keys(st.normal);
+    t(G, "„leicht“ baut auf „normal“ auf (alle gelernten Werte gleich) und hat Fehler (Übersehen, Verschätzen, Karte vergessen) über 0; „normal“ macht keine Fehler",
+      st.leicht.basis === "normal" && lern.every(k => JSON.stringify(gl[k]) === JSON.stringify(gn[k])) && ["fehlerUebersehen", "fehlerSchaetzung", "fehlerKarte"].every(k => gl[k] > 0 && gn[k] === 0));
+    const gc = Computer.gewichte(E, "leicht", "eroberer"), k1 = Object.keys(E.computer.charaktere.eroberer)[0];
+    t(G, "Charakter auf „leicht“: Abweichungen des Charakters gelten, die Fehler bleiben", gc[k1] === E.computer.charaktere.eroberer[k1] && gc.fehlerKarte === gl.fehlerKarte);
+    const s0 = computerSpiel(karte, E, D, 4, 31), z0 = s0.zufall, w1 = Computer.wurf(s0, "u", 1, "a", "b");
+    t(G, "Fester Fehlerzufall: gleicher Spielstand = gleicher Wert, verbraucht den Spielzufall nicht", w1 === Computer.wurf(s0, "u", 1, "a", "b") && w1 >= 0 && w1 < 1 && s0.zufall === z0 && w1 !== Computer.wurf(s0, "u", 1, "a", "c"));
+    const mit = x => ({ ...E, computer: { ...E.computer, charaktere: {}, stufen: { ...st, test: { basis: "normal", ...x } } } });
+    const lauf = (e, saat) => { const s = computerSpiel(karte, e, D, 4, saat); s.spieler.forEach(p => { p.computerStufe = "test"; }); const z = { angriffe: 0, karten: 0, wahl: 0 };
+      const r = Computer.spieleAutomatisch(s, karte, e, D, { maxAktionen: 40000, bisRunde: 4, beobachter: a => { if (a.aktion === "angriff") z.angriffe++; if (a.aktion === "kampfWahl") { z.wahl++; if (a.wert?.karte !== "standard") z.karten++; } } }); return { ...z, r }; };
+    const a = lauf(mit({ fehlerUebersehen: 1 }), 32), b = lauf(mit({}), 32);
+    t(G, "Übersehen = 1: der Computer greift nie an (ohne Fehler schon)", a.angriffe === 0 && b.angriffe > 0 && a.r.ersatz === 0, `Angriffe ${a.angriffe} / ${b.angriffe}`);
+    const c = lauf(mit({ fehlerKarte: 1 }), 33), d = lauf(mit({}), 33);
+    t(G, "Karte vergessen = 1: nur Standardbefehle (ohne Fehler auch Taktikkarten)", c.wahl > 0 && c.karten === 0 && d.karten > 0 && c.r.ersatz === 0, `Taktikkarten ${c.karten}/${c.wahl} – ${d.karten}/${d.wahl}`);
+    const s3 = computerSpiel(karte, E, D, 4, 34); s3.spieler.forEach(p => { p.computerStufe = "leicht"; });
+    const r3 = Computer.spieleAutomatisch(s3, karte, E, D, { maxAktionen: 60000 });
+    t(G, "Ganze Partie mit vier Computern „leicht“ (mit Charakteren) läuft bis zum Ende ohne abgelehnte Aktion", r3.s.phase === "ende" && r3.ersatz === 0, `Runde ${r3.s.runde}`);
+    return erg;
+  }
+
+  // ---------- Paket 4b-3 (neu): Computer in Spielen ohne Siegschwelle (F3) ----------
+  function fuerOhneSchwelle(roh, E, D) {
+    const { erg, t } = sammler(), G = "Computer: Spiele ohne Siegschwelle (Paket 4b-3)";
+    const karte = Spiellogik.erstelleKarte(roh), o = E.computer.ohneSchwelle;
+    const sStd = computerSpiel(karte, E, D, 4, 41);
+    const frei = (dm = false) => { const far = E.spielerfarben.map(f => f.farbe);
+      return Spielstand.neuesSpiel(karte, E, D, { spieler: [0, 1, 2, 3].map(i => ({ name: "C" + i, farbe: far[i], computer: true, computerStufe: "normal" })), modus: "frei", frei: dm ? { ohneSiegschwelle: true, ohneRundenende: true } : { runden: 20, ohneSiegschwelle: true }, saat: 42, schnellstart: true }); };
+    const w = Computer.gewichte(E, "normal");
+    t(G, "Mit Siegschwelle bleiben die Werte unverändert", JSON.stringify(Computer.ohneSchwelle(sStd, E, w)) === JSON.stringify(w));
+    const x = Computer.ohneSchwelle(frei(), E, w), y = Computer.ohneSchwelle(frei(true), E, w);
+    t(G, `Ohne Siegschwelle (frei und Deathmatch): Besatzung und Reserve × ${o.besatzungFaktor}, Nahrung fürs Angreifen ${o.nahrungAngriff}`,
+      ["grenzFaktor", "restFaktor", "hauptstadtFaktor", "zugangFaktor", "knotenFaktor"].every(k => Math.abs(x[k] - zahlT(w[k]) * o.besatzungFaktor) < 1e-9) && x.nahrungAngriff === o.nahrungAngriff && JSON.stringify(x) === JSON.stringify(y));
+    // Nahrung fürs Angreifen: großer Grenzhaufen, kaum Nahrung, genug Gold → Gold gegen Nahrung
+    const s = frei(); const r = Computer.spieleAutomatisch(s, karte, E, D, { maxAktionen: 20000, bisRunde: 3 }).s;
+    let ok = false, info = "";
+    for (let i = 0; i < 4 && !ok; i++) {
+      const v = Spielstand.klon(r); const eig = Spielstand.gebieteVon(v, i);
+      const grenz = eig.find(id => Spiellogik.nachbarnVon(karte, id).some(n => v.gebiete[n.id].besitzer !== null && v.gebiete[n.id].besitzer !== i));
+      if (!grenz) continue;
+      v.gebiete[grenz].truppen = 200; v.spieler[i].ressourcen = { nahrung: 0, eisen: 0, gold: 30 };
+      v.phase = "zug"; v.zug = { ...(v.zug || {}), spieler: i, phase: "handeln" };
+      const a = Computer.naechsteAktion(v, karte, E, D);
+      info = JSON.stringify(a); ok = a?.aktion === "bankhandel" && a.wert.gib === "gold" && a.wert.nimm === "nahrung";
+    }
+    t(G, "Fehlt Nahrung für einen Angriff mit dem großen Grenzhaufen, tauscht der Computer Gold gegen Nahrung", ok, info);
+    const rf = Computer.spieleAutomatisch(frei(), karte, E, D, { maxAktionen: 200000 });
+    t(G, "Ganze freie Partie ohne Siegschwelle (20 Runden) läuft bis zum Ende ohne abgelehnte Aktion", rf.s.phase === "ende" && rf.ersatz === 0, `Runde ${rf.s.runde}`);
+    return erg;
+  }
+  const zahlT = x => (typeof x === "number" ? x : 0);
+
   function alle(roh, standard, E, D, standardRoh = roh, sammlung = []) {
     const k = fuerKarte(roh, standard);
     if (!k.every(x => x.ok)) return k;
     const r = standard ? roh : standardRoh;
     const eigene = standard ? [] : fuerKartentauglichkeit(roh, E, D);
     const eingebaut = sammlung.length ? fuerKartensammlung(standardRoh, sammlung, E) : [];
-    return k.concat(eigene, eingebaut, fuerAufbau(r, E, D), fuerRunde(r, E, D), fuerBewegung(r, E, D), fuerKampf(r, E, D), fuerWertung(r, E, D), fuerFreienModus(r, E, D), fuerVieleSpieler(r, E, D), fuerSchnellstart(r, E, D), fuerComputer(r, E, D), fuerMehrspieler(r, E, D), fuerSpielende(r, E, D), fuerTausch(r, E, D), fuerRegional(r, E, D), fuerKomfort(r, E, D), fuerKartenbau(r, true));
+    return k.concat(eigene, eingebaut, fuerAufbau(r, E, D), fuerRunde(r, E, D), fuerBewegung(r, E, D), fuerKampf(r, E, D), fuerWertung(r, E, D), fuerFreienModus(r, E, D), fuerVieleSpieler(r, E, D), fuerSchnellstart(r, E, D), fuerComputer(r, E, D), fuerMehrspieler(r, E, D), fuerSpielende(r, E, D), fuerTausch(r, E, D), fuerRegional(r, E, D), fuerComputerMerkmale(r, E, D), fuerComputerMerkmale2(r, E, D), fuerCharaktere(r, E, D), fuerStufeLeicht(r, E, D), fuerOhneSchwelle(r, E, D), fuerKomfort(r, E, D), fuerKartenbau(r, true));
   }
-  return { fuerKarte, fuerAufbau, fuerRunde, fuerBewegung, fuerKampf, fuerWertung, fuerFreienModus, fuerVieleSpieler, fuerKomfort, fuerKartenbau, fuerKartentauglichkeit, fuerKartensammlung, fuerSchnellstart, fuerComputer, fuerMehrspieler, fuerSpielende, fuerTausch, fuerRegional, computerSpiel, computerPartie, menschWahl, alle, autoAufbau, schnellAufbau, pruefeVerteilung, inRunde, testkarte, testlage };
+  return { fuerKarte, fuerAufbau, fuerRunde, fuerBewegung, fuerKampf, fuerWertung, fuerFreienModus, fuerVieleSpieler, fuerKomfort, fuerKartenbau, fuerKartentauglichkeit, fuerKartensammlung, fuerSchnellstart, fuerComputer, fuerMehrspieler, fuerSpielende, fuerTausch, fuerRegional, fuerComputerMerkmale, fuerComputerMerkmale2, fuerCharaktere, fuerStufeLeicht, fuerOhneSchwelle, computerSpiel, computerPartie, menschWahl, alle, autoAufbau, schnellAufbau, pruefeVerteilung, inRunde, testkarte, testlage };
 })();
 if (typeof module !== "undefined") module.exports = { Tests };
 
@@ -9364,6 +10000,11 @@ if (typeof module !== "undefined") module.exports = { Tests };
     const t = e.entscheidend && e.entscheidend !== "Siegpunkte" ? ` Bei Punktgleichheit entschied: ${e.entscheidend}.` : e.sieger.length > 1 ? " Auch nach allen Gleichstandsregeln liegen sie gleichauf." : "";
     return g + "." + t;
   }
+  const CHARAKTER_NAME = { allrounder: "Allrounder", eroberer: "Eroberer", baumeister: "Baumeister", stratege: "Stratege" };   // Paket 4b-2b (neu), Allrounder seit 4b-2c-1
+  function charaktereHtml(s) {
+    const l = s.spieler.map((p, i) => (p.computer && p.computerCharakter ? `${chip(i)} ${esc(CHARAKTER_NAME[p.computerCharakter] || p.computerCharakter)}` : "")).filter(Boolean);
+    return l.length ? `<p class="hinweis">Charaktere der Computer (jetzt aufgedeckt): ${l.join(" · ")}</p>` : "";
+  }
   function ergebnisBereich() {
     const s = spiel, e = ergebnisVon(s);
     const kopf = e.sieger.length > 1 ? `${e.sieger.map(i => chip(i)).join(" und ")} teilen sich den Sieg` : `🏆 ${chip(e.sieger[0])} gewinnt`;
@@ -9379,7 +10020,7 @@ if (typeof module !== "undefined") module.exports = { Tests };
       return `<li class="${ok ? "ok" : ""}">${ok ? "✓" : "✕"} ${esc(d?.name || id)} <span class="hinweis">(${d?.stapel || ""})</span></li>`;
     }).join("")}</ul></div>`).join("");
     return `<div class="phase ende-bereich"><span class="schritt">Partie beendet · Runde ${e.runde}</span><p class="aufgabe">${kopf}</p>
-      <p class="hinweis">${esc(ergebnisGrund(e))}</p>
+      <p class="hinweis">${esc(ergebnisGrund(e))}</p>${charaktereHtml(s)}
       <table class="punktetabelle endtabelle"><thead><tr><th></th><th>Spieler</th><th>Punkte</th><th>Aufschlüsselung</th></tr></thead><tbody>${zeilen}${aus}</tbody></table>
       <h3 style="margin-top:6px">Alle geheimen Ziele</h3><div class="ende-zielraster">${ziele}</div>
       <button class="haupt" data-aktion="neu">Neues Spiel einrichten</button></div>`;
@@ -9414,7 +10055,7 @@ if (typeof module !== "undefined") module.exports = { Tests };
     const z1 = [`Imperion – Spielprotokoll`, `Karte: ${roh?.name || "?"}`, `Spielmodus: ${mw.name}`,
       `Stand: ${s.phase === "aufbau" ? "Spielaufbau" : s.phase === "ende" ? `Spielende nach Runde ${s.runde}` : `Runde ${s.runde}`}`,
       `Gespeichert: ${z(d.getDate())}.${z(d.getMonth() + 1)}.${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())} (Version ${VERSION})`, "", "Spieler:"];
-    s.spieler.forEach(p => z1.push(`  ${p.name}${p.computer ? ` (Computer${p.computerStufe === "leicht" ? " leicht" : ""})` : p.online ? " (online)" : ""}${p.ausgeschieden ? " – ausgeschieden" : ""}`));
+    s.spieler.forEach(p => z1.push(`  ${p.name}${p.computer ? ` (Computer${p.computerStufe === "leicht" ? " leicht" : ""}${s.phase === "ende" && p.computerCharakter ? `, ${CHARAKTER_NAME[p.computerCharakter] || p.computerCharakter}` : ""})` : p.online ? " (online)" : ""}${p.ausgeschieden ? " – ausgeschieden" : ""}`));
     if (s.phase === "ende") {
       const e = ergebnisVon(s);
       z1.push("", `Ergebnis: ${ergebnisGrund(e)}`);
@@ -10743,7 +11384,7 @@ if (typeof module !== "undefined") module.exports = { Tests };
     $("#ns-spieler").innerHTML = aktiv.map((p, i) => `<div class="ns-spieler">
       <span class="nr">${i + 1}.</span>
       <div class="ns-name"><input type="text" id="ns-name-${i}" value="${esc(p.name)}" placeholder="${p.computer ? `Computer ${i + 1}` : p.online ? `Name des Online-Spielers ${i + 1}` : `Name von Spieler ${i + 1}`}" maxlength="${STANDARD_E.spieler.nameMaxZeichen || 20}" data-name="${i}" aria-label="Name von Spieler ${i + 1}">
-      <button class="knopf klein ns-art ${p.computer || p.online ? "an" : ""}" data-computer="${i}" aria-pressed="${!!(p.computer || p.online)}" title="Wer spielt diesen Platz? (Mensch → Computer → Computer leicht${NETZ_MOEGLICH ? " → Online" : ""})">${p.online ? "Online" : !p.computer ? "Mensch" : p.stufe === "leicht" ? "Computer leicht" : "Computer"}</button></div>
+      <button class="knopf klein ns-art ${p.computer || p.online ? "an" : ""}" data-computer="${i}" aria-pressed="${!!(p.computer || p.online)}" title="Wer spielt diesen Platz? (Mensch${NETZ_MOEGLICH ? " → Online" : ""} → Computer leicht → Computer normal → Mensch)">${p.online ? "Online" : !p.computer ? "Mensch" : p.stufe === "leicht" ? "Computer leicht" : "Computer normal"}</button></div>
       <div class="farbwahl" role="group" aria-label="Farbe von Spieler ${i + 1}">${STANDARD_E.spielerfarben.map(f => {
         const belegt = aktiv.some((q, j) => j !== i && q.farbe === f.farbe);
         return `<button style="background:${f.farbe}" class="${p.farbe === f.farbe ? "an" : ""}" data-farbe="${i}:${f.farbe}" title="${f.name}" aria-label="${f.name}" ${belegt ? "disabled" : ""}></button>`;
@@ -10789,11 +11430,13 @@ if (typeof module !== "undefined") module.exports = { Tests };
     if (b.dataset.n) { ns.anzahl = +b.dataset.n; renderNs(); }
     else if (b.dataset.farbe) { const [i, f] = b.dataset.farbe.split(":"); ns.spieler[+i].farbe = f; renderNs(); }
     else if (b.dataset.computer !== undefined) {
-      // Paket 9b: Mensch → Computer (Stufe normal) → Computer leicht → Mensch
+      // Paket 4b-2c-2b (neu): Mensch → Online (nur außerhalb von Claude) → Computer leicht → Computer normal → Mensch
+      // (vorher Mensch → Computer → Computer leicht → Online → Mensch; „Computer schwer“ kommt später ans Ende)
       const p = ns.spieler[+b.dataset.computer];
-      // Paket 6: … → Online (nur außerhalb von Claude) → Mensch
-      if (p.online) p.online = false;
-      else if (!p.computer) { p.computer = true; p.stufe = "normal"; } else if (p.stufe !== "leicht") p.stufe = "leicht"; else { p.computer = false; p.stufe = "normal"; p.online = NETZ_MOEGLICH; }
+      if (!p.computer && !p.online) { if (NETZ_MOEGLICH) p.online = true; else { p.computer = true; p.stufe = "leicht"; } }
+      else if (p.online) { p.online = false; p.computer = true; p.stufe = "leicht"; }
+      else if (p.stufe === "leicht") p.stufe = "normal";
+      else { p.computer = false; p.stufe = "normal"; }
       renderNs();
     }
     else if (b.dataset.modus) { ns.modus = b.dataset.modus; renderNs(); }
@@ -10964,7 +11607,8 @@ if (typeof module !== "undefined") module.exports = { Tests };
     const kw = kartenwerteJetzt();
     const liste = kw.expansionListe.map(x => `${x.spieler} Spieler ${x.gebiete}`).join(", ") + (kw.expansion ? ` (in dieser Partie: ${kw.expansion})` : "");
     return txt.replace(/\{geschlosseneFront\}/g, kw.geschlosseneFront ?? "?").replace(/\{expansionListe\}/g, liste).replace(/\{expansion\}/g, kw.expansion ?? "?")
-      .replace(/\{spezialist\}/g, kw.spezialist ?? "?").replace(/\{versorgungsnetz\}/g, kw.versorgungsnetz ?? "?");
+      .replace(/\{spezialist\}/g, kw.spezialist ?? "?").replace(/\{versorgungsnetz\}/g, kw.versorgungsnetz ?? "?")
+      .replace(/\{ziel:(\w+)\}/g, (_, k) => E.ziele?.[k] ?? STANDARD_E.ziele?.[k] ?? 1);   // Paket 4a-3 (neu): Zahlen der Ziele aus den Einstellungen
   }
   function regelKarten(tab) {
     const KAT_SZ2 = { start: "Start", normal: "Normal", ende: "Ende" };
@@ -11519,7 +12163,7 @@ if (typeof module !== "undefined") module.exports = { Tests };
   }, true);
   $("#infofeld").addEventListener("contextmenu", e => { if (zaehlKnopf(e.target.closest("button"))) e.preventDefault(); });
 
-  const VERSION = "3d.1 · 28.11.2026";
+  const VERSION = "4b-3 · 04.12.2026";
   let installHinweis = null;
   const alsApp = () => window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone === true;
   function appStatus() {
