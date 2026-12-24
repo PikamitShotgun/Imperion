@@ -19,8 +19,9 @@ body { margin: 0; background: #0b1219; } #ladebild { position: fixed; inset: 0; 
 <div id="ladebild" role="status" aria-label="Imperion wird geladen"><svg viewBox="-20 -20 40 40" aria-hidden="true"><defs><linearGradient id="lb-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1bf"/><stop offset=".5" stop-color="#ffd34d"/><stop offset="1" stop-color="#b9831c"/></linearGradient></defs><path d="M0-18 15-12V0C15 9 8 15 0 18-8 15-15 9-15 0V-12Z" fill="#14203a" stroke="url(#lb-g)" stroke-width="2"/><path d="M0-12 2.6-2.6 12 0 2.6 2.6 0 12-2.6 2.6-12 0-2.6-2.6Z" fill="url(#lb-g)"/><circle r="2" fill="#14203a"/></svg><i></i></div>
 <script>
 /* Ladebild in der Grundfarbe des gewählten Modus; „Original“ startet wie früher ohne Ladebild. Verschwindet auch dann, wenn der Start scheitert. */
-(() => { const l = document.getElementById("ladebild"); let o = null; try { o = JSON.parse(localStorage.getItem("spieletest1.ansicht") || "null")?.optik; } catch (e) { /* ohne Speicher geht es auch */ }
-  if (o === "original") l.remove(); else l.style.background = { simpel: "#eef3f7", atlas: "#e9dfc2", brett: "#1a100a", real: "#0d171d" }[o] || "#0b1219"; addEventListener("load", () => document.getElementById("ladebild")?.remove()); })();
+(() => { const l = document.getElementById("ladebild"); let o = null, t = null; try { const a = JSON.parse(localStorage.getItem("spieletest1.ansicht") || "null"); o = a?.optik; t = a?.ton; } catch (e) { /* ohne Speicher geht es auch */ }
+  const hell = t === "hell" || t === "geraet" && matchMedia("(prefers-color-scheme: light)").matches;
+  if (o === "original") l.remove(); else l.style.background = (hell ? { simpel: "#eef3f7", atlas: "#e9dfc2", brett: "#f3e6ca", real: "#eaf1f1" }[o] || "#e6edf2" : { simpel: "#141b21", atlas: "#1f180e", brett: "#1a100a", real: "#0d171d" }[o]) || "#0b1219"; addEventListener("load", () => document.getElementById("ladebild")?.remove()); })();
 </script>
 <style id="schriften">
 /* Paket 8: Schriften eingebettet (Cinzel, Barlow, Barlow Condensed; SIL Open Font License,
@@ -1386,7 +1387,7 @@ body.start-auf :is(header > *, #infofeld, .zoom, .rohleiste, .infokarte, #comput
 #startbild .sb-k .haupt { min-height: 62px; } #startbild .sb-k .haupt small { overflow-wrap: anywhere; } #startbild .sb-k .knopf { min-height: 48px; } #startbild .sb-k .breit { grid-column: 1 / 3; }
 .sb-fuss { grid-column: 1 / 3; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 6px; margin-top: 4px; color: var(--leise); font: 500 13px/1.2 var(--body); } .sb-fuss button { all: unset; cursor: pointer; padding: 12px 10px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--text) 40%, transparent); } .sb-fuss span { padding: 0 10px; } .sb-fuss button:focus-visible { outline: 2px solid var(--akzent); border-radius: 6px; }
 .sb-voll { position: absolute; right: 12px; top: 12px; width: 46px; height: 46px; padding: 0 !important; display: grid; place-items: center; } .sb-voll svg { width: 20px; height: 20px; }
-:where(html:not([data-stil=O])) :is(header .emblem, #titel) { cursor: pointer; } html[data-stil=O] #knopf-start { display: none; } #editor.offen { z-index: 61; }
+:is(header .emblem, #titel) { cursor: pointer; } #editor.offen { z-index: 61; }
 @media (max-height: 599px) and (orientation: landscape) { #startbild { padding: 8px 14px; } #startbild .sb-i { width: min(780px, 100%); display: grid; grid-template-columns: 1fr minmax(0, 380px); gap: 24px; align-items: center; } #startbild .sb-i svg.w { width: 112px; } #startbild h1 { font-size: clamp(34px, 5.6vw, 48px); } #startbild p { margin: 0; font-size: 14px; } #startbild .sb-k { gap: 8px; } #startbild .sb-k .haupt { min-height: 56px; padding: 8px 10px; } #startbild .sb-k .knopf { min-height: 46px; } .sb-fuss { margin: 0; } }
 /* ===== Schritt 6: „Neues Spiel“ in drei Schritten (data-schritt fehlt bei „Original“) ===== */
 #ns-kopf, #ns-weiter, #ns-zurueck, #ns-summe, #ns-hinweis1 { display: none; }
@@ -1515,6 +1516,91 @@ html:not([data-stil=O]) .ed-kopf { background: var(--flaeche); color: var(--text
   html:not([data-stil=O]) .kb2 .kb-figur { display: none; } html:not([data-stil=O]) .kb2 .kb-seite { justify-content: flex-start; gap: 8px; }
 }
 @media (max-height: 335px) and (orientation: landscape) { html:not([data-stil=O]) .zoom .knopf, html:not([data-stil=O]) .zoom .knopf.breit { height: 34px !important; min-height: 34px !important; } html:not([data-stil=O]) .zoom { gap: 2px !important; padding-top: 4px; padding-bottom: 4px; } }
+
+/* ===== 10a: Rückmeldungen aus der ersten Online-Runde ===== */
+.aufstellung.handel { container-type: inline-size; } .hr-name { font-weight: 600; }
+.aufstellung.handel .zeile { grid-template-columns: minmax(max-content, 1fr) auto auto auto auto auto auto auto; }
+@container (max-width: 470px) { .aufstellung.handel .zeile { grid-template-columns: auto minmax(0, 1fr) auto auto auto minmax(0, 1fr) auto; justify-content: space-between; gap: 4px 6px; } .aufstellung.handel .zeile > :first-child { grid-column: 1 / -1; } .aufstellung.handel .zeile .zahlfeld { width: 100%; min-width: 0; } }
+.handel-status { margin: 0; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--akzent); font: 600 17px/1.25 var(--body); color: var(--text); }
+#grossmeldung { position: fixed; inset: 14px auto auto 50%; transform: translateX(-50%); margin: 0; z-index: 90; display: flex; align-items: center; gap: 14px; box-sizing: border-box; width: max-content; max-width: calc(100vw - 32px); padding: 14px 22px 14px 14px; border: 0; border-radius: 14px; font: 700 23px/1.2 var(--display); letter-spacing: .01em; color: #fff; background: #26415a; box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 12px 40px rgba(0,0,0,.55); cursor: pointer; }
+#grossmeldung[hidden] { display: none; } #grossmeldung b { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: rgba(255,255,255,.2); }
+#grossmeldung.gm-ok { background: #1c6e3a; } #grossmeldung.gm-nein { background: #a82a20; }
+#handeldialog { width: min(520px, calc(100vw - 24px)); } #hd-text { font-size: 18px; line-height: 1.45; }
+.nz-hosten { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; margin-bottom: 12px; border: 1px solid var(--linie); border-radius: 10px; } .nz-hosten > div { display: flex; flex-direction: column; gap: 2px; } .nz-hosten button { flex: none; }
+#nz-knoepfe { position: sticky; bottom: 0; padding: 8px 0; background: inherit; flex-wrap: wrap; } [data-stil=O] #nz-knoepfe { background: #131c33; }
+@media (max-width: 960px) { [data-stil=O] .ns-spieler { grid-template-columns: 26px minmax(0, 1fr); } [data-stil=O] .ns-spieler .farbwahl { grid-column: 2; flex-wrap: wrap; } }
+@media (max-height: 500px) {
+  .af-feldrahmen.klein { padding-bottom: 6px; } .af-feld.klein { padding: 4px 6px 4px 10px; gap: 6px; flex-wrap: nowrap; } .af-feld.klein .af-text { font-size: 13px; }
+  #netzdialog { max-height: calc(100dvh - 12px); padding-block: 10px 0; } #netzdialog h2 { margin-block: 0 4px; } .nz-code { font-size: 34px; padding: 0 0 4px; }
+}
+
+/* ===== 10b: Hell und Dunkel. data-gegen steht nur, wenn eine Darstellung gerade NICHT in ihrem eigenen Ton läuft.
+   Ein gemeinsamer Satz Regeln je Ton, die Farben kommen je Darstellung aus den Variablen (--u-…). ===== */
+#fps { position: fixed; left: 8px; bottom: 6px; z-index: 95; padding: 2px 8px; border-radius: 6px; background: rgba(0,0,0,.72); color: #7dffa0; font: 600 13px/1.4 var(--display); font-variant-numeric: tabular-nums; pointer-events: none; } #fps.mittel { color: #ffd34d; } #fps.langsam { color: #ff8a7a; }
+.gf-felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 14px; }
+@media (max-height: 500px) and (min-width: 560px) { #gf-darstellung[open] { display: block; } }
+html[data-gegen=hell] { color-scheme: light; --text: #17242e; --leise: #4b5e6b; --linie: #bccad4; --gut: #1d7a3e; --fehler: #b3261e; --wahl: #101820; --ziel: #0b7a35; --glas: rgba(255,255,255,.92); --gold-hell: #8a5c00; --gold-dunkel: #8a5c00;
+  --u-kopf: #f4f8fa; --u-feld: #fff; --u-kasten: #f4f7f9; --u-knopf: #fff; --u-rand: #9fb1be; --u-an: #fbeecb; --u-antext: #5c3f00; --u-haupt: #f0bf4c; --u-haupttext: #17130a; --u-hrand: #b98a1d; --u-titel: #17242e; --u-seite: #dfe9ee; --u-karte: #a5cbd9; }
+html[data-gegen=hell][data-stil=A] { --meer: #e6edf2; --flaeche: #fbfcfd; --flaeche-2: #edf2f5; --akzent: #8a5c00; --tief: #f6fafc; --kdunkel: #f4fafc; --kname: #1d3a49; --kpapier: #fff; --ktext: #17242e; --krand: #cfdbe3; }
+html[data-gegen=hell][data-stil=R] { --meer: #e2ecec; --flaeche: #fafcfb; --flaeche-2: #ebf1ef; --akzent: #7d5a0c; --kdunkel: #f2f7f0; --kname: #143842; --u-seite: #dbe8e8; --u-karte: #7ecad8; --u-haupt: linear-gradient(#f3cf82, #dba94a); --linie: #b7c8c8; }
+html[data-gegen=hell][data-stil=O] { --meer: #dce6f1; --flaeche: #f8fafd; --flaeche-2: #e9eff7; --akzent: #8a5c00; --u-kopf: linear-gradient(#fff, #e9f0f8); --u-kasten: #f3f7fc; --u-rand: #9db0cb; --linie: #bccadd; --u-seite: #dce6f1; --u-karte: #9fc2dc; --u-haupt: linear-gradient(180deg, #ffe58c, #ffcc3f 48%, #e9a81c); --u-an: #fff0c2; }
+html[data-gegen=hell][data-stil=C] { --meer: #f3e6ca; --flaeche: #fbf4e2; --flaeche-2: #f3e7cb; --linie: #cdb78c; --text: #2e2012; --leise: #6a5232; --akzent: #7f4e0c; --kdunkel: #fdf3da; --kname: #21403f; --kpapier: #fffaf0; --ktext: #2e2012; --krand: #dcc491; --wahl: #1c1208;
+  --u-kopf: linear-gradient(rgba(255,246,224,.72), rgba(255,240,208,.82)), var(--tex-holz) center/900px; --u-feld: #fbf4e2; --u-kasten: #fffaee; --u-knopf: #fffaf0; --u-rand: #b2935c; --u-an: #f4dda6; --u-antext: #5b3606; --u-haupt: linear-gradient(135deg, #f1d58d, #d3a650 45%, #edd08a 70%, #c08f3e); --u-haupttext: #2a1a06; --u-hrand: #8a6424; --u-titel: #6b3f08; --u-seite: #ecd9b0; --u-karte: #c9a873; }
+html[data-gegen=dunkel] { color-scheme: dark; --gut: #67d394; --fehler: #ff8372; --wahl: #ffe27a; --ziel: #8dffac; }
+html[data-gegen=dunkel][data-stil=S] { --tief: #1a242d; --meer: #141b21; --flaeche: #1b232b; --flaeche-2: #252f39; --linie: #3a4753; --text: #eef3f7; --leise: #a9b7c3; --akzent: #7cc4f2; --kpapier: #232d36; --ktext: #eef3f7; --krand: #465562; --kdunkel: #10181f; --kname: #dbe6ee;
+  --u-kopf: #1b232b; --u-feld: #1b232b; --u-kasten: #232d36; --u-knopf: #2a3540; --u-rand: #4a5a68; --u-an: #1d4a69; --u-antext: #d9efff; --u-haupt: #2b7fb8; --u-haupttext: #fff; --u-hrand: #2b7fb8; --u-titel: #eef3f7; --u-seite: #141b21; --u-karte: #1a242d; }
+html[data-gegen=dunkel][data-stil=B] { --tief: #57482b; --meer: #1f180e; --flaeche: #2a2115; --flaeche-2: #362b1c; --linie: #5a4a2f; --text: #f2e6c9; --leise: #cbb78e; --akzent: #f2ab7c; --kpapier: #3a2f1f; --ktext: #f2e6c9; --krand: #7a6540; --kdunkel: #15100a; --kname: #ecdcb4;
+  --u-kopf: linear-gradient(#33291a, #2a2115); --u-feld: #2a2115; --u-kasten: #352a1b; --u-knopf: #40331f; --u-rand: #77623b; --u-an: #5e3322; --u-antext: #ffdcc4; --u-haupt: #a43d2e; --u-haupttext: #fff3dc; --u-hrand: #d0705c; --u-titel: #f2ab7c; --u-seite: #1f180e; --u-karte: #251d12; }
+
+html[data-gegen] body { background: var(--u-seite); } html[data-gegen] #kartenrahmen { background: var(--u-karte); }
+html[data-gegen=hell] #kartenrahmen::after { box-shadow: inset 0 0 90px rgba(60,80,100,.18); }
+html[data-gegen] header { background: var(--u-kopf); border-bottom: 1px solid var(--u-rand); box-shadow: 0 2px 10px rgba(0,0,0,.18); } html[data-gegen] header::after { display: none; }
+html[data-gegen] header h1 { background: none; color: var(--u-titel); -webkit-text-fill-color: currentColor; filter: none; }
+html[data-gegen] aside { background: var(--u-kopf); border-color: var(--u-rand) !important; box-shadow: none; }
+html[data-gegen] :is(.phase, .spielerzeile, .bauzeile, .kampfkopf, .rundenergebnis, .kampfergebnis, .zugweg, .gebietskarte, .modus, .ns-karte, .sz-kachel, .anzahl button, .kachel, .ns-schnell, .fr-karte, .nachbarliste button, .legende button:hover, .legende button.an) { background: var(--u-kasten); border-color: var(--linie); box-shadow: none; }
+html[data-gegen] .spielkarte:not(:has(.sk-bild)), html[data-gegen] .phase .spielkarte:not(:has(.sk-bild)) { background: var(--u-kasten); color: var(--text); border-color: var(--linie); border-top-color: var(--kat, var(--linie)); box-shadow: 0 2px 6px rgba(0,0,0,.16); } html[data-gegen] .spielkarte::after { display: none; }
+html[data-gegen] .spielerzeile.aktiv { border-color: var(--akzent); box-shadow: inset 4px 0 0 var(--akzent); }
+html[data-gegen] :is(.knopf, .kopf-knopf, .kopf-phase, .kopf-runde) { background: var(--u-knopf); color: var(--text); border: 1px solid var(--u-rand); box-shadow: none; }
+html[data-gegen] :is(.knopf, .kopf-phase, .kopf-knopf):hover:not(:disabled) { background: var(--flaeche-2); color: var(--text); border-color: var(--akzent); }
+html[data-gegen] :is(.knopf.an, .zoom .knopf.breit.an, .modus.an, .fr-karte.an, .ns-umschalter button.an, #knopf-menue[aria-pressed="true"], #knopf-online.an) { background: var(--u-an); color: var(--u-antext); border-color: var(--akzent); box-shadow: none; }
+html[data-gegen] :is(.sz-kachel.an, .kachel.an) { border-color: var(--akzent); box-shadow: inset 0 0 0 1px var(--akzent); }
+html[data-gegen] :is(.haupt, .kopf-phase.an, .kopf-knopf.gold), html[data-gegen] :is(.haupt, .kopf-phase.an, .kopf-knopf.gold):hover:not(:disabled) { background: var(--u-haupt); color: var(--u-haupttext); border: 1px solid var(--u-hrand); box-shadow: 0 1px 3px rgba(0,0,0,.25); text-shadow: none; }
+html[data-gegen] :is(dialog, .af-fenster, .af-feld, .computerleiste, .mehrmenue, .infokarte, #tooltip, .zoom, .rohleiste, .hochkant) { background: var(--u-feld); color: var(--text); border-color: var(--u-rand); box-shadow: 0 8px 28px rgba(0,0,0,.28); }
+html[data-gegen] :is(.vollbild, #uebergabe, #geheim) { background: var(--u-seite); color: var(--text); } html[data-gegen] :is(.ed-kopf, .prot-runde, #nz-knoepfe) { background: var(--flaeche); color: var(--text); } html[data-gegen] #nz-knoepfe { background: var(--u-feld); }
+html[data-gegen=hell] .af-ueber { background: rgba(230,238,244,.35); } html[data-gegen=hell] dialog::backdrop { background: rgba(40,56,70,.5); }
+html[data-gegen] :is(.rl-name, .kopf-status, .af-text, .infokarte, .kartenname, .lb-vk, .lb-runde, .lb-wert.staerke b, .infokarte b, .af-titel, .lb-bunker, .re-bunker, .spielkarte .kopf, .phase .spielkarte .hinweis) { color: var(--text) !important; text-shadow: none; }
+html[data-gegen] :is(.infokarte h4, .af-kopf h2, .sz-kachel strong, .fr-karte .k, .uebergabe-titel, aside h3, .phase .schritt, .pk-summe, .punktwert, .region-zeile, .lb-runde, .tausch-frage, .af-titel .pfeil, .nz-code, .kampfzahl) { color: var(--akzent) !important; border-color: var(--akzent); text-shadow: none; }
+html[data-gegen] .uebergabe-titel { background: none; -webkit-text-fill-color: currentColor; } html[data-gegen] .uebergabe-name { text-shadow: none; }
+html[data-gegen] :is(.zahlfeld, input[type="text"], input[type="number"], select, textarea) { background: color-mix(in srgb, var(--u-feld) 70%, var(--meer)); border-color: var(--u-rand); color: var(--text); } html[data-gegen=hell] :is(.zahlfeld, input[type="text"], input[type="number"], select, textarea) { background: #fff; }
+html[data-gegen] .af-x { color: var(--text); background: transparent; border-color: var(--u-rand); } html[data-gegen] :is(.af-kopf, .af-fuss) { border-color: var(--linie); }
+html[data-gegen] :is(.zoom .trenner) { background: var(--linie); } html[data-gegen] .rl-name { border-color: var(--linie) !important; }
+html[data-gegen=hell] .kopf-szenario { background: #fff3cd; color: #5c4306; border-color: #c79a25; } html[data-gegen=dunkel] .kopf-szenario { background: #3a2f16; color: #f6e2ab; border-color: #a8863c; }
+html[data-gegen=hell] .fr-m { background: #fbf1d6; color: #5c4306; border-color: #c7a34a; } html[data-gegen=dunkel] .fr-m { background: #3a2f16; color: #f0dca6; border-color: #7d6a3a; }
+html[data-gegen=hell] .kopf-phase.fertig { color: #5d6c78; opacity: .8; } html[data-gegen=hell] .kopf-szenario:hover { color: #5c4306; }
+html[data-gegen=hell] .af-art { background: #dcebfb; color: #0f4c86; border-color: #7fb0dc; } html[data-gegen=hell] .af-art.angriff { background: #fbdedc; color: #96201a; border-color: #dc8a86; } html[data-gegen=hell] .af-art.schritt { background: #dcf3e3; color: #14602f; border-color: #82c598; }
+html[data-gegen=hell] .prot-eintrag.art-kampf .prot-art, html[data-gegen=hell] #knopf-beenden { color: #a3271e; } html[data-gegen=hell] :is(.nachbarliste .art.see, .online-marke) { color: #0f5c8a; border-color: #0f5c8a; } html[data-gegen=hell] .kampfkopf .re-bunker { color: #1f4f86 !important; }
+html[data-gegen=hell] .lb-bunker { background: #e2ecfb; border-color: #7f9fd0; } html[data-gegen] .lb-vorschau { background: var(--flaeche-2); border-color: var(--u-rand); }
+html[data-gegen=hell] :is(#gh-taktik .spielkarte.neu-gezogen .kopf span:last-child) { color: #7d4d00; } html[data-gegen=dunkel] .ns-schritte .an b { color: #10181f; } html[data-gegen=hell] .ns-schritte .an b { color: #fff; }
+html[data-gegen=hell] :is(.kachel svg, .nk-bild, .sz-kachel svg, .kw-gross svg, .ns-karte svg, .ausschnitt) { background: #b7d2e2; } html[data-gegen=hell] .ausschnitt text:not(.nr) { stroke-width: 2px; }
+html[data-gegen=hell] .aus-marke { color: #fff; } html[data-gegen=dunkel] .aus-marke { color: #2a0b06; } html[data-gegen=hell] .kb2 .kb-balken { box-shadow: 0 0 0 2px #14100d; }
+html[data-gegen=hell] :is(::-webkit-scrollbar-thumb) { background: #a9b9c6; }
+html[data-gegen] :is(.hinweis, .spielerzeile .werte, .leise) { color: var(--leise); } html[data-gegen] .phasenleiste .pfeil { color: var(--leise); } html[data-gegen] .spielkarte:has(.sk-bild), html[data-gegen] .phase .spielkarte:has(.sk-bild) { background: var(--kpapier); color: var(--ktext); border-color: var(--krand); }
+html[data-gegen] :is(.lb-wert b, .kampfkopf b, .kampfkopf strong) { text-shadow: none; }
+
+/* Karte im anderen Ton */
+html[data-gegen=hell][data-stil=A] .kueste-weit path { stroke: #fff; stroke-opacity: .22; } html[data-gegen=hell][data-stil=A] .kueste-nah path { stroke: #fff; stroke-opacity: .35; }
+html[data-gegen=hell][data-stil=A] .kueste-linie path { stroke: #35505f; } html[data-gegen=hell][data-stil=A] .gebiet .kontur { stroke: #2b4250; stroke-opacity: .8; } html[data-gegen=hell][data-stil=A] .gf-neutral .gf-kante { stroke-opacity: .35; } html[data-gegen=hell][data-stil=A] .landschatten path { fill-opacity: .22; }
+html[data-gegen=hell]:is([data-stil=A], [data-stil=R]) .beschriftung > text { fill: #10202a; stroke: #fff; stroke-opacity: .9; } html[data-gegen=hell]:is([data-stil=A], [data-stil=R]) .seeweg { stroke: #274552; } html[data-gegen=hell]:is([data-stil=A], [data-stil=R]) .seeweg-grund { stroke: #fff; stroke-opacity: .4; } html[data-gegen=hell]:is([data-stil=A], [data-stil=R]) .seeende { fill: #fff; stroke: #274552; }
+html[data-gegen=hell][data-stil=R] .landschatten path { fill-opacity: .3; } html[data-gegen=hell][data-stil=R] .kulisse .kulisse-flaeche, html[data-gegen=hell][data-stil=A] .kulisse .kulisse-flaeche { fill: #9fb0ad !important; }
+html[data-gegen=hell][data-stil=C] #kartenrahmen::after { box-shadow: inset 0 0 110px rgba(110,70,20,.3); } html[data-gegen=hell][data-stil=C] .beschriftung > text { fill: #2a1a08; stroke: #fff6dd; stroke-opacity: .92; } html[data-gegen=hell][data-stil=C] .seeweg { stroke: #3b2b16; } html[data-gegen=hell][data-stil=C] .seeweg-grund { stroke: #fff6dc; stroke-opacity: .55; } html[data-gegen=hell][data-stil=C] .gf-kontnamen text:not(.bonus) { stroke: #eef5ea; }
+html[data-gegen=hell][data-stil=O] .kueste-weit path { stroke: #fff; stroke-opacity: .25; } html[data-gegen=hell][data-stil=O] .kueste-nah path { stroke: #fff; stroke-opacity: .45; } html[data-gegen=hell][data-stil=O] .kueste-linie path { fill: #fff; stroke: #fff; } html[data-gegen=hell][data-stil=O] .landschatten path { fill-opacity: .28; }
+html[data-gegen=hell][data-stil=O] .seeweg { stroke: #1d3f5e; } html[data-gegen=hell][data-stil=O] .seeweg-grund { stroke: #fff; } html[data-gegen=hell][data-stil=O] .seeende { fill: #fff; stroke: #1d3f5e; } html[data-gegen=hell][data-stil=O] .gradnetz line { stroke: #1d5280; stroke-opacity: .12; } html[data-gegen=hell][data-stil=O] .kompass { opacity: .8; }
+html[data-gegen=dunkel][data-stil=S] .kueste-linie path { stroke: #e8eff4; stroke-width: calc(var(--k) * 2.4px); } html[data-gegen=dunkel][data-stil=S] .gebiet .kontur { stroke: #10181f; } html[data-gegen=dunkel][data-stil=S] .beschriftung > text { fill: #fff; stroke: #10181f; } html[data-gegen=dunkel][data-stil=S] .seeweg { stroke: #b9c8d4; } html[data-gegen=dunkel][data-stil=S] .seeende { fill: #10181f; stroke: #b9c8d4; } html[data-gegen=dunkel][data-stil=S] .kulisse .kulisse-flaeche { fill: #313b44 !important; }
+html[data-gegen=dunkel][data-stil=B] #kartenrahmen::after { box-shadow: inset 0 0 120px rgba(0,0,0,.5); } html[data-gegen=dunkel][data-stil=B] .kueste-weit path { stroke: #d8c48f; stroke-opacity: .07; } html[data-gegen=dunkel][data-stil=B] .kueste-nah path { stroke: #d8c48f; stroke-opacity: .12; } html[data-gegen=dunkel][data-stil=B] .kueste-linie path { stroke: #cdb98a; }
+html[data-gegen=dunkel][data-stil=B] .gebiet .kontur { stroke: #17110a; } html[data-gegen=dunkel][data-stil=B] .gebiet .flaeche { fill-opacity: 1; } html[data-gegen=dunkel][data-stil=B] .beschriftung > text { fill: #fbf0d4; stroke: #1a130a; } html[data-gegen=dunkel][data-stil=B] .seeweg { stroke: #dcc896; } html[data-gegen=dunkel][data-stil=B] .seeweg-grund { stroke: #1a130a; } html[data-gegen=dunkel][data-stil=B] .seeende { fill: #a43d2e; stroke: #f0deb0; }
+html[data-gegen=dunkel][data-stil=B] .kompass * { stroke: #cdb98a; } html[data-gegen=dunkel][data-stil=B] .kompass text { fill: #cdb98a !important; } html[data-gegen=dunkel][data-stil=B] .kulisse .kulisse-flaeche { fill: #3d3422 !important; } html[data-gegen=dunkel][data-stil=B] .gf-kontnamen text:not(.bonus) { stroke: #15100a; }
+html[data-gegen=hell][data-stil=O] #karte .gebiet.gedimmt { opacity: .62; } html[data-gegen=hell][data-stil=O] #karte .beschriftung.gedimmt { opacity: .85; } html[data-gegen=hell][data-stil=O] .kueste-linie path { fill: #7f98ad; }
+@media (max-height: 500px) { #gf-darstellung .dialogknoepfe { position: absolute; top: 6px; right: 14px; margin: 0; } #gf-darstellung .dialogknoepfe .haupt { min-height: 36px; padding: 4px 16px; } #gf-darstellung h2 { line-height: 32px; margin-bottom: 6px !important; } .gf-reihe .knopf { white-space: nowrap; padding-inline: 4px; min-height: 42px; } }
 </style>
 
 <header>
@@ -1531,6 +1617,7 @@ html:not([data-stil=O]) .ed-kopf { background: var(--flaeche); color: var(--text
     <span class="kartenname" id="kartenname"></span>
     <span class="status-pill" id="kartenstatus">Karte wird geprüft …</span>
     <button class="knopf" id="knopf-start">Startbildschirm</button>
+    <button class="knopf" id="knopf-ton">Hell einschalten</button>
     <button class="knopf" id="knopf-regeln">Regeln</button>
     <button class="knopf" id="knopf-protokoll">Protokoll</button>
     <button class="knopf" id="knopf-spielstand">Spielstand</button>
@@ -13712,7 +13799,16 @@ const GF_MINI = {"soldat": "data:image/webp;base64,UklGRjAMAABXRUJQVlA4WAoAAAAQA
 const STIL_VON = { simpel: "S", flach: "A", brett: "C", atlas: "B", real: "R", original: "O" };   // O = „Flach“ aus 8c, gezeichnet vom alten Code
 let STIL = document.documentElement.dataset.stil = "A";
 /** Einstellungen des Geräts: Bewegung (voll | kurz | aus), Größe der Zahlen (normal | gross) */
-const gfWahl = { bewegung: matchMedia("(prefers-reduced-motion: reduce)").matches ? "aus" : "voll", zahlen: "normal", wappen: "aus", namen: "an" };
+const gfWahl = { bewegung: "aus", zahlen: "normal", wappen: "aus", namen: "an", ton: "dunkel", fps: "aus" };
+/** 10b: Hell und Dunkel für jede Darstellung. Simpel und Atlas sind von Haus aus hell, die übrigen dunkel; GEGEN = es gilt gerade der andere Ton (CSS: data-gegen). */
+let TON = "dunkel", GEGEN = false;
+const gfHellesGeraet = matchMedia("(prefers-color-scheme: light)");
+function gfTonSetzen() {
+  TON = gfWahl.ton === "geraet" ? (gfHellesGeraet.matches ? "hell" : "dunkel") : gfWahl.ton; GEGEN = TON !== (STIL === "S" || STIL === "B" ? "hell" : "dunkel");
+  const h = document.documentElement; h.dataset.ton = TON; if (GEGEN) h.dataset.gegen = TON; else delete h.dataset.gegen;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(h).getPropertyValue("--meer").trim() || "#0c0e13");
+}
+const gfNeutral = () => (GEGEN ? GF.neutralG : GF.neutral)[STIL];
 /** „Gebietsnamen“ im Überblick am Handy: kleiner Truppenstein, darunter der Name. In „Simpel“ auf allen Geräten. gfNpx = Schriftgröße in Bildpunkten, gfNk = Verhältnis zur Größe am Handy */
 const gfNpx = () => gfHandy() ? 9.6 : 12, gfNk = () => gfNpx() / 9.6, gfNamen = () => gfWahl.namen === "an" && STIL !== "O" && (gfHandy() || STIL === "S");
 /** Eng = im Überblick wäre für Namen sonst kein Platz; nach dem Hineinzoomen kommen die Figuren zurück */
@@ -13735,6 +13831,8 @@ const GF = {                                                     // Reihenfolge 
   S: ["#f3110d","#3641e9","#efdd35","#0d530c","#1c1a1e","#faf9f8","#924523","#7d888a","#fa8c10","#a736c2","#0ec077","#e993fa"],
   R: ["#e7120c","#0d3eae","#f7d615","#0c501e","#29202a","#e8e8e1","#8b4226","#7c7d8e","#fa7d0c","#af53e1","#24bef7","#f69dd3"],
   neutral: { S: "#b9c1bb", R: "#90a075", A: "#3c4a67", B: "#d1cdad", C: "#a99d85" },
+  neutralG: { S: "#4b5863", R: "#b9c79c", A: "#b7c3ce", B: "#6e6147", C: "#cfc3a6" },
+  see: { S: ["#dce7ef", "#1a242d"], A: ["#0a1d28", "#9cc4d3"], B: ["#cbbd94", "#251d12"], R: ["#123a52", "#5fb2c6"] },
   tier: ["lion","eagle-emblem","stag-head","boar","raven","unicorn","bear-head","wolf-head","dragon-head","griffin-symbol","sea-serpent","scorpion"]
 };
 /* Bild je Taktikkarte (Kartennummer → Symbol) */
@@ -13745,7 +13843,7 @@ const GF_KAT_SZ = { start: "#6fdc8c", normal: "#ffd34d", ende: "#ff6b6b" };
 const gfTier = (farbe, g = 20) => STIL === "O" ? `<span class="farbpunkt" style="background:${esc(farbe)}"></span>` : `<svg class="gf-tier" viewBox="-14 -14 28 28" width="${g}" height="${g}" aria-hidden="true"><circle r="13" fill="${gfTon(farbe)}" stroke="#fff" stroke-width="1.6"/><use href="#i-${GF.tier[gfNr(farbe)]}" x="-9" y="-9" width="18" height="18" fill="${gfHell(gfTon(farbe)) ? "#15120e" : "#fff"}"/></svg>`;
 const gfNr = f => Math.max(0, GF.orig.indexOf(f));
 const gfTon = f => STIL === "O" || !GF.orig.includes(f) ? esc(f) : GF[STIL][gfNr(f)];
-const gfLand = t => mische(t, { S: "#ffffff", A: "#0e1a22", B: "#d9c79a", C: "#3a2816", R: "#2c2a20" }[STIL], { S: 0, A: .17, B: .1, C: .15, R: .3 }[STIL]);   // Fläche etwas ruhiger als die Figur
+const gfLand = t => GEGEN ? mische(t, { S: "#1a242d", A: "#ffffff", B: "#2b2114", C: "#fff1cf", R: "#fff6dc" }[STIL], { S: .12, A: .1, B: .24, C: .1, R: .14 }[STIL]) : mische(t, { S: "#ffffff", A: "#0e1a22", B: "#d9c79a", C: "#3a2816", R: "#2c2a20" }[STIL], { S: 0, A: .17, B: .1, C: .15, R: .3 }[STIL]);   // Fläche etwas ruhiger als die Figur
 const gfFigTon = t => mische(t, "#ffffff", gfHell(t) ? .38 : .27);
 const gfHell = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 150; };
 const gfIcon = (n, x, y, g, a = "") => `<use href="#i-${n}" x="${x}" y="${y}" width="${g}" height="${g}" ${a}/>`;
@@ -13886,11 +13984,12 @@ function gfDefs() {
   return gfMotive(k) + bild("t-eisen", "gebirge", 210 * k) + bild("t-gold", "huegel", 230 * k) + bild("t-nahrung", "felder", 190 * k) + bild("t-papier", "papier", 420 * k) +
     bild("t-holz", "holz", 900 * k, 450 * k) +
     `<pattern id="g-raeuber" width="${11 * k}" height="${11 * k}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${(STIL === "A" ? 3.4 : 4.6) * k}" height="${11 * k}" fill="${STIL === "A" ? "#ff8a4c" : "#5a1e0c"}" fill-opacity="${STIL === "A" ? .72 : .55}"/></pattern><linearGradient id="g-fig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
-    <radialGradient id="g-see-a" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#1c4a5e"/><stop offset=".6" stop-color="#113140"/><stop offset="1" stop-color="#0a1d28"/></radialGradient>
-    <radialGradient id="g-see-r" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#2b7894"/><stop offset=".6" stop-color="#1b5876"/><stop offset="1" stop-color="#0f3650"/></radialGradient>
-    <radialGradient id="g-see-c" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#7fa3a0"/><stop offset=".7" stop-color="#5f8788"/><stop offset="1" stop-color="#46696d"/></radialGradient>
+    <radialGradient id="g-see-a" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="${GEGEN ? "#d3e7ee" : "#1c4a5e"}"/><stop offset=".6" stop-color="${GEGEN ? "#b9d6e1" : "#113140"}"/><stop offset="1" stop-color="${GEGEN ? "#9cc4d3" : "#0a1d28"}"/></radialGradient>
+    <radialGradient id="g-see-r" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="${GEGEN ? "#a6e0e6" : "#2b7894"}"/><stop offset=".6" stop-color="${GEGEN ? "#7ecad8" : "#1b5876"}"/><stop offset="1" stop-color="${GEGEN ? "#57adc2" : "#0f3650"}"/></radialGradient>
+    <radialGradient id="g-see-c" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="${GEGEN ? "#cfe0d6" : "#7fa3a0"}"/><stop offset=".7" stop-color="${GEGEN ? "#b2cdc4" : "#5f8788"}"/><stop offset="1" stop-color="${GEGEN ? "#97b8b2" : "#46696d"}"/></radialGradient>
     <linearGradient id="g-messing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dc9a"/><stop offset=".35" stop-color="#b98d3e"/><stop offset=".6" stop-color="#e9c97c"/><stop offset="1" stop-color="#7d5a20"/></linearGradient>`;
 }
+const gfSee = () => GF.see[STIL][+GEGEN];
 /** nach dem normalen Zeichnen: Meer/Brett ersetzen, Relief je Gebiet einfügen, Kontinentnamen setzen */
 function gfVeredeln() {
   if (STIL === "O") { gfR = new Map(); gfVersatz = new Map(); el.gfSchild = new Map(); gfS = 1; gfPx = Math.min(gfBox.width / vb.w, gfBox.height / vb.h) || 1; gfFest = { ...vb }; return; }
@@ -13899,18 +13998,18 @@ function gfVeredeln() {
   const B = roh.bild?.breite || 1000, H = roh.bild?.hoehe || 700, k = B / 1000;
   const hg = mk("g", { class: "gf-grund", "aria-hidden": "true" });
   const R = (x, y, w, h, fill, a = {}) => mk("rect", { x, y, width: w, height: h, fill, ...a }, hg);
-  if (STIL === "A") { R(-3 * B, -3 * H, 7 * B, 7 * H, "#0a1d28"); R(-B, -H, 3 * B, 3 * H, "url(#g-see-a)"); R(-3 * B, -3 * H, 7 * B, 7 * H, "url(#t-papier)", { opacity: .55 }); }
-  if (STIL === "B") { R(-3 * B, -3 * H, 7 * B, 7 * H, "#cbbd94"); R(-3 * B, -3 * H, 7 * B, 7 * H, "url(#t-papier)");
-    const m = 14 * k; R(-m, -m, B + 2 * m, H + 2 * m, "#dcd6bd", { stroke: "#4a3826", "stroke-width": 2.2 * k }); R(-m, -m, B + 2 * m, H + 2 * m, "url(#t-papier)");
-    R(-m - 9 * k, -m - 9 * k, B + 2 * m + 18 * k, H + 2 * m + 18 * k, "none", { stroke: "#4a3826", "stroke-width": 7 * k, "stroke-dasharray": `${38 * k} ${38 * k}` }); R(-m - 13 * k, -m - 13 * k, B + 2 * m + 26 * k, H + 2 * m + 26 * k, "none", { stroke: "#4a3826", "stroke-width": 1.3 * k }); }
-  if (STIL === "C") { R(-3 * B, -3 * H, 7 * B, 7 * H, "url(#t-holz)");
+  if (STIL === "A") { R(-3 * B, -3 * H, 7 * B, 7 * H, gfSee()); R(-B, -H, 3 * B, 3 * H, "url(#g-see-a)"); R(-3 * B, -3 * H, 7 * B, 7 * H, "url(#t-papier)", { opacity: GEGEN ? .3 : .55 }); }
+  if (STIL === "B") { const ti = GEGEN ? "#8f7a52" : "#4a3826", pa = GEGEN ? { opacity: .16 } : {}; R(-3 * B, -3 * H, 7 * B, 7 * H, gfSee()); R(-3 * B, -3 * H, 7 * B, 7 * H, "url(#t-papier)", pa);
+    const m = 14 * k; R(-m, -m, B + 2 * m, H + 2 * m, GEGEN ? "#33302a" : "#dcd6bd", { stroke: ti, "stroke-width": 2.2 * k }); R(-m, -m, B + 2 * m, H + 2 * m, "url(#t-papier)", pa);
+    R(-m - 9 * k, -m - 9 * k, B + 2 * m + 18 * k, H + 2 * m + 18 * k, "none", { stroke: ti, "stroke-width": 7 * k, "stroke-dasharray": `${38 * k} ${38 * k}` }); R(-m - 13 * k, -m - 13 * k, B + 2 * m + 26 * k, H + 2 * m + 26 * k, "none", { stroke: ti, "stroke-width": 1.3 * k }); }
+  if (STIL === "C") { R(-3 * B, -3 * H, 7 * B, 7 * H, "url(#t-holz)"); if (GEGEN) R(-3 * B, -3 * H, 7 * B, 7 * H, "#f0d9ae", { opacity: .62 });
     const m = 16 * k, r = 40 * k; for (const [d, o] of [[26, .18], [17, .24], [9, .3]]) R(-r + d * .5 * k, -r + d * k, B + 2 * r, H + 2 * r, "#000", { rx: 10 * k, opacity: o });
-    R(-r, -r, B + 2 * r, H + 2 * r, "#3a2415", { rx: 9 * k }); R(-r, -r, B + 2 * r, H + 2 * r, "url(#t-holz)", { rx: 9 * k, opacity: .75, stroke: "#6d4a2c", "stroke-width": 1.5 * k });
+    R(-r, -r, B + 2 * r, H + 2 * r, GEGEN ? "#d9b47c" : "#3a2415", { rx: 9 * k }); R(-r, -r, B + 2 * r, H + 2 * r, "url(#t-holz)", { rx: 9 * k, opacity: GEGEN ? .3 : .75, stroke: "#6d4a2c", "stroke-width": 1.5 * k });
     R(-m - 5 * k, -m - 5 * k, B + 2 * m + 10 * k, H + 2 * m + 10 * k, "none", { stroke: "url(#g-messing)", "stroke-width": 5 * k, rx: 3 * k });
     R(-m, -m, B + 2 * m, H + 2 * m, "url(#g-see-c)"); R(-m, -m, B + 2 * m, H + 2 * m, "url(#t-papier)");
     for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const cx = x < 0 ? -r + 12 * k : B + r - 12 * k, cy = y < 0 ? -r + 12 * k : H + r - 12 * k; mk("circle", { cx, cy, r: 6 * k, fill: "url(#g-messing)", stroke: "#2b1a0c", "stroke-width": 1.2 * k }, hg); } }
-  if (STIL === "S") R(-3 * B, -3 * H, 7 * B, 7 * H, "#dce7ef");
-  if (STIL === "R") { R(-3 * B, -3 * H, 7 * B, 7 * H, "#123a52"); R(-B, -H, 3 * B, 3 * H, "url(#g-see-r)"); R(-3 * B, -3 * H, 7 * B, 7 * H, "url(#t-gold)", { opacity: .34 }); }
+  if (STIL === "S") R(-3 * B, -3 * H, 7 * B, 7 * H, gfSee());
+  if (STIL === "R") { R(-3 * B, -3 * H, 7 * B, 7 * H, gfSee()); R(-B, -H, 3 * B, 3 * H, "url(#g-see-r)"); R(-3 * B, -3 * H, 7 * B, 7 * H, "url(#t-gold)", { opacity: .34 }); }
   svg.insertBefore(hg, svg.querySelector("defs").nextSibling);
   gfFest = { ...vb };
   // Relief und Innenkante
@@ -13998,7 +14097,7 @@ function gfFaerben() {
   gfMassstab(); gfSchilderMass(); gfEroberung();
   for (const [id, grp] of el.gebiet) {
     const b = spiel ? spiel.gebiete[id]?.besitzer : null, rb = !!spiel?.gebiete[id]?.raeuber, kf = karte.kontinente.get(karte.gebiete.get(id).kontinent).farbe || "#888";
-    const ton = svg.classList.contains("kontinente") ? mische(kf, GF.neutral[STIL], .15) : rb ? mische(GF.neutral[STIL], "#2a1c14", STIL === "A" ? 0 : .12) : b === null || b === undefined ? (spiel ? GF.neutral[STIL] : mische(kf, GF.neutral[STIL], .35)) : gfTon(spiel.spieler[b].farbe);
+    const ton = svg.classList.contains("kontinente") ? mische(kf, gfNeutral(), .15) : rb ? mische(gfNeutral(), "#2a1c14", STIL === "A" ? 0 : .12) : b === null || b === undefined ? (spiel ? gfNeutral() : mische(kf, gfNeutral(), .35)) : gfTon(spiel.spieler[b].farbe);
     grp.querySelector(".flaeche").setAttribute("fill", svg.classList.contains("kontinente") || b === null || b === undefined || rb ? ton : gfLand(ton));
     const mo = grp.querySelector(".gf-motiv"); if (mo) mo.setAttribute("fill", `url(#${gfDunkel(ton) ? "gmd" : "gm"}-${karte.gebiete.get(id).ressource})`);
     grp.classList.toggle("gf-wueste", spiel?.gebiete[id]?.verfallen === "wueste" && !rb && b !== null && b !== undefined && !svg.classList.contains("kontinente"));
@@ -14183,7 +14282,7 @@ function zeichneStart() {
     ${$("#knopf-vollbild").hidden ? "" : `<button class="knopf sb-voll" data-st="vollbild" aria-label="Vollbild ein/aus" title="Vollbild ein/aus">${$("#knopf-vollbild svg").outerHTML}</button>`}`;
 }
 function oeffneStart(bewegt = true) {
-  if (STIL === "O" || startOffen && !$("#startbild").hidden) return;
+  if (startOffen && !$("#startbild").hidden) return;
   startOffen = true; mehrmenue(false); clearTimeout(computerTimer); computerTimer = null; zeichneStart(); $("#startbild").hidden = false; document.body.classList.add("start-auf");
   for (const q of ["header", "main", "#uebergabe", "#geheim"]) { const n = $(q); if (n) n.inert = true; }
   $("#startbild .haupt").focus({ preventScroll: true, focusVisible: false });
@@ -14297,13 +14396,22 @@ function gfNiederBewegung(dlg) {
 }
 /** Spielerzeichen in Listen und Fenstern: Wappentier, in „Original“ der alte Farbpunkt (alt = dessen Maße), bei Räubern ihr Zeichen */
 const gfPunkt = (farbe, g = 18, alt = "", art = "lager") => STIL === "O" ? `<span class="farbpunkt" style="${alt}background:${esc(farbe)}"></span>` : farbe === RB_F ? raeuberIcon(art || "lager", g + 4) : gfTier(farbe, g);
+/* ===== 10b: FPS-Anzeige: Bilder je Sekunde und das langsamste Bild der letzten Sekunde ===== */
+let gfFpsLauf = 0;
+function gfFps() {
+  let b = $("#fps"); if (gfWahl.fps !== "an") { cancelAnimationFrame(gfFpsLauf); gfFpsLauf = 0; b?.remove(); return; } if (gfFpsLauf) return;
+  if (!b) { b = document.createElement("div"); b.id = "fps"; b.setAttribute("aria-hidden", "true"); document.body.append(b); }
+  let seit = 0, letzte = 0, n = 0, lang = 0;
+  const lauf = z => { gfFpsLauf = requestAnimationFrame(lauf); if (!letzte || z - letzte > 1500) { letzte = seit = z; n = lang = 0; return; } n++; lang = Math.max(lang, z - letzte); letzte = z; if (z - seit >= 1000) { const f = Math.round(n * 1000 / (z - seit)); b.textContent = `${f} FPS · max. ${Math.round(lang)} ms`; b.className = f >= 45 ? "" : f >= 25 ? "mittel" : "langsam"; seit = z; n = lang = 0; } };
+  b.textContent = "FPS …"; gfFpsLauf = requestAnimationFrame(lauf);
+}
 /* ===== Fenster „Darstellung“: Grafikmodus, Bewegung, Zahlen ===== */
-const GF_MODI = { simpel: ["Simpel", "Hell, klar, am schnellsten"], flach: ["Modern", "Dunkle Lagekarte"], brett: ["Klassisch", "Holztisch und Messing"], atlas: ["Atlas", "Pergament und Tusche"], real: ["Realistisch", "3D-Figuren, Gelände"], original: ["Original", "Karte wie bisher („Flach“)"] };
+const GF_MODI = { simpel: ["Simpel", "Klar, am schnellsten"], flach: ["Modern", "Lagekarte"], brett: ["Klassisch", "Holztisch und Messing"], atlas: ["Atlas", "Pergament und Tusche"], real: ["Realistisch", "3D-Figuren, Gelände"], original: ["Original", "Klar und rund"] };
 function gfDarstellung(auf) {
   let d = $("#gf-darstellung"); if (!d) { d = document.createElement("dialog"); d.id = "gf-darstellung"; document.body.append(d); d.addEventListener("click", e => { const b = e.target.closest("button"); if (e.target === d || b?.dataset.zu !== undefined) { d.close(); return; } if (!b) return; if (b.dataset.modus) raumAnsicht(b.dataset.modus); else { gfWahl[b.dataset.art] = b.dataset.wert; raumAnsicht(optik); } gfDarstellung(); }); }
   const wahl = (art, titel, W) => `<div class="feld"><span class="label">${titel}</span><div class="gf-reihe" role="group" aria-label="${titel}">${W.map(([w, t]) => `<button class="knopf ${gfWahl[art] === w ? "an" : ""}" data-art="${art}" data-wert="${w}" aria-pressed="${gfWahl[art] === w}">${t}</button>`).join("")}</div></div>`;
   d.innerHTML = `<h2>Darstellung</h2><div class="gf-modi">${Object.entries(GF_MODI).map(([m, [t, x]]) => `<button class="gf-modus gf-m-${m} ${optik === m ? "an" : ""}" data-modus="${m}" aria-pressed="${optik === m}"><i aria-hidden="true"></i><strong>${t}</strong><span>${x}</span></button>`).join("")}</div>
-    ${wahl("bewegung", "Bewegung", [["voll", "Voll"], ["kurz", "Kurz"], ["aus", "Aus"]])}${gfHandy() || STIL === "S" ? wahl("namen", "Karte im Überblick", [["an", "Mit Gebietsnamen"], ["aus", "Ohne Namen"]]) : ""}${wahl("zahlen", "Truppenzahlen", [["normal", "Normal"], ["gross", "Groß"]])}${wahl("wappen", "Spieler auf der Karte", [["aus", "Farbe und Figur"], ["an", "Farbe und Wappentier"]])}<p class="hinweis">Mit Wappentieren sind die Spieler auch bei Rot-Grün-Schwäche gut zu unterscheiden. Gilt nur für dieses Gerät. Ein Tipp auf den Bildschirm beendet jede laufende Bewegung.${optik === "original" ? " In „Original“ gibt es keine Truppenbewegung, keine Wappentiere, und die Zahlen bleiben in der alten Größe." : ""}</p><div class="dialogknoepfe"><button class="haupt" data-zu>Fertig</button></div>`;
+    <div class="gf-felder">${wahl("ton", "Hell oder dunkel", [["dunkel", "Dunkel"], ["hell", "Hell"], ["geraet", "Wie das Gerät"]])}${wahl("bewegung", "Bewegung", [["voll", "Voll"], ["kurz", "Kurz"], ["aus", "Aus"]])}${gfHandy() || STIL === "S" ? wahl("namen", "Karte im Überblick", [["an", "Mit Gebietsnamen"], ["aus", "Ohne Namen"]]) : ""}${wahl("zahlen", "Truppenzahlen", [["normal", "Normal"], ["gross", "Groß"]])}${wahl("wappen", "Spieler auf der Karte", [["aus", "Farbe und Figur"], ["an", "Farbe und Wappentier"]])}${wahl("fps", "FPS-Anzeige", [["aus", "Aus"], ["an", "An"]])}</div><p class="hinweis">Mit Wappentieren sind die Spieler auch bei Rot-Grün-Schwäche gut zu unterscheiden. Gilt nur für dieses Gerät. Ein Tipp auf den Bildschirm beendet jede laufende Bewegung.${optik === "original" ? " In „Original“ gibt es keine Truppenbewegung, keine Wappentiere, und die Zahlen bleiben in der alten Größe." : ""}</p><div class="dialogknoepfe"><button class="haupt" data-zu>Fertig</button></div>`;
   if (auf) { d.showModal(); d.querySelector(".gf-modus.an")?.focus(); }
 }
 
@@ -14314,10 +14422,10 @@ function gfDarstellung(auf) {
     const mitBild = !!roh.bild?.daten; svg.classList.toggle("mit-bild", mitBild);
     const rr = rahmenRand(B);
     voll = { x: -rr, y: -rr, w: B + 2 * rr, h: H + 2 * rr }; gfRahmen(); vb = { ...voll }; setzeViewBox();
-    const defsEl = mk("defs", {}, svg); defsEl.innerHTML = KARTEN_DEFS + WUESTE_DEFS + gfDefs();
+    const defsEl = mk("defs", {}, svg); defsEl.innerHTML = (STIL === "O" && GEGEN ? KARTEN_DEFS.replace("#173452", "#cfe3f1").replace("#0f2239", "#b3d0e5").replace("#060d18", "#8fb6d2").replace("#8cc4f0", "#1f5680").replace('stroke-opacity=".09"', 'stroke-opacity=".13"') : KARTEN_DEFS) + WUESTE_DEFS + gfDefs();
     const alt = STIL === "O";   // nur „Original“: Meer, Gradnetz, Muster, Licht, Besitzfläche und Kontinentränder von früher; die übrigen zeichnet gfVeredeln
     if (alt) {
-      mk("rect", { x: -2000, y: -2000, width: B + 4000, height: H + 4000, fill: "#060c17" }, svg);
+      mk("rect", { x: -2000, y: -2000, width: B + 4000, height: H + 4000, fill: GEGEN ? "#8fb6d2" : "#060c17" }, svg);
       mk("rect", { x: -60, y: -60, width: B + 120, height: H + 120, fill: "url(#g-meer)", class: "meer" }, svg);
       mk("rect", { x: -60, y: -60, width: B + 120, height: H + 120, fill: "url(#m-wellen)", class: "meer" }, svg);
       const netz = mk("g", { class: "gradnetz", "aria-hidden": "true" }, svg);
@@ -14569,7 +14677,7 @@ function gfDarstellung(auf) {
     let x0 = Math.min(...px), x1 = Math.max(...px), y0 = Math.min(...py), y1 = Math.max(...py);
     const rand = Math.max(16, (x1 - x0 + y1 - y0) * .05); x0 -= rand; x1 += rand; y0 -= rand; y1 += rand;
     const soll = 1.9, b = x1 - x0, hh = y1 - y0; if (b < hh * soll) { const z = (hh * soll - b) / 2; x0 -= z; x1 += z; } else if (hh < b / 2.6) { const z = (b / 2.6 - hh) / 2; y0 -= z; y1 += z; }
-    const w = x1 - x0, f = w / 520, farbeVon = id => { const g = s.gebiete[id]; return STIL === "O" ? (g.besitzer !== null ? s.spieler[g.besitzer].farbe : "#5b6b80") : g.besitzer !== null ? gfLand(gfTon(s.spieler[g.besitzer].farbe)) : GF.neutral[STIL]; };
+    const w = x1 - x0, f = w / 520, farbeVon = id => { const g = s.gebiete[id]; return STIL === "O" ? (g.besitzer !== null ? s.spieler[g.besitzer].farbe : "#5b6b80") : g.besitzer !== null ? gfLand(gfTon(s.spieler[g.besitzer].farbe)) : gfNeutral(); };
     const sicht = [...karte.gebiete.values()].filter(g => s.gebiete[g.id] && s.gebiete[g.id].verfallen !== "sinken" && punkte(g.id).some(p => p[0] > x0 && p[0] < x1 && p[1] > y0 && p[1] < y1));
     const pfad = (g, kl) => `<path d="${umrissPfad(g)}" class="${kl}" fill="${farbeVon(g.id)}" style="stroke-width:${((kl.includes("ziel") || kl.includes("mitte") ? 4 : 1.4) * f).toFixed(2)}"/>`;
     const text = (g, kl) => { const n = ids.indexOf(g.id), tr = s.gebiete[g.id].truppen, y = g.y;
@@ -14952,7 +15060,7 @@ function gfDarstellung(auf) {
       <button class="haupt" data-aktion="neu">Neues Spiel einrichten</button>
       ${gespeichertVorhanden ? `<button class="knopf" data-aktion="fortsetzen">Gespeichertes Spiel fortsetzen</button>` : ""}
       <button class="knopf" data-aktion="spielstand">Spielstand-Datei laden</button>
-      ${NETZ_MOEGLICH ? `<button class="knopf" data-aktion="online">Online-Spiel beitreten</button>` : ""}
+      ${NETZ_MOEGLICH ? `<button class="knopf" data-aktion="online">Online spielen (hosten oder beitreten)</button>` : ""}
     </div>`;
   }
 
@@ -15853,7 +15961,7 @@ function gfDarstellung(auf) {
     if (ui.handel.mit === null || !partner.includes(ui.handel.mit)) ui.handel.mit = partner[0] ?? null;
     const h = ui.handel, q = s.spieler[h.mit] || { name: "", ressourcen: { nahrung: 0, eisen: 0, gold: 0 } };
     const nurComputer = s.spieler.some((x, j) => j !== i && (x.computer || x.vertretung) && !x.ausgeschieden) ? `<p class="hinweis">Computergegner${s.spieler.some(x => x.vertretung) ? " (auch der Computer, der einen getrennten Online-Spieler vertritt)" : ""} handeln nur mit der Bank.</p>` : "";
-    const handelZeilen = RES.map(r => `<div class="zeile"><span title="${RES_NAME[r]}" style="display:inline-flex;gap:4px;align-items:center">${symbolSvg(r, 16)}<span class="hinweis">${RES_NAME[r].slice(0, 2)}</span></span>
+    const handelZeilen = RES.map(r => `<div class="zeile"><span title="${RES_NAME[r]}" style="display:inline-flex;gap:4px;align-items:center">${symbolSvg(r, 16)}<span class="hr-name">${RES_NAME[r]}</span></span>
       ${stepper(h.gibt[r], "hg-" + r, h.gibt[r] > 0, h.gibt[r] < p.ressourcen[r], "Geben " + RES_NAME[r], { max: p.ressourcen[r] })}
       <span class="hinweis" style="text-align:center">⇄</span>
       ${stepper(h.bekommt[r], "hb-" + r, h.bekommt[r] > 0, h.bekommt[r] < q.ressourcen[r], "Bekommen " + RES_NAME[r], { max: q.ressourcen[r] })}</div>`).join("");
@@ -15873,7 +15981,7 @@ function gfDarstellung(auf) {
         <div class="reihe" style="justify-content:space-between;font-size:12px;color:var(--leise)"><span>Du gibst</span><span>${esc(q.name)} gibt</span></div>
         <div class="aufstellung handel">${handelZeilen}</div>
         <button class="${handelLeer ? "knopf" : "haupt"}" data-aktion="handel" ${handelLeer ? "disabled" : ""}>Angebot an ${esc(q.name)} machen</button>
-        ${ui.handelStatus && ui.handelStatus.kennung === zugKennung(s) ? `<p class="hinweis">${esc(ui.handelStatus.text)}</p>` : ""}
+        ${ui.handelStatus && ui.handelStatus.kennung === zugKennung(s) ? `<p class="handel-status">${esc(ui.handelStatus.text)}</p>` : ""}
       ${nurComputer}</div>` : `<div class="abschnitt">${nurComputer}</div>`}${markt}
       <button class="${offeneAuswahl().length ? "knopf" : "haupt"}" data-aktion="phase">Weiter zu Bauen und Rekrutieren</button>`;
   }
@@ -16567,16 +16675,19 @@ function gfDarstellung(auf) {
    *  Eine unbekannte gespeicherte Wahl (z. B. „miniatur“ bis 5i) wird zu „flach“ = Modern. */
   function raumAnsicht(neu) {
     const alt = STIL; optik = OPTIKEN.includes(neu) ? neu : OPTIKEN[(OPTIKEN.indexOf(optik) + 1) % OPTIKEN.length];
-    STIL = document.documentElement.dataset.stil = STIL_VON[optik];
-    document.documentElement.dataset.bewegung = gfWahl.bewegung;
+    STIL = document.documentElement.dataset.stil = STIL_VON[optik]; const altTon = TON; gfTonSetzen(); const anders = alt !== STIL || altTon !== TON;
+    document.documentElement.dataset.bewegung = gfWahl.bewegung; gfFps();
+    const kt = $("#knopf-ton"); kt.textContent = TON === "hell" ? "Dunkel einschalten" : "Hell einschalten";
     svg.classList.toggle("brett", STIL === "B" || STIL === "C");
     const b = $("#knopf-25d"); b.innerHTML = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l7 4-7 4-7-4z"/><path d="M3 11l7 4 7-4"/></svg><span class="knopf-mini">Stil</span>`;
     b.setAttribute("aria-label", "Darstellung: " + GF_MODI[optik][0]); b.title = "Darstellung wählen (Taste D wechselt den Grafikmodus)";
-    if (karte && el.gebiet.size && alt !== STIL) zeichneKarte();
+    if (karte && el.gebiet.size && anders) zeichneKarte();
     try { localStorage.setItem(ANSICHT, JSON.stringify({ optik, ...gfWahl })); } catch (e) { /* ohne Speicher geht es auch */ }
-    if (karte && el.marker.size) { if (alt !== STIL && spiel) render(); else aktualisiereKarte(); }
+    if (karte && el.marker.size) { if (anders && spiel) render(); else aktualisiereKarte(); }
   }
   $("#knopf-25d").onclick = () => gfDarstellung(true);
+  $("#knopf-ton").onclick = () => { mehrmenue(false); gfWahl.ton = TON === "hell" ? "dunkel" : "hell"; raumAnsicht(optik); };
+  gfHellesGeraet.addEventListener?.("change", () => { if (gfWahl.ton === "geraet") raumAnsicht(optik); });
   gfBeobachten();
   try {
     const a = JSON.parse(localStorage.getItem(ANSICHT) || "null");
@@ -16584,8 +16695,10 @@ function gfDarstellung(auf) {
     if (["normal", "gross"].includes(a?.zahlen)) gfWahl.zahlen = a.zahlen;
     if (["an", "aus"].includes(a?.wappen)) gfWahl.wappen = a.wappen;
     if (["an", "aus"].includes(a?.namen)) gfWahl.namen = a.namen;
-    raumAnsicht(OPTIKEN.includes(a?.optik) ? a.optik : "flach");
-  } catch (e) { raumAnsicht("flach"); }
+    if (["hell", "dunkel", "geraet"].includes(a?.ton)) gfWahl.ton = a.ton;
+    if (["an", "aus"].includes(a?.fps)) gfWahl.fps = a.fps;
+    raumAnsicht(OPTIKEN.includes(a?.optik) ? a.optik : "original");
+  } catch (e) { raumAnsicht("original"); }
 
   // ---------- Neues Spiel ----------
   const ns = { anzahl: 4, spieler: [], modus: "standard", roh: STANDARD_KARTE, standard: true, eigene: null, schnellstart: false, raeuber: false, verfall: null, fraktionen: false, art: "frei", sz: { id: null, stufe: null },
@@ -16657,7 +16770,7 @@ function gfDarstellung(auf) {
   const reichKarten = new Map();
   /** Vorschaubild mit den Reichen in ihren Farben (neutrales Land grau, Räuber als Punkte). */
   function reicheSvg(x) {
-    const wo = STIL + x.f.id; if (reichKarten.has(wo)) return reichKarten.get(wo);
+    const wo = STIL + TON + x.f.id; if (reichKarten.has(wo)) return reichKarten.get(wo);
     const ton = f => f ? gfTon(f) : "", farbe = g => ton(x.f.reiche.find(r => (r.kontinente || []).includes(g.kontinent) || (r.gebiete || []).includes(g.id))?.farbe) || "#8d8672";
     const r = { ...x.roh, kontinente: x.roh.gebiete.map(g => ({ id: g.id, farbe: farbe(g) })), gebiete: x.roh.gebiete.map(g => ({ ...g, kontinent: g.id })) };
     const w = Math.max(...x.roh.gebiete.map(g => g.x)), punkte = Object.keys(x.f.raeuber || {}).map(id => x.roh.gebiete.find(g => g.id === id)).map(g => `<circle cx="${g.x}" cy="${g.y}" r="${Math.round(w / 110)}" fill="#26150d" stroke="#e2703a" stroke-width="${Math.round(w / 260)}"/>`).join("");
@@ -17663,7 +17776,7 @@ function gfDarstellung(auf) {
   /** Abstand des kleinen Felds über der Rohstoffleiste bzw. Infokarte. */
   function afUnten() {
     if (startOffen) return;   // Schritt 10: verdeckt; schliesseStart zeichnet neu
-    const el = [$("#rohleiste"), $("#infokarte")].find(x => x && !x.hidden && x.offsetHeight);
+    const el = [$("#rohleiste"), $("#infokarte")].find(x => x && !x.hidden && x.offsetHeight && getComputedStyle(x).flexDirection !== "column");
     document.documentElement.style.setProperty("--af-unten", el ? (el.offsetHeight + 18) + "px" : "8px");
   }
   // ===================== Schritt 9: kurze Seitenleiste =====================
@@ -17772,7 +17885,7 @@ function gfDarstellung(auf) {
   }, true);
   $("#infofeld").addEventListener("contextmenu", e => { if (zaehlKnopf(e.target.closest("button"))) e.preventDefault(); });
 
-  const VERSION = "9.9 · 24.12.2026";
+  const VERSION = "10b · 24.12.2026";
   let installHinweis = null;
   const alsApp = () => window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone === true;
   function appStatus() {
@@ -17839,29 +17952,38 @@ function gfDarstellung(auf) {
   }
   const PeerTransport = {
     id: code => "imperion-spiel-" + code.toLowerCase(),
-    hoste(code, h) {
-      const peer = new window.Peer(this.id(code), { debug: 0 });
-      peer.on("open", () => h.offen());
+    /** token = fester Schlüssel des Gastgebers: Damit gibt der Vermittlungsdienst den Code nach einem Abriss sofort wieder her.
+     *  Reißt nur die Vermittlung ab (App-Wechsel, Bildschirm aus), bleiben die Verbindungen zu den Gästen bestehen; es wird nur neu angemeldet. */
+    hoste(code, h, token) {
+      const peer = new window.Peer(this.id(code), { debug: 0, ...(token ? { token } : {}) });
+      let warOffen = false, timer = null, n = 0, wegSeit = 0;
+      const neu = () => { clearTimeout(timer); timer = null; if (!peer.destroyed && peer.disconnected) try { peer.reconnect(); } catch (e) { /* nächster Versuch folgt */ } };
+      const spaeter = () => { if (!timer && !peer.destroyed) timer = setTimeout(neu, Math.min(8000, 500 * 2 ** n++)); };
+      // Zurück in der App: Die alte Leitung kann tot sein, ohne dass es jemand gemerkt hat – sicherheitshalber neu anmelden
+      const wach = () => { if (document.hidden) { wegSeit = Date.now(); return; } if (!warOffen || peer.destroyed) return; if (peer.disconnected) { n = 0; neu(); } else if (wegSeit && Date.now() - wegSeit > 5000) { n = 0; peer.disconnect(); } wegSeit = 0; };
+      const netzDa = () => { if (warOffen && peer.disconnected) { n = 0; neu(); } };
+      document.addEventListener("visibilitychange", wach); window.addEventListener("online", netzDa);
+      peer.on("open", () => { warOffen = true; n = 0; h.offen(); });
       peer.on("connection", dc => dc.on("open", () => {
         const c = verbindungAus(t => { try { dc.send(t); } catch (e) {} }, () => { try { dc.close(); } catch (e) {} });
         dc.on("data", d => c.empfangen(d)); dc.on("close", c.beenden); dc.on("error", c.beenden);
         h.verbindung(c);
       }));
-      peer.on("error", e => h.fehler(e.type, e.message));
-      peer.on("disconnected", () => { try { if (!peer.destroyed) peer.reconnect(); } catch (e) {} });
-      return { schliessen: () => { try { peer.destroy(); } catch (e) {} } };
+      peer.on("error", e => { if (warOffen && e.type !== "peer-unavailable" && !peer.destroyed) { if (n > 1) h.stoerung(); } else h.fehler(e.type, e.message); });
+      peer.on("disconnected", () => { if (warOffen) spaeter(); });
+      return { schliessen: () => { clearTimeout(timer); document.removeEventListener("visibilitychange", wach); window.removeEventListener("online", netzDa); try { peer.destroy(); } catch (e) {} } };
     },
     verbinde(code, h) {
-      const peer = new window.Peer({ debug: 0 });
+      const peer = new window.Peer({ debug: 0 }); let steht = false;   // steht = direkte Verbindung da, die Vermittlung wird nicht mehr gebraucht
       peer.on("open", () => {
         const dc = peer.connect(this.id(code), { reliable: true, serialization: "raw" });
         dc.on("open", () => {
-          const c = verbindungAus(t => { try { dc.send(t); } catch (e) {} }, () => { try { dc.close(); } catch (e) {} });
+          steht = true; const c = verbindungAus(t => { try { dc.send(t); } catch (e) {} }, () => { try { dc.close(); } catch (e) {} });
           dc.on("data", d => c.empfangen(d)); dc.on("close", c.beenden); dc.on("error", c.beenden);
           h.offen(c);
         });
       });
-      peer.on("error", e => h.fehler(e.type === "peer-unavailable" ? "Kein Spiel mit diesem Code gefunden. Stimmt der Code, und ist das Spiel beim Gastgeber geöffnet?" : e.type === "network" || e.type === "server-error" ? "Der Vermittlungsdienst ist nicht erreichbar. Besteht eine Internetverbindung?" : `Verbindung nicht möglich (${e.type}).`));
+      peer.on("error", e => steht ? null : h.fehler(e.type === "peer-unavailable" ? "Der Gastgeber ist gerade nicht erreichbar. Stimmt der Code, und ist Imperion bei ihm geöffnet? Es wird automatisch weiter versucht …" : e.type === "network" || e.type === "server-error" ? "Der Vermittlungsdienst ist nicht erreichbar. Besteht eine Internetverbindung?" : `Verbindung nicht möglich (${e.type}).`));
       return { schliessen: () => { try { peer.destroy(); } catch (e) {} } };
     }
   };
@@ -17931,21 +18053,28 @@ function gfDarstellung(auf) {
     });
   }
 
+  /** Online darf der Bildschirm nicht von selbst ausgehen: Sonst schläft der Gastgeber ein und das Spiel steht für alle. */
+  let wachSperre = null;
+  async function wachBleiben() { try { if (netz.rolle && !document.hidden && (!wachSperre || wachSperre.released)) wachSperre = await navigator.wakeLock?.request("screen"); if (!netz.rolle) { wachSperre?.release(); wachSperre = null; } } catch (e) { /* nicht unterstützt oder Energiesparen */ } }
+  document.addEventListener("visibilitychange", wachBleiben);
+
   // ---------- Gastgeber ----------
-  function hosteStarten(code, tokens) {
+  function hosteStarten(code, tokens, dienst) {
     netzBeenden(true);
-    Object.assign(netz, { rolle: "gastgeber", code: code || zufallsText(5), tokens: tokens || {}, bereit: false, fehler: "", versuche: 0 });
-    schreib(NETZ_SPEICHER, { code: netz.code, tokens: netz.tokens });
+    Object.assign(netz, { rolle: "gastgeber", code: code || zufallsText(5), tokens: tokens || {}, dienst: dienst || zufallsText(16), bereit: false, fehler: "", versuche: 0 });
+    schreib(NETZ_SPEICHER, { code: netz.code, tokens: netz.tokens, dienst: netz.dienst }); wachBleiben();
     hosteVerbinden();
   }
   function hosteVerbinden() {
     netz.handle?.schliessen();
+    clearTimeout(netz.timer);
     netz.handle = Transport.hoste(netz.code, {
-      offen: () => { netz.bereit = true; netz.fehler = ""; renderNetz(); render(); },
+      offen: () => { const war = netz.bereit && !netz.fehler; netz.bereit = true; netz.fehler = ""; netz.versuche = 0; clearTimeout(netz.timer); renderNetz(); if (!war) render(); },
+      stoerung: () => { netz.fehler = "Der Vermittlungsdienst ist gerade nicht erreichbar. Wer schon verbunden ist, bleibt im Spiel; neuer Versuch läuft …"; renderNetz(); },
       verbindung: c => neuerGast(c),
       fehler: (art, text) => {
-        if (art === "unavailable-id" && netz.versuche++ < 10) { netz.fehler = "Der Spielcode ist noch belegt (vorige Sitzung) – neuer Versuch …"; renderNetz(); netz.timer = setTimeout(hosteVerbinden, 3000); return; }
-        if (art === "unavailable-id") { netz.code = zufallsText(5); netz.tokens = {}; netz.versuche = 0; schreib(NETZ_SPEICHER, { code: netz.code, tokens: {} }); hosteVerbinden(); return; }
+        if (art === "unavailable-id" && netz.versuche++ < 25) { netz.fehler = "Der Spielcode ist noch belegt (vorige Sitzung) – neuer Versuch …"; renderNetz(); netz.timer = setTimeout(hosteVerbinden, 3000); return; }
+        if (art === "unavailable-id") { netz.code = zufallsText(5); netz.tokens = {}; netz.versuche = 0; schreib(NETZ_SPEICHER, { code: netz.code, tokens: {}, dienst: netz.dienst }); hosteVerbinden(); return; }
         if (art === "peer-unavailable") return;   // ein Gast ist weg – kein Fehler des Gastgebers
         netz.bereit = false;
         netz.fehler = art === "network" || art === "server-error" || art === "socket-error" || art === "socket-closed"
@@ -17953,7 +18082,7 @@ function gfDarstellung(auf) {
         renderNetz(); render();
         clearTimeout(netz.timer); netz.timer = setTimeout(hosteVerbinden, 5000);
       }
-    });
+    }, netz.dienst);
   }
   function neuerGast(c) {
     const g = { c, platz: null, quittiert: 0 };
@@ -17974,7 +18103,7 @@ function gfDarstellung(auf) {
     const alt = netz.verbindungen.get(p);
     if (alt && alt !== g) { sende(alt.c, { t: "ende", text: "Ein anderes Gerät hat deinen Platz übernommen." }); alt.platz = null; alt.c.schliessen(); }
     g.platz = p; netz.verbindungen.set(p, g);
-    if (token) { netz.tokens[p] = token; schreib(NETZ_SPEICHER, { code: netz.code, tokens: netz.tokens }); }
+    if (token) { netz.tokens[p] = token; schreib(NETZ_SPEICHER, { code: netz.code, tokens: netz.tokens, dienst: netz.dienst }); }
     sende(g.c, { t: "willkommen", platz: p, karte: roh, E, version: VERSION });
     sende(g.c, { t: "stand", s: Netz.sichtFuer(spiel, p), quittiert: g.quittiert });
     // Paket 6b: zurück – der Computer gibt den Platz ab der nächsten Entscheidung wieder ab
@@ -18033,8 +18162,18 @@ function gfDarstellung(auf) {
     lobbyAnAlle();
   }
   // Handel zwischen Geräten: Der Gastgeber fragt den Partner und führt den Handel erst nach dem „Ja“ aus.
+  /** Große Meldung über allem (auch über offenen Fenstern): art = ok | nein | warte. Ein Tipp schließt sie. */
+  let grossTimer = null;
+  function grosseMeldung(text, art) {
+    let m = $("#grossmeldung");
+    if (!m) { m = document.createElement("div"); m.id = "grossmeldung"; m.setAttribute("role", "status"); if ("popover" in m) m.popover = "manual"; m.onclick = () => grosseMeldung(""); document.body.append(m); }
+    clearTimeout(grossTimer); if (m.matches(":popover-open")) m.hidePopover?.(); m.hidden = !text; if (!text) return;
+    m.className = "gm-" + art; m.innerHTML = `<b aria-hidden="true">${{ ok: "✓", nein: "✕", warte: "…" }[art]}</b><span>${esc(text)}</span>`;
+    m.showPopover?.(); grossTimer = setTimeout(() => grosseMeldung(""), art === "warte" ? 2500 : 5000);
+  }
+  const handelArt = (text, ok) => ok ? "ok" : /warte auf Antwort/.test(text) ? "warte" : "nein";
   function handelMelden(platz, text, ok) {
-    if (hier(platz)) { ui.handelStatus = { kennung: zugKennung(spiel), text }; if (ok) ui.handel = { mit: ui.handel.mit, gibt: { nahrung: 0, eisen: 0, gold: 0 }, bekommt: { nahrung: 0, eisen: 0, gold: 0 } }; render(); }
+    if (hier(platz)) { grosseMeldung(text, handelArt(text, ok)); ui.handelStatus = { kennung: zugKennung(spiel), text }; if (ok) ui.handel = { mit: ui.handel.mit, gibt: { nahrung: 0, eisen: 0, gold: 0 }, bekommt: { nahrung: 0, eisen: 0, gold: 0 } }; render(); }
     else sende(netz.verbindungen.get(platz)?.c, { t: "handel", text, ok: !!ok });
   }
   function hostAngebot(von, a, g) {
@@ -18066,7 +18205,7 @@ function gfDarstellung(auf) {
     code = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (code.length < 4) { netz.fehler = "Bitte den Spielcode eingeben (5 Zeichen)."; renderNetz(); return; }
     const neu = netz.rolle !== "gast" || netz.code !== code;
-    if (neu) { netzBeenden(true); Object.assign(netz, { rolle: "gast", code, platz: null, lobby: null }); }
+    if (neu) { netzBeenden(true); Object.assign(netz, { rolle: "gast", code, platz: null, lobby: null, nochmal: 0 }); wachBleiben(); }
     netz.handle?.schliessen(); clearTimeout(netz.timer);
     const speicher = NETZ_LOKAL ? sessionStorage : localStorage;   // Testbetrieb: Schlüssel je Fenster
     let tokens = {}; try { tokens = JSON.parse(speicher.getItem(NETZ_GAST) || "{}") || {}; } catch (e) {}
@@ -18085,6 +18224,7 @@ function gfDarstellung(auf) {
         netz.c = null;
         if (netz.platz !== null) { gastGetrennt(); return; }   // schon im Spiel: weiter versuchen
         netz.status = "fehler"; netz.fehler = text; renderNetz(); render();
+        if (/automatisch/.test(text) && (netz.nochmal = (netz.nochmal || 0) + 1) <= 24) { clearTimeout(netz.timer); netz.timer = setTimeout(() => { if (netz.rolle === "gast" && netz.status === "fehler" && netz.code === code) gastVerbinden(code); }, 5000); }
       }
     });
   }
@@ -18119,7 +18259,7 @@ function gfDarstellung(auf) {
     }
     if (m.t === "fehler") { zeigeFehler(m.titel || "Nicht möglich", m.text || ""); return; }
     if (m.t === "countdown") { const jetzt = Date.now(); netz.countdown = (m.liste || []).map(x => ({ platz: x.platz, bis: jetzt + x.rest * 1000 })); aktualisiereComputerleiste(); return; }
-    if (m.t === "handel") { ui.handelStatus = { kennung: spiel ? zugKennung(spiel) : null, text: m.text }; if (m.ok) ui.handel = { mit: ui.handel.mit, gibt: { nahrung: 0, eisen: 0, gold: 0 }, bekommt: { nahrung: 0, eisen: 0, gold: 0 } }; render(); return; }
+    if (m.t === "handel") { grosseMeldung(m.text, handelArt(m.text, m.ok)); ui.handelStatus = { kennung: spiel ? zugKennung(spiel) : null, text: m.text }; if (m.ok) ui.handel = { mit: ui.handel.mit, gibt: { nahrung: 0, eisen: 0, gold: 0 }, bekommt: { nahrung: 0, eisen: 0, gold: 0 } }; render(); return; }
     if (m.t === "angebot") { zeigeAnfrage(m); return; }
     if (m.t === "ende") { const text = m.text || "Der Gastgeber hat das Online-Spiel beendet."; netzVerlassen(); zeigeFehler("Online-Spiel beendet", text); }
   }
@@ -18160,7 +18300,7 @@ function gfDarstellung(auf) {
     if (netz.rolle === "gast" && netz.c) { try { netz.c.schliessen(); } catch (e) {} }
     netz.handle?.schliessen();
     Object.assign(netz, { rolle: null, code: null, platz: null, handle: null, c: null, status: "", fehler: "", lobby: null, warten: false, bereit: false, angebot: null, anfrage: null, tokens: {}, quittiert: 0, gesendet: 0, bestaetigen: false, getrennt: {}, countdown: [] });
-    netz.gaeste = new Set(); netz.verbindungen = new Map();
+    netz.gaeste = new Set(); netz.verbindungen = new Map(); wachBleiben();
     if (!still) { renderNetz(); render(); }
   }
   /** Gast verlässt das Online-Spiel: zurück zum Startbildschirm (der eigene gespeicherte Stand bleibt unberührt). */
@@ -18171,7 +18311,7 @@ function gfDarstellung(auf) {
     gespeichertVorhanden = !!ladeGespeichert();
     if ($("#netzdialog").open) $("#netzdialog").close();
     render();
-    if (STIL !== "O") { startOffen = true; const g = ladeGespeichert(); if (g) { try { uebernimmDatei(g); } catch (e) { render(); } } startOffen = false; oeffneStart(); }
+    { startOffen = true; const g = ladeGespeichert(); if (g) { try { uebernimmDatei(g); } catch (e) { render(); } } startOffen = false; oeffneStart(); }
   }
   /** Online-Plätze werden zu Plätzen an diesem Gerät (Gastgeber beendet das Online-Spiel). */
   function onlineZuLokal() {
@@ -18185,7 +18325,7 @@ function gfDarstellung(auf) {
   function hosteFortsetzen() {
     if (!NETZ_MOEGLICH || !spiel || !Netz.onlinePlaetze(spiel).length || spiel.phase === "ende") return;
     const alt = lies(NETZ_SPEICHER);
-    hosteStarten(alt?.code, alt?.tokens);
+    hosteStarten(alt?.code, alt?.tokens, alt?.dienst);
     netz.warten = true;
     oeffneNetz();
   }
@@ -18308,14 +18448,14 @@ function gfDarstellung(auf) {
     if (netz.rolle === "gastgeber" && spiel) {
       const op = Netz.onlinePlaetze(spiel), fehlen = op.filter(p => !netz.verbindungen.has(p) && !spiel.spieler[p].vertretung);
       titel = netz.warten ? "Warten auf die Mitspieler" : "Online-Spiel · du bist Gastgeber";
-      inhalt = `<p class="hinweis">${netz.fehler ? esc(netz.fehler) : netz.bereit ? "Die Mitspieler öffnen Imperion auf ihrem Gerät, tippen auf „Online“ und geben den Spielcode ein – oder öffnen einfach den Link." : "Verbinde mit dem Vermittlungsdienst …"}</p>
+      inhalt = `<p class="hinweis">${netz.fehler ? esc(netz.fehler) : netz.bereit ? "Die Mitspieler öffnen Imperion auf ihrem Gerät, tippen auf „Online“ und geben den Spielcode ein – oder öffnen einfach den Link. Zum Verschicken kannst du kurz die App wechseln; beim Spielen muss Imperion bei dir offen bleiben." : "Verbinde mit dem Vermittlungsdienst …"}</p>
         <div class="nz-code" aria-label="Spielcode">${esc(netz.code)}</div>
         <div class="nz-link"><input type="text" readonly id="nz-link" value="${esc(netzLink())}" aria-label="Link zum Beitreten"><button class="knopf" data-nz="kopieren">Link kopieren</button>${navigator.share ? `<button class="knopf" data-nz="teilen">Teilen</button>` : ""}</div>
         <div class="nz-plaetze">${spiel.spieler.map((p, i) => platzZeile(p, i, p.computer ? { text: "Computer" } : !p.online ? { text: "an diesem Gerät" }
           : netz.verbindungen.has(i) ? { text: "online · verbunden ✓", klasse: "gut" } : p.vertretung ? { text: "online · Computer vertritt" } : { text: "online · wartet …", klasse: "warte" })).join("")}</div>
         ${netz.warten ? `<p class="hinweis">${fehlen.length ? `Noch ${fehlen.length} von ${op.length} Online-Plätzen frei. Das Spiel beginnt, wenn alle da sind – oder ihr beginnt ohne sie, dann spielt der Computer für sie, bis sie kommen.` : "Alle sind da."}</p>` : ""}`;
       knoepfe = `<button class="knopf" data-nz="lokal">${netz.bestaetigen ? "Wirklich? Alle Plätze an diesem Gerät" : "Online beenden"}</button>` +
-        (netz.warten && fehlen.length ? `<button class="knopf" data-nz="ohne" ${netz.bereit ? "" : "disabled"}>Ohne sie beginnen – Computer spielt für sie</button>` : "") +
+        (netz.warten && fehlen.length ? `<button class="knopf" data-nz="ohne" ${netz.bereit ? "" : "disabled"}>Ohne sie beginnen</button>` : "") +
         (netz.warten ? `<button class="haupt" data-nz="beginnen" ${fehlen.length || !netz.bereit ? "disabled" : ""}>Spiel beginnen</button>` : `<button class="haupt" data-nz="schliessen">Schließen</button>`);
     } else if (netz.rolle === "gast" && netz.platz !== null && spiel) {
       const p = spiel.spieler[netz.platz];
@@ -18324,10 +18464,10 @@ function gfDarstellung(auf) {
         ${netz.versionGastgeber && netz.versionGastgeber !== VERSION ? `<p class="hinweis abg">Achtung: Der Gastgeber hat Version ${esc(netz.versionGastgeber)}, du ${esc(VERSION)}. Bitte beide Geräte aktualisieren (Seite neu laden).</p>` : ""}`;
       knoepfe = `<button class="knopf" data-nz="verlassen">Online-Spiel verlassen</button><button class="haupt" data-nz="schliessen">Schließen</button>`;
     } else {
-      titel = "Online-Spiel beitreten";
+      titel = netz.rolle === "gast" ? "Online-Spiel beitreten" : "Online spielen";
       const l = netz.rolle === "gast" ? netz.lobby : null;
       const status = netz.rolle !== "gast" ? "" : netz.status === "verbinde" ? "Verbinde …" : netz.status === "verbunden" ? (l ? "Verbunden. Wähle deinen Platz:" : "Verbunden, warte auf den Gastgeber …") : netz.status === "getrennt" ? "Verbindung unterbrochen – verbinde neu …" : "";
-      inhalt = `<p class="hinweis">Gib den Spielcode vom Gastgeber ein. Ein neues Online-Spiel richtet der Gastgeber unter „Neues Spiel“ ein (Platz auf „Online“ stellen).</p>
+      inhalt = `${netz.rolle ? "" : `<div class="nz-hosten"><div><strong>Eigenes Spiel hosten</strong><span class="hinweis">Du bist Gastgeber, die anderen treten mit deinem Code bei. Geht auch am Handy.</span></div><button class="haupt" data-nz="hosten">Spiel hosten</button></div>`}<p class="hinweis">${netz.rolle ? "" : "<strong>Beitreten:</strong> "}Gib den Spielcode vom Gastgeber ein.</p>
         <div class="nz-link"><input type="text" id="nz-code-eingabe" value="${esc(netz.code || URL_PARAM.get("spiel") || "")}" maxlength="8" placeholder="Spielcode" autocomplete="off" autocapitalize="characters" aria-label="Spielcode"><button class="haupt" data-nz="verbinden" ${netz.status === "verbinde" ? "disabled" : ""}>Verbinden</button></div>
         ${status ? `<p class="hinweis">${esc(status)}</p>` : ""}
         ${l ? `<p class="hinweis">${esc(l.karte)}${l.version && l.version !== VERSION ? ` · Achtung: Gastgeber Version ${esc(l.version)}, du ${esc(VERSION)} – bitte beide aktualisieren` : ""}</p>
@@ -18356,6 +18496,10 @@ function gfDarstellung(auf) {
     const a = b.dataset.nz;
     if (a === "beitreten") { einrichtenSenden(); return; }
     if (a === "wahlzurueck") { netz.wahl = null; renderNetz(); return; }
+    if (a === "hosten") { $("#netzdialog").close(); ns.art = "frei"; if (!ns.spieler.length) nsStandardSpieler();
+      if (!ns.spieler.slice(0, ns.anzahl).some(p => p.online)) ns.spieler.slice(1, ns.anzahl).forEach(p => { if (!p.computer) p.online = true; });
+      if (!ns.spieler.slice(0, ns.anzahl).some(p => p.online)) Object.assign(ns.spieler[1], { online: true, computer: false });
+      oeffneNeuesSpiel(); return; }
     if (a === "verbinden") gastVerbinden($("#nz-code-eingabe").value);
     else if (a === "abbrechen") { if (netz.rolle === "gast") netzBeenden(); $("#netzdialog").close(); }
     else if (a === "schliessen") $("#netzdialog").close();
@@ -18394,7 +18538,7 @@ function gfDarstellung(auf) {
   $("#titel").textContent = STANDARD_E.titel; document.title = STANDARD_E.titel;
   if (URL_PARAM.get("spiel")) netzAutoHost = false;   // Paket 6: dieses Gerät tritt über einen Link bei
   renderNetz();
-  startOffen = STIL !== "O" && !(NETZ_MOEGLICH && URL_PARAM.get("spiel"));   // Schritt 5: erst der Startbildschirm
+  startOffen = !(NETZ_MOEGLICH && URL_PARAM.get("spiel"));   // Schritt 5: erst der Startbildschirm
   const gesp = ladeGespeichert();   // Schritt 10: mit gespeichertem Spiel wird nur dessen Karte gezeichnet
   gespeichertVorhanden = !!gesp;
   if (gesp) { try { uebernimmDatei(gesp); if (!karte) setzeKarte(STANDARD_KARTE, true); } catch (e) {
